@@ -2382,6 +2382,22 @@ body.zoomed #scene{cursor:default}
       blk("Off the clock", '<ul class="cv-tags soft">' + CV.traits.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>") +
       blk("Take it with you", "<p>The same résumé as a PDF, to save or share.</p>" + cvGet());
   }
+  // Inside Claude's artifact viewer a plain download link does nothing, so there the PDF goes through the viewer's
+  // downloads capability (it asks the visitor to confirm). Anywhere else, such as GitHub Pages, window.claude is
+  // absent and the links work as they are.
+  var cvSaver = null, cvBlob = null;
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then(function (d) {
+      cvSaver = d;
+      if (d) fetch(CV_PDF).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { cvBlob = b; }, function () {});
+    }, function () {});
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[download]");
+    if (!a || !cvSaver || !cvBlob) return;
+    e.preventDefault();
+    cvSaver.save({ filename: CV_FILE, data: cvBlob }).catch(function () {});
+  });
 
   var PANELS = {
     work: { kicker: "My Work", html: function () {
