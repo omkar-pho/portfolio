@@ -58,9 +58,9 @@ button{font:inherit}
   background:linear-gradient(rgba(12,10,9,.6),rgba(12,10,9,.28) 70%,rgba(12,10,9,0));pointer-events:none;--nav-h:56px}
 .topbar > *{pointer-events:auto}
 /* the player chip: his face framed like a profile picture, then the name, with the role as a small pixel tag under it */
-.brand{display:inline-flex;align-items:center;gap:14px;height:var(--nav-h);padding:5px 26px 5px 5px;color:var(--cream);text-decoration:none;font-weight:600;letter-spacing:.01em;
+.brand{display:inline-flex;align-items:center;gap:14px;height:var(--nav-h);padding:7px 26px 7px 7px;color:var(--cream);text-decoration:none;font-weight:600;letter-spacing:.01em;
   background:var(--panel);border:1px solid var(--panel-line);border-radius:3px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.brand canvas{flex:none;width:45px;height:45px;border-radius:50%;box-shadow:0 0 0 2px rgba(200,182,244,.35)}
+.brand canvas{flex:none;width:40px;height:40px;border-radius:50%}
 .brand-text{display:inline-flex;flex-direction:column;gap:5px;line-height:1}
 .brand-name{font-size:16.5px;letter-spacing:.005em}
 .brand-role{font-family:var(--pixel);font-size:11px;font-weight:500;line-height:1;letter-spacing:.09em;text-transform:uppercase;color:#C8B6F4}
@@ -759,7 +759,7 @@ body.zoomed #scene{cursor:default}
 <div class="no3d" id="no3d"><div><canvas class="pix" id="fallbackFace" width="18" height="22"></canvas><p>The 3D view couldn't start in this browser, but everything else works.</p></div></div>
 
 <header class="topbar">
-  <a class="brand" href="#lobby" aria-label="Omkar Phopale, home"><canvas class="pix" id="logoFace" width="30" height="30" aria-hidden="true"></canvas><span class="brand-text"><span class="brand-name">Omkar Phopale</span><span class="brand-role">Senior UX Designer</span></span></a>
+  <a class="brand" href="#lobby" aria-label="Omkar Phopale, home"><canvas class="pix" id="logoFace" width="40" height="40" aria-hidden="true"></canvas><span class="brand-text"><span class="brand-name">Omkar Phopale</span><span class="brand-role">Senior UX Designer</span></span></a>
   <nav class="mainnav" aria-label="Main">
     <a href="#work"><canvas class="pix nav-ico" data-icon="navwork" aria-hidden="true"></canvas>My Work</a>
     <a href="#resume"><canvas class="pix nav-ico" data-icon="navdoc" aria-hidden="true"></canvas>My Resume</a>
@@ -914,15 +914,33 @@ body.zoomed #scene{cursor:default}
     }
     if (MOODS[mood]) MOODS[mood].forEach(function (px) { g.fillStyle = GRIN_COL[px[2]]; g.fillRect(px[0], px[1], 1, 1); });
   }
-  // the top-bar avatar: a round profile picture, his voxel head on the black hoodie against lilac (30 × 30 art pixels,
-  // shown at whole or 1.5× steps so the pixels stay even; the circle comes from CSS)
+  // the top-bar avatar: a round profile picture drawn 40 x 40 and shown at exactly 40 CSS px, so every art pixel is
+  // the same size. The head is a tidied version of the 18 x 22 face: same proportions, one even skin tone with light
+  // shading instead of the photo's speckle, mirrored left to right, with even lilac space round it. CSS makes the circle.
+  var AV_FACE = [
+    "...HHHHHHHHHHHH...", ".HHHHHHHHHHHHHHHH.", "HHHHHHHHHHHHHHHHHH", "HHHHHHHHHHHHHHHHHH",
+    "HHHHHHHHHHHHHHHHHH", "HHHDSSSSSSSSSSDHHH", "HHDLLLLLLLLLLLLDHH", "HHSLLLLLLLLLLLLSHH",
+    "HDLLLLLLLLLLLLLLDH", "HSLLLLLLLLLLLLLLSH", "DSLHHHHLLLLHHHHLSD", "DSLLLLLLXXLLLLLLSD",
+    "DSLSHHLLXXLLHHSLSD", "DSLLLLLLXXLLLLLLSD", "DSLLLLLLXXLLLLLLSD", "BSLLLLLSSSSLLLLLSB",
+    "BBLLLLLLLLLLLLLLBB", "BBSLLLSBBBBSLLLSBB", "BBBSSBBBBBBBBSSBBB", "BBBBBBMMMMMMBBBBBB",
+    "BBBBBBBPPPPBBBBBBB", ".BBBBBBBBBBBBBBBB."
+  ];
+  var AV_COL = { H: "#1E1713", B: "#3D2A1F", D: "#6A4430", S: "#8C5B3E", L: "#A06A4A", X: "#B98060", M: "#22150F", P: "#6F4232" };
   function paintAvatar(g) {
-    g.fillStyle = "#C8B6F4"; g.fillRect(0, 0, 30, 30);
-    g.fillStyle = "#1C1A17"; g.fillRect(6, 25, 18, 1); g.fillRect(3, 26, 24, 1); g.fillRect(1, 27, 28, 3); // rounded shoulders
-    g.fillStyle = "#3A3530"; g.fillRect(3, 26, 3, 1); g.fillRect(24, 26, 3, 1); g.fillRect(1, 27, 2, 1); g.fillRect(27, 27, 2, 1); // light on the shoulder line
-    g.fillStyle = "#E9E3D6"; g.fillRect(12, 26, 1, 3); g.fillRect(17, 26, 1, 3); // hoodie strings
-    var f = document.createElement("canvas"); f.width = 18; f.height = 22; paintFace(f.getContext("2d"), false);
-    g.drawImage(f, 6, 3);
+    function row(y, x0, x1, c) { g.fillStyle = c; g.fillRect(x0, y, x1 - x0 + 1, 1); }
+    g.fillStyle = "#C8B6F4"; g.fillRect(0, 0, 40, 40);
+    // neck, with a shadow under the chin
+    row(28, 16, 23, "#55372A"); row(29, 16, 23, "#6A4430"); row(30, 16, 23, "#6A4430"); row(31, 17, 22, "#6A4430");
+    // black hoodie: shoulders widen step by step, crew neck round the neck (the circle trims the outer edge)
+    var HOOD = "#2E2A26";
+    row(29, 10, 15, HOOD); row(29, 24, 29, HOOD);
+    row(30, 7, 15, HOOD); row(30, 24, 32, HOOD);
+    row(31, 5, 16, HOOD); row(31, 23, 34, HOOD);
+    for (var y = 32; y < 40; y++) row(y, 3, 36, HOOD);
+    for (var j = 0; j < 22; j++) for (var i = 0; i < 18; i++) {
+      var ch = AV_FACE[j].charAt(i); if (ch === ".") continue;
+      g.fillStyle = AV_COL[ch]; g.fillRect(11 + i, 6 + j, 1, 1);
+    }
   }
   var logoFace = document.getElementById("logoFace"); if (logoFace) paintAvatar(logoFace.getContext("2d"));
   var fallbackFace = document.getElementById("fallbackFace"); if (fallbackFace) paintFace(fallbackFace.getContext("2d"), false);
