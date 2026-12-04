@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=Pixelify+Sans:wght@500;600&display=swap">
 <style>
 /* Layout: a game-lobby homepage on one screen. A voxel office fills the back; the player stands centre stage.
-   Top: name and role, then the menu. Left: project cards. Right: profile rail. Bottom centre: player card.
+   Top: name and role, then the menu. Left: project cards. Top right: profile links. Bottom centre: player card.
    Panels (work, resume, about, contact, case studies) slide in as cream "dossiers" and scroll inside themselves.
    Type: Bricolage Grotesque (condensed for menus and titles) with Pixelify Sans for small game labels.
    Colour: warm paper and ink, one violet, and one colour per project. */
@@ -33,8 +33,8 @@
   --ease:cubic-bezier(.65,0,.35,1);
   --top:78px;
   --cards-w:clamp(250px,23vw,330px);
-  --rail-w:56px;
-  --free-mid:calc(50% + (var(--cards-w) + 16px - var(--rail-w)) / 2);
+  --nav-h:56px;
+  --free-mid:calc(50% + (var(--cards-w) + 16px) / 2);
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
@@ -54,8 +54,8 @@ button{font:inherit}
 /* Top bar: no solid band across the room. Like a game HUD, it is two floating plates over a soft shadow:
    a player chip (face, name, role) on the left and the menu, centred over the room, on the same line as the player. */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:6;height:calc(var(--top) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:20px;
-  padding:env(safe-area-inset-top,0px) calc(var(--rail-w) + 16px + env(safe-area-inset-right,0px)) 0 max(16px, env(safe-area-inset-left,0px));
-  background:linear-gradient(rgba(12,10,9,.6),rgba(12,10,9,.28) 70%,rgba(12,10,9,0));pointer-events:none;--nav-h:56px}
+  padding:env(safe-area-inset-top,0px) calc(16px + env(safe-area-inset-right,0px)) 0 max(16px, env(safe-area-inset-left,0px));
+  background:linear-gradient(rgba(12,10,9,.6),rgba(12,10,9,.28) 70%,rgba(12,10,9,0));pointer-events:none}
 .topbar > *{pointer-events:auto}
 /* the player chip: his face framed like a profile picture, then the name, with the role as a small pixel tag under it */
 .brand{display:inline-flex;align-items:center;gap:14px;height:var(--nav-h);padding:7px 26px 7px 7px;color:var(--cream);text-decoration:none;font-weight:600;letter-spacing:.01em;
@@ -117,24 +117,43 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .card-title{font-size:21px;font-weight:600;line-height:1.05;font-variation-settings:"wdth" 78,"opsz" 36}
 .card-line{font-size:13.5px;line-height:1.35;color:var(--cream-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* Right: a full-height profile column on the screen edge, like a game's friends list */
-.rail{position:fixed;z-index:7;top:0;right:0;bottom:0;width:calc(var(--rail-w) + env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:10px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) calc(12px + env(safe-area-inset-bottom,0px)) 0;
-  background:rgba(20,17,15,.86);border-left:1px solid rgba(242,237,227,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.rail-list{display:flex;flex-direction:column;gap:8px}
-.rail-btn{position:relative;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:2px;background:#2B2621;color:var(--cream);
-  text-decoration:none;cursor:pointer;font-weight:700;font-size:15px;transition:background-color .12s steps(2),box-shadow .12s steps(2),color .12s steps(2)}
-@media (hover:hover){.rail-btn:hover{background:#33284A;color:#fff;box-shadow:inset 0 0 0 2px var(--accent-2)}}
-.rail-btn:focus-visible{background:#33284A;color:#fff;box-shadow:inset 0 0 0 2px var(--accent-2)}
-.rail-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.rail-btn .on{position:absolute;left:-7px;top:50%;width:0;height:0;margin-top:-4px;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid var(--cream)}
-.rail-btn::after,.rail-util::after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 10px;border-radius:2px;
-  background:#161311;color:var(--cream);font-family:var(--font);font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}
-.rail-btn:hover::after,.rail-btn:focus-visible::after,.rail-util:hover::after,.rail-util:focus-visible::after{opacity:1}
-.rail-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
-.rail-util{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;padding:4px 0;color:var(--cream-2);text-decoration:none;font-family:var(--pixel);font-size:11px;line-height:1}
-.rail-util:hover{color:var(--cream)}
-.rail-util svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Top right: the profile links as a third floating plate on the top row, the same height and finish as the player chip
+   and the menu. Each link is a 40 px pixel-icon tile, the size of the avatar, with the menu's pixel-frame hover and a
+   label that drops in underneath. */
+.rail{position:fixed;z-index:7;top:calc(env(safe-area-inset-top,0px) + (var(--top) - var(--nav-h)) / 2);right:max(16px, env(safe-area-inset-right,0px));height:var(--nav-h);
+  display:flex;align-items:center;padding:7px;background:var(--panel);border:1px solid var(--panel-line);border-radius:3px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rail-list{display:flex;gap:4px}
+.rail-btn{position:relative;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:2px;background:rgba(242,237,227,.06);color:var(--cream);
+  font:inherit;text-decoration:none;cursor:pointer;transition:background-color .12s steps(2)}
+.rail-btn canvas{width:22px;height:22px;opacity:.8;transition:opacity .12s steps(2)}
+.rail-btn::before{content:"";position:absolute;inset:3px;pointer-events:none;opacity:0;transform:scale(1.12);transition:opacity .12s steps(2),transform .18s steps(3);
+  background:linear-gradient(var(--cream),var(--cream)) top left/6px 2px no-repeat,linear-gradient(var(--cream),var(--cream)) top left/2px 6px no-repeat,
+    linear-gradient(var(--cream),var(--cream)) top right/6px 2px no-repeat,linear-gradient(var(--cream),var(--cream)) top right/2px 6px no-repeat,
+    linear-gradient(var(--cream),var(--cream)) bottom left/6px 2px no-repeat,linear-gradient(var(--cream),var(--cream)) bottom left/2px 6px no-repeat,
+    linear-gradient(var(--cream),var(--cream)) bottom right/6px 2px no-repeat,linear-gradient(var(--cream),var(--cream)) bottom right/2px 6px no-repeat}
+@media (hover:hover){
+  .rail-btn:hover{background:rgba(242,237,227,.12)}
+  .rail-btn:hover canvas{opacity:1}
+  .rail-btn:hover::before{opacity:.85;transform:none}
+}
+.rail-btn:focus-visible{outline:none;background:rgba(242,237,227,.12)}
+.rail-btn:focus-visible canvas{opacity:1}
+.rail-btn:focus-visible::before{opacity:.85;transform:none}
+.rail-btn::after{content:attr(data-tip);position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:2px;
+  background:#161311;border:1px solid var(--panel-line);color:var(--cream);font-family:var(--font);font-size:13px;font-weight:500;line-height:1.2;opacity:0;pointer-events:none;transition:opacity .12s steps(2)}
+.rail-btn:last-child::after{left:auto;right:-8px;transform:none}
+.rail-btn:hover::after,.rail-btn:focus-visible::after,.rail-btn.said::after{opacity:1}
+/* below 1240 px the top row can't hold all three plates, so the links stand upright at the right, just under the bar,
+   with their labels to the left; under 900 px the menu also drops its icons to stay clear of the edge */
+@media (max-width:1240px){
+  .rail{top:calc(var(--top) + env(safe-area-inset-top,0px) + 8px);height:auto}
+  .rail-list{flex-direction:column}
+  .rail-btn::after,.rail-btn:last-child::after{top:50%;left:auto;right:calc(100% + 14px);transform:translateY(-50%)}
+}
+@media (max-width:900px){
+  .mainnav a{padding:0 12px}
+  .nav-ico{display:none}
+}
 
 /* Bottom centre: the player's stats, built like the project cards: a coloured pixel tile, a small pixel tag, a pixel number.
    Numbers count up once when the lobby opens. Only the football one reacts to the pointer. */
@@ -151,15 +170,17 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .stat-tag{font-family:var(--pixel);font-size:10.5px;font-weight:500;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--t)}
 .stat-val{font-family:var(--pixel);font-size:21px;font-weight:600;line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
 .stat-val small{margin-left:4px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--cream-2)}
-/* the football one: hover (or focus) snaps in pixel brackets, the ball bounces, and the reveal pops up */
-.stat.fan{cursor:default;outline:none}
+/* the football one: hover (or focus) snaps in pixel brackets, the ball bounces, and the reveal pops up; a click or tap opens the video */
+.stat.fan{cursor:pointer}
+/* the whole stat is one link to the video, laid over it */
+.fan-go{position:absolute;inset:0;z-index:2;outline:none}
 .stat.fan::after{content:"";position:absolute;inset:-4px 6px -4px 10px;pointer-events:none;opacity:0;transform:scale(1.06);transition:opacity .12s steps(2),transform .18s steps(3);
   background:linear-gradient(var(--t),var(--t)) top left/8px 2px no-repeat,linear-gradient(var(--t),var(--t)) top left/2px 8px no-repeat,
     linear-gradient(var(--t),var(--t)) top right/8px 2px no-repeat,linear-gradient(var(--t),var(--t)) top right/2px 8px no-repeat,
     linear-gradient(var(--t),var(--t)) bottom left/8px 2px no-repeat,linear-gradient(var(--t),var(--t)) bottom left/2px 8px no-repeat,
     linear-gradient(var(--t),var(--t)) bottom right/8px 2px no-repeat,linear-gradient(var(--t),var(--t)) bottom right/2px 8px no-repeat}
-.stat.fan:hover::after,.stat.fan:focus-visible::after{opacity:1;transform:none}
-.stat.fan:hover .stat-art canvas,.stat.fan:focus-visible .stat-art canvas{animation:ballHop .5s steps(4) infinite}
+.stat.fan:hover::after,.stat.fan:focus-within::after{opacity:1;transform:none}
+.stat.fan:hover .stat-art canvas,.stat.fan:focus-within .stat-art canvas{animation:ballHop .5s steps(4) infinite}
 @keyframes ballHop{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
 .fan-tip{position:absolute;left:50%;bottom:calc(100% + 18px);transform:translate(-50%,6px) scale(.94);transform-origin:50% 100%;opacity:0;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 16px 9px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:4px;
@@ -167,7 +188,7 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .fan-tip::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--paper);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .fan-tip strong{font-family:var(--pixel);font-size:20px;font-weight:600;line-height:1.05}
 .fan-tip em{font-style:normal;font-size:13px;font-weight:600;color:var(--accent)}
-.stat.fan:hover .fan-tip,.stat.fan:focus .fan-tip{opacity:1;transform:translate(-50%,0) scale(1)}
+.stat.fan:hover .fan-tip,.stat.fan:focus-within .fan-tip{opacity:1;transform:translate(-50%,0) scale(1)}
 /* narrower desktops: the same strip, a size down */
 @media (max-width:1180px){
   .stat{gap:8px;padding-right:12px}
@@ -667,8 +688,7 @@ body.zoomed #scene{cursor:default}
 
 /* Phone held sideways: tighter lobby */
 @media (orientation:landscape) and (max-height:520px){
-  :root{--top:48px}
-  .topbar{--nav-h:38px}
+  :root{--top:48px;--nav-h:38px}
   .mainnav a{font-size:13px;padding:0 10px;gap:6px}
   .nav-ico{display:none}
   .brand{padding:3px 16px 3px 3px;gap:10px}
@@ -676,6 +696,8 @@ body.zoomed #scene{cursor:default}
   .brand-role{font-size:9.5px}
   .brand-text{gap:3px}
   .brand canvas{width:30px;height:30px}
+  .rail{padding:3px}
+  .rail-btn{width:30px;height:30px}
   :root{--cards-w:220px}
   .cards{gap:6px}
   .card{min-height:0}
@@ -684,10 +706,6 @@ body.zoomed #scene{cursor:default}
   .card-art canvas{width:32px;height:32px}
   .card-title{font-size:17px}
   .plate{display:none}
-  :root{--rail-w:50px}
-  .rail{gap:6px}
-  .rail-btn{width:34px;height:34px}
-  .rail-bottom{gap:6px}
 }
 
 /* Phone held upright: avatar on top, all four projects in a 2 x 2 grid of slim cards, menu as a bottom tab bar */
@@ -706,15 +724,12 @@ body.zoomed #scene{cursor:default}
   .mainnav .sep{display:none}
   /* the header carries the name and role once; the profile links sit as small icons at its right */
   .brand-name{font-size:16px}
-  .rail{top:env(safe-area-inset-top,0px);left:auto;bottom:auto;right:max(12px, env(safe-area-inset-right,0px));width:auto;height:var(--top);flex-direction:row;align-items:center;
-    padding:0;gap:6px;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .rail-bottom{display:none}
-  .rail-list{flex-direction:row;gap:4px}
-  .rail-btn{width:36px;height:36px;background:rgba(242,237,227,.07);font-size:14px}
-  .rail-btn svg{width:17px;height:17px}
-  .rail-btn .on{display:none}
-  .rail-btn::after{display:none}
-  .rail-btn.said::after{display:block;opacity:1;top:calc(100% + 6px);right:0;transform:none}
+  .rail{top:env(safe-area-inset-top,0px);right:max(12px, env(safe-area-inset-right,0px));height:var(--top);padding:0;background:none;border:0;border-radius:0;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .rail-list{flex-direction:row}
+  .rail-btn{background:rgba(242,237,227,.07)}
+  .rail-btn::before,.rail-btn::after{display:none}
+  .rail-btn.said::after{display:block;opacity:1;top:calc(100% + 6px);left:auto;right:0;transform:none}
   /* a tapped tab must not keep its hover look */
   .mainnav a:hover{background:none;color:rgba(242,237,227,.78)}
   .mainnav a[aria-current="page"]{color:#fff}
@@ -736,7 +751,7 @@ body.zoomed #scene{cursor:default}
 @media (orientation:portrait) and (max-width:359px){
   .brand-name{font-size:15px}
   .brand-role{font-size:11px}
-  .rail-btn{width:32px;height:32px}
+  .rail-btn{width:34px;height:34px}
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -790,16 +805,9 @@ body.zoomed #scene{cursor:default}
 
 <nav class="rail" aria-label="Profiles">
   <div class="rail-list">
-    <a class="rail-btn" href="https://www.linkedin.com/in/omkar-phopale-op/" data-tip="LinkedIn" aria-label="LinkedIn"><span class="on" aria-hidden="true"></span>in</a>
-    <a class="rail-btn" href="https://www.behance.net/omkarphopale" data-tip="Behance" aria-label="Behance"><span class="on" aria-hidden="true"></span>Bē</a>
-    <button class="rail-btn" type="button" id="railEmail" data-tip="Copy email" aria-label="Copy email address"><span class="on" aria-hidden="true"></span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg>
-    </button>
-  </div>
-  <div class="rail-bottom">
-    <a class="rail-util" href="#work" data-tip="4 case studies"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"></rect><path d="M9 7V5h6v2M3 12h18"></path></svg><span>4</span></a>
-    <a class="rail-util" href="#resume" data-tip="5+ years of experience"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span>5+</span></a>
-    <a class="rail-util" href="#contact" data-tip="Get in touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span>Hi</span></a>
+    <a class="rail-btn" href="https://www.linkedin.com/in/omkar-phopale-op/" data-tip="LinkedIn" aria-label="LinkedIn"><canvas class="pix" data-icon="linkedin" aria-hidden="true"></canvas></a>
+    <a class="rail-btn" href="https://www.behance.net/omkarphopale" data-tip="Behance" aria-label="Behance"><canvas class="pix" data-icon="behance" aria-hidden="true"></canvas></a>
+    <button class="rail-btn" type="button" id="railEmail" data-tip="Copy email" aria-label="Copy email address"><canvas class="pix" data-icon="mail" aria-hidden="true"></canvas></button>
   </div>
 </nav>
 
@@ -811,7 +819,7 @@ body.zoomed #scene{cursor:default}
       <span class="stat-text"><span class="stat-tag">Projects worked on</span><span class="stat-val"><b class="stat-n" data-to="20">20</b>+</span></span></li>
     <li class="stat" style="--c:#5E3FB0;--t:#C8B6F4"><span class="stat-art"><canvas class="pix" data-icon="team" aria-hidden="true"></canvas></span>
       <span class="stat-text"><span class="stat-tag">Members managed</span><span class="stat-val"><b class="stat-n" data-to="10">10</b>+</span></span></li>
-    <li class="stat fan" style="--c:#3B8452;--t:#9FD9AE" tabindex="0" aria-describedby="fanTip"><span class="stat-art"><canvas class="pix" data-icon="ball" aria-hidden="true"></canvas></span>
+    <li class="stat fan" style="--c:#3B8452;--t:#9FD9AE"><a class="fan-go" href="https://youtu.be/mmeLCAP74KA" target="_blank" rel="noopener noreferrer" aria-label="Football players loved: 1. Watch the video on YouTube" aria-describedby="fanTip"></a><span class="stat-art"><canvas class="pix" data-icon="ball" aria-hidden="true"></canvas></span>
       <span class="stat-text"><span class="stat-tag">Football players loved</span><span class="stat-val"><b class="stat-n" data-to="1">1</b></span></span>
       <span class="fan-tip" id="fanTip" role="tooltip"><strong>CR7</strong><em>Suiiiii!</em></span></li>
   </ul>
@@ -957,6 +965,9 @@ body.zoomed #scene{cursor:default}
     navwork: ["...........", "....bbb....", "...b...b...", ".bbbbbbbbb.", ".b.......b.", ".b...b...b.", ".bbbbbbbbb.", ".b.......b.", ".b.......b.", ".bbbbbbbbb.", "..........."],
     navdoc:  ["...bbbbb...", "...b...bb..", "...b....b..", "...b.bb.b..", "...b....b..", "...b.bbbb..", "...b....b..", "...b.bbbb..", "...b....b..", "...bbbbbb..", "..........."],
     navme:   ["....bbb....", "...bbbbb...", "...bbbbb...", "....bbb....", "...........", "..bbbbbbb..", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", "...........", "..........."],
+    linkedin: ["...........", "..bbbbbbb..", ".bbbbbbbbb.", ".bbabbbbbb.", ".bbbbbbbbb.", ".bbabaaabb.", ".bbababbab.", ".bbababbab.", ".bbababbab.", "..bbbbbbb..", "..........."],
+    behance:  ["...........", "...........", "bbbb...bbb.", "b...b......", "b...b..bbb.", "bbbb..b...b", "b...b.bbbbb", "b...b.b....", "bbbb...bbbb", "...........", "..........."],
+    mail:     ["...........", "...........", "bbbbbbbbbbb", "bb.......bb", "b.b.....b.b", "b..b...b..b", "b...bbb...b", "b.........b", "bbbbbbbbbbb", "...........", "..........."],
     navchat: ["...........", ".bbbbbbbbb.", ".b.......b.", ".b.b.b.b.b.", ".b.......b.", ".bbbbbbbbb.", "...bb......", "...b.......", "...........", "...........", "..........."],
     hourglass: [".bbbbbbbbb.", "..b.....b..", "..baaaaab..", "...baaab...", "....bab....", ".....b.....", "....b.b....", "...b.a.b...", "..b..a..b..", "..baaaaab..", ".bbbbbbbbb."],
     stack:  ["...bbbbbbbb", "...b......b", "bbbbbbbb..b", "b......b..b", "b.aaaa.b..b", "b......b..b", "b.aaa..bbbb", "b......b...", "b.aa...b...", "bbbbbbbb...", "..........."],
@@ -1705,8 +1716,7 @@ body.zoomed #scene{cursor:default}
       else if (H < 520) { home.fov = 28; home.pos.set(0, 1.25, 5.0); home.look.set(0, 0.86, 0); }
       else { home.fov = 30; home.pos.set(0, 1.42, 6.3); home.look.set(0, 0.8, 0); } // pulled back to show more of the room
       var cardsW = document.querySelector(".cards").getBoundingClientRect().width;
-      var railW = document.querySelector(".rail").getBoundingClientRect().width;
-      home.off = a < 0.85 ? 0 : (cardsW + 16 - railW) / 2;
+      home.off = a < 0.85 ? 0 : (cardsW + 16) / 2;
       buildPath();
       applyCamera(flyK);
       renderer.render(scene, camera);
