@@ -295,39 +295,100 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .sheet-dl{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none}
 .sheet-dl[hidden]{display:none}
 .sheet a.sheet-dl:hover{color:var(--paper);background:var(--accent);border-color:var(--accent)}
-.sheet-dl svg,.cv-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet-dl svg,.cv-btn svg,.cv-facts svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cv-facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.cv-facts li{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px 0 12px;border:1.5px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.45);font-size:15px;font-weight:500;line-height:1.3}
+.cv-facts svg{width:16px;height:16px;stroke-width:2}
+.cv-facts b{font-family:var(--num);font-weight:600}
 .cv-get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px}
 .cv-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none;transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .15s}
 .cv-btn.pri{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--accent)}
 .sheet a.cv-btn.pri:hover{color:var(--paper);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
 .sheet a.cv-btn:not(.pri):hover{color:var(--paper);background:var(--ink)}
 .cv-meta{font-family:var(--num);font-size:14px;color:var(--ink-2)}
-.cv-jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:36px}
-.cv-job{position:relative;padding-left:28px;border-left:1.5px solid var(--rule)}
-.cv-job::before{content:"";position:absolute;left:-7px;top:.42em;width:12px;height:12px;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box}
-.cv-job:first-child::before{background:var(--accent);border-color:var(--accent)}
-.cv-job-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
-.cv-job h3{margin:0;font-size:var(--text);font-weight:600;line-height:1.4}
+.cv-sec{margin-top:clamp(44px,5.5vw,72px)}
+.cv-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 20px;padding-top:12px;border-top:1.5px solid var(--ink);
+  font-family:var(--pixel);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;color:var(--ink)}
+.cv-h small{font-family:var(--num);font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+/* career path: one bar from the first job to now, each role in proportion */
+.cv-bar{position:relative;height:30px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.4)}
+.cv-bar i{position:absolute;top:0;bottom:0;min-width:5px;background:var(--c);box-shadow:inset -2px 0 0 var(--paper)}
+.cv-bar i:last-child{box-shadow:none}
+.cv-ticks{position:relative;height:24px;margin-top:4px;font-family:var(--num);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cv-ticks span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.cv-ticks span::before{content:"";position:absolute;left:50%;top:-7px;width:1.5px;height:5px;background:var(--ink-2)}
+.cv-ticks span:first-child{transform:none}
+.cv-ticks span:first-child::before{left:0}
+.cv-ticks span:last-child{transform:translateX(-100%);color:var(--ink);font-weight:600}
+.cv-ticks span:last-child::before{left:auto;right:0}
+.cv-key{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px}
+.cv-key li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:1px 10px;font-size:15px;line-height:1.4}
+.cv-key i{grid-row:1/3;width:12px;height:12px;margin-top:4px;background:var(--c)}
+.cv-key b{font-weight:600}
+.cv-key span{font-size:14px;color:var(--ink-2)}
+/* experience, grouped by company, with the rest beside it */
+.cv-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 clamp(32px,4.5vw,60px);align-items:start}
+.cv-cos{display:flex;flex-direction:column;gap:20px}
+.cv-co{padding:clamp(20px,2.4vw,28px);background:#FBF8F2;border:1.5px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 rgba(28,26,23,.12)}
+.cv-co-h{display:flex;align-items:center;gap:14px}
+.cv-mark{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:6px;background:var(--c);color:#fff;font-family:var(--pixel);font-size:15px;letter-spacing:.04em}
+.cv-co-h h3{margin:0;font-size:clamp(19px,1.5vw,22px);font-weight:600;line-height:1.25}
+.cv-co-h p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.cv-co-h p b{font-family:var(--num);font-weight:500;color:var(--ink)}
+.cv-roles{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:26px}
+.cv-role{position:relative;padding-left:26px}
+.cv-role::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;background:var(--c)}
+.cv-roles.many .cv-role:not(:last-child)::after{content:"";position:absolute;left:4.5px;top:calc(.45em + 17px);bottom:-20px;width:2px;background:var(--rule)}
+.cv-role-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.cv-role h4{margin:0;font-size:var(--text);font-weight:600;line-height:1.4}
 .cv-when{font-family:var(--num);font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.cv-at{margin:2px 0 0;color:var(--ink-2)}
-.cv-pts{margin:12px 0 0;padding-left:1.1em;list-style:square;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+.cv-pts{margin:10px 0 0;padding-left:1.1em;list-style:square;display:flex;flex-direction:column;gap:6px;color:var(--ink-2);font-size:clamp(15px,1.05vw,17px)}
 .cv-pts li::marker{color:var(--ink)}
-.cv-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.cv-tags li{padding:6px 14px;border:1.5px solid var(--ink);border-radius:999px;font-size:15px;line-height:1.4}
-.cv-tags.soft li{border-style:dashed;border-color:var(--ink-2);color:var(--ink-2)}
-.cv-cols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px 32px}
-.cv-cols > li{display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1.5px solid var(--ink)}
-.cv-cols b{font-weight:600}
-.cv-cols span{color:var(--ink-2)}
-.cv-lang{display:grid !important;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px}
-.cv-lang small{font-size:14px;color:var(--ink-2)}
-.cv-meter{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:6px}
+.cv-pts li[hidden]{display:none}
+.cv-more{margin-top:10px;padding:6px 0;border:0;background:none;color:var(--accent);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px}
+.cv-side .cv-sec + .cv-sec{margin-top:40px}
+.cv-skill{display:flex;flex-direction:column;gap:8px}
+.cv-skill + .cv-skill{margin-top:16px}
+.cv-skill > span{font-size:13px;color:var(--ink-2)}
+.cv-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cv-tags li{padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px;line-height:1.4;background:rgba(255,255,255,.4)}
+.cv-tags.soft li{border-style:dashed;border-color:var(--ink-2);color:var(--ink-2);background:none}
+.cv-stack{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.cv-stack > li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.cv-stack b{font-weight:600;line-height:1.4}
+.cv-stack span{grid-column:1;font-size:15px;color:var(--ink-2)}
+.cv-stack .cv-yr{grid-column:2;grid-row:1;font-family:var(--num);font-size:14px}
+.cv-stack small{font-size:13px;color:var(--ink-2)}
+.cv-meter{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:4px}
 .cv-meter i{height:8px;background:var(--rule)}
 .cv-meter i.on{background:var(--ink)}
+/* the end: take it with you */
+.cv-end{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(24px,3vw,36px);background:var(--ink);color:var(--paper);border-radius:14px}
+.cv-end h2{margin:0;font-size:clamp(26px,2.6vw,36px);font-weight:500;font-variation-settings:"wdth" 75,"opsz" 96;line-height:1.05}
+.cv-end p{margin:6px 0 0;color:rgba(242,237,227,.72)}
+.cv-end .cv-get{margin-top:0}
+.cv-end .cv-btn{border-color:var(--paper);color:var(--paper)}
+.cv-end .cv-btn.pri{background:var(--paper);color:var(--ink)}
+.sheet .cv-end a.cv-btn.pri:hover{color:var(--ink)}
+.sheet .cv-end a.cv-btn:not(.pri):hover{background:var(--paper);color:var(--ink)}
+.cv-end .cv-meta{color:rgba(242,237,227,.7)}
+@media (max-width:860px){
+  .cv-grid{grid-template-columns:minmax(0,1fr)}
+  .cv-key{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:480px){
   .sheet-dl{width:44px;padding:0;justify-content:center}
   .sheet-dl span{display:none}
+  .cv-co{padding:18px 16px}
+  .cv-role{padding-left:22px}
+  .cv-ticks span.alt{display:none}
+  .cv-key{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cv-key li{grid-template-columns:12px auto minmax(0,1fr);align-items:baseline}
+  .cv-key i{grid-row:auto;align-self:center;margin-top:0}
+  .cv-key span{text-align:right}
+  .cv-btn{padding:0 18px}
 }
+@media (prefers-reduced-motion:reduce){ .cv-btn{transition:none} }
 @media (hover:none){ .sheet-close kbd{display:none} }
 .dd{display:block;width:100%;max-width:720px;height:auto;overflow:visible}
 .dd path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
@@ -1000,7 +1061,7 @@ body.zoomed #scene{cursor:default}
     });
     plane(1.3, 1.0, lam(printTex), -0.9, 1.75, 4.26, room);
 
-    // The window shows the sky over Pune right now, by India time (IST, UTC+5:30), whatever the visitor's clock says:
+    // The window shows the sky over Nashik right now, by India time (IST, UTC+5:30), whatever the visitor's clock says:
     // night, dawn, day, evening or dusk. The city skyline stays the same; its windows light up after dark.
     var skyline = [], hgt = 26; for (var q = 0; q < 64; q++) { if (q % 3 === 0) hgt = 20 + Math.floor(rnd() * 8); skyline.push(hgt); }
     var STARS = [[4, 3], [11, 7], [17, 2], [23, 9], [29, 4], [35, 11], [40, 3], [44, 8], [52, 12], [57, 4], [61, 9], [8, 13], [20, 14], [33, 6]];
@@ -1276,7 +1337,7 @@ body.zoomed #scene{cursor:default}
         g.drawImage(face, 16, 26, 18, 22);
         g.fillStyle = "#1C1A17"; g.font = '600 12px "Pixelify Sans", sans-serif'; g.fillText("Omkar Phopale", 14, 64);
         g.fillStyle = "#4A453C"; g.font = '500 9px "Pixelify Sans", sans-serif'; g.fillText("Senior UX Designer", 14, 75);
-        g.fillStyle = "#7A746A"; g.fillText("Pune, India", 14, 85);
+        g.fillStyle = "#7A746A"; g.fillText("Nashik, India", 14, 85);
         g.fillStyle = "#0A66C2"; g.fillRect(W2 - 58, 70, 44, 14);
         g.fillStyle = "#FFFFFF"; g.font = '600 9px "Pixelify Sans", sans-serif'; g.fillText("Connect", W2 - 52, 80);
       } else {
@@ -1484,7 +1545,7 @@ body.zoomed #scene{cursor:default}
         g.drawImage(face, 5, 21, 18, 22);
         g.fillStyle = "#1C1A17"; g.font = '600 9px "Pixelify Sans", sans-serif'; g.fillText("Omkar", 4, 56); g.fillText("Phopale", 4, 66);
         g.fillStyle = "#4A453C"; g.font = '500 6px "Pixelify Sans", sans-serif'; g.fillText("Senior UX Designer", 4, 76);
-        g.fillStyle = "#7A746A"; g.fillText("Pune, India", 4, 84);
+        g.fillStyle = "#7A746A"; g.fillText("Nashik, India", 4, 84);
         g.fillStyle = "#0A66C2"; g.fillRect(4, 90, 30, 10);
         g.fillStyle = "#FFFFFF"; g.font = '600 6px "Pixelify Sans", sans-serif'; g.fillText("Connect", 7, 97);
         g.fillStyle = "#FFFFFF"; g.fillRect(0, 106, W2, H2 - 106);
@@ -2321,66 +2382,106 @@ body.zoomed #scene{cursor:default}
   // the résumé, as it reads in the PDF (the PDF itself is scanned, so this is the version people can read and search)
   var CV_PDF = "files/Omkar-Phopale-Resume.pdf", CV_FILE = "Omkar-Phopale-Resume.pdf";
   var CV = {
+    where: "Nashik, India", role: "Senior UX Designer", at: "Yellow Slice", start: [2021, 3],
     summary: "Dedicated and adaptable professional with a proactive attitude and the ability to learn quickly. Strong work ethic and effective communication skills. Eager to contribute to a dynamic team and support organizational goals.",
-    jobs: [
-      ["Senior UX Designer", "Yellow Slice", "Mumbai, India", "Mar 2023", "Present", [
-        "Collaborated with cross-functional teams to gather user requirements and feedback.",
-        "Conducted usability testing sessions to enhance overall user experience quality.",
-        "Facilitated design workshops to brainstorm innovative solutions with stakeholders.",
-        "Mentored junior designers, providing guidance on best practices and design principles.",
-        "Monitored industry trends related to UX design principles.",
-        "Coordinated with cross-functional teams such as marketing and sales departments to ensure successful product launches.",
-        "Identified opportunities for innovation within the organization's digital strategy.",
-        "Collaborated closely with team members to achieve project objectives and meet deadlines."]],
-      ["UX Designer", "Yellow Slice", "Mumbai, India", "Jun 2022", "Mar 2023", [
-        "Designed wireframes and prototypes for various digital products and interfaces.",
-        "Collaborated with stakeholders to ensure alignment between business needs and user experience design.",
-        "Presented designs to stakeholders at various stages of the project lifecycle.",
-        "Created wireframes, mockups and prototypes to effectively communicate design ideas.",
-        "Designed effective navigation structures that improved usability across multiple platforms."]],
-      ["UX Designer", "EvolutionCo", "Mumbai, India", "May 2021", "Jun 2022", [
-        "Defined user experience goals and objectives based on project requirements.",
-        "Optimized existing designs based on user feedback and analytics data.",
-        "Participated in brainstorming sessions with cross-functional teams to explore innovative solutions.",
-        "Designed information architecture frameworks for user-centered digital solutions.",
-        "Evaluated content organization for clarity and accessibility across platforms."]],
-      ["UX Intern", "Up Studio", "Pune, India", "Mar 2021", "May 2021", [
-        "Participated in client meetings to gather feedback and refine design approaches.",
-        "Collected data on performance of previous designs to improve new design concepts and current implementations."]]],
-    skills: ["User research and journey mapping", "Wireframing and interaction design", "Information architecture and UX strategy", "Problem solving and data-driven design",
-             "Solution prototyping and testing", "A/B testing", "Cross-functional collaboration", "Effective communication"],
+    // each company: its roles, newest first: [title, from [y, m], to [y, m] or null for now, colour, points]
+    cos: [
+      { name: "Yellow Slice", mark: "YS", place: "Mumbai, India", c: "#4B2A86", roles: [
+        ["Senior UX Designer", [2023, 3], null, "#4B2A86", [
+          "Collaborated with cross-functional teams to gather user requirements and feedback.",
+          "Conducted usability testing sessions to enhance overall user experience quality.",
+          "Facilitated design workshops to brainstorm innovative solutions with stakeholders.",
+          "Mentored junior designers, providing guidance on best practices and design principles.",
+          "Monitored industry trends related to UX design principles.",
+          "Coordinated with cross-functional teams such as marketing and sales departments to ensure successful product launches.",
+          "Identified opportunities for innovation within the organization's digital strategy.",
+          "Collaborated closely with team members to achieve project objectives and meet deadlines."]],
+        ["UX Designer", [2022, 6], [2023, 3], "#8A73B8", [
+          "Designed wireframes and prototypes for various digital products and interfaces.",
+          "Collaborated with stakeholders to ensure alignment between business needs and user experience design.",
+          "Presented designs to stakeholders at various stages of the project lifecycle.",
+          "Created wireframes, mockups and prototypes to effectively communicate design ideas.",
+          "Designed effective navigation structures that improved usability across multiple platforms."]]] },
+      { name: "EvolutionCo", mark: "EC", place: "Mumbai, India", c: "#5A544B", roles: [
+        ["UX Designer", [2021, 5], [2022, 6], "#5A544B", [
+          "Defined user experience goals and objectives based on project requirements.",
+          "Optimized existing designs based on user feedback and analytics data.",
+          "Participated in brainstorming sessions with cross-functional teams to explore innovative solutions.",
+          "Designed information architecture frameworks for user-centered digital solutions.",
+          "Evaluated content organization for clarity and accessibility across platforms."]]] },
+      { name: "Up Studio", mark: "US", place: "Pune, India", c: "#8C8273", roles: [
+        ["UX Intern", [2021, 3], [2021, 5], "#A39A8C", [
+          "Participated in client meetings to gather feedback and refine design approaches.",
+          "Collected data on performance of previous designs to improve new design concepts and current implementations."]]] }],
+    skills: [["Research and strategy", ["User research and journey mapping", "Information architecture and UX strategy", "Problem solving and data-driven design", "A/B testing"]],
+             ["Design", ["Wireframing and interaction design", "Solution prototyping and testing"]],
+             ["Working with people", ["Cross-functional collaboration", "Effective communication"]]],
     edu: [["Bachelor of Arts, Sociology", "Amity University, Delhi", "2025"], ["High School Diploma", "RYK Junior College, Nashik", "2014"], ["High School Diploma", "Nirmala Convent High School, Nashik", "2012"]],
-    certs: [["HFI Service Design Certification", ""], ["Gen AI Beginner Certification", ""]],
+    certs: ["HFI Service Design Certification", "Gen AI Beginner Certification"],
     langs: [["Marathi", "First language", 6], ["English", "C1 · Advanced", 5], ["Hindi", "C1 · Advanced", 5], ["French", "A1 · Beginner", 1]],
     traits: ["Avid football fan", "Sports enthusiast", "Traveler", "Selectively social"]
   };
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function cvMi(d) { if (d) return d[0] * 12 + d[1] - 1; var t = new Date(); return t.getFullYear() * 12 + t.getMonth(); } // month index; null = this month
+  function cvYM(d) { return d ? MON[d[1] - 1] + " " + d[0] : "Present"; }
+  function cvDur(n) { var y = Math.floor(n / 12), m = n % 12; return (y ? y + (y > 1 ? " yrs" : " yr") : "") + (y && m ? " " : "") + (m ? m + (m > 1 ? " mos" : " mo") : ""); }
+  function cvSpan(r) { var a = r[1][0], b = r[2] ? r[2][0] : "now"; return a === b ? String(a) : a + "–" + b; }
   var DL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-      OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>';
+      OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>',
+      PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+      BAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>',
+      CLOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
   function cvGet() {
     return '<div class="cv-get"><a class="cv-btn pri" href="' + CV_PDF + '" download="' + CV_FILE + '">' + DL_SVG + "Download PDF</a>" +
       '<a class="cv-btn" href="' + CV_PDF + '" target="_blank" rel="noopener">' + OPEN_SVG + "Open in a new tab</a>" +
       '<span class="cv-meta">PDF · 207 KB</span></div>';
   }
   function cvHtml() {
-    function blk(h, body) { return '<div class="blk"><h2>' + h + '</h2><div class="blk-body">' + body + "</div></div>"; }
-    return '<h1 class="big" id="sheetTitle" tabindex="-1">Résumé</h1>' +
-      '<p class="lead">Five years in UX, from intern to Senior UX Designer at Yellow Slice. Read it here, or take the PDF with you.</p>' + cvGet() +
-      blk("Summary", "<p>" + esc(CV.summary) + "</p>") +
-      blk("Experience", '<ol class="cv-jobs">' + CV.jobs.map(function (j) {
-        return '<li class="cv-job"><div class="cv-job-h"><h3>' + esc(j[0]) + '</h3><span class="cv-when">' + j[3] + " – " + j[4] + "</span></div>" +
-          '<p class="cv-at">' + esc(j[1]) + " · " + esc(j[2]) + '</p><ul class="cv-pts">' + j[5].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></li>";
-      }).join("") + "</ol>") +
-      blk("Skills", '<ul class="cv-tags">' + CV.skills.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>") +
-      blk("Education", '<ul class="cv-cols">' + CV.edu.map(function (e) {
-        return "<li><b>" + esc(e[0]) + "</b><span>" + esc(e[1]) + '</span><span class="cv-meta">' + e[2] + "</span></li>";
-      }).join("") + "</ul>") +
-      blk("Certifications", '<ul class="cv-cols">' + CV.certs.map(function (c) { return "<li><b>" + esc(c[0]) + "</b>" + (c[1] ? "<span>" + esc(c[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>") +
-      blk("Languages", '<ul class="cv-cols">' + CV.langs.map(function (l) {
+    function sec(h, body, note, cls) { return '<section class="cv-sec' + (cls ? " " + cls : "") + '"><h2 class="cv-h">' + h + (note ? "<small>" + note + "</small>" : "") + "</h2>" + body + "</section>"; }
+    function tags(list, cls) { return '<ul class="cv-tags' + (cls ? " " + cls : "") + '">' + list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
+    var now = cvMi(null), t0 = cvMi(CV.start), total = now + 1 - t0, roles = [];
+    CV.cos.forEach(function (co) { co.roles.forEach(function (r) { roles.push({ co: co, r: r }); }); });
+    roles.sort(function (a, b) { return cvMi(a.r[1]) - cvMi(b.r[1]); });
+    // career path: the bar, the year marks under it, and the key
+    var bar = roles.map(function (x) {
+      var a = cvMi(x.r[1]) - t0, b = (x.r[2] ? cvMi(x.r[2]) : now + 1) - t0;
+      return '<i style="left:' + (a / total * 100).toFixed(2) + "%;width:" + ((b - a) / total * 100).toFixed(2) + "%;--c:" + x.r[3] + '"></i>';
+    }).join("");
+    var ticks = "<span>" + CV.start[0] + "</span>";
+    for (var y = CV.start[0] + 1; y * 12 <= now; y++) {
+      var f = (y * 12 - t0) / total; if (f > 0.08 && f < 0.9) ticks += '<span' + ((y - CV.start[0]) % 2 ? ' class="alt"' : "") + ' style="left:' + (f * 100).toFixed(2) + '%">' + y + "</span>";
+    }
+    ticks += '<span style="left:100%">Now</span>';
+    var key = roles.map(function (x) { return '<li><i style="--c:' + x.r[3] + '"></i><b>' + esc(x.r[0]) + "</b><span>" + esc(x.co.name) + " · " + cvSpan(x.r) + "</span></li>"; }).join("");
+    // experience, one card per company
+    var cos = CV.cos.map(function (co) {
+      var from = Math.min.apply(null, co.roles.map(function (r) { return cvMi(r[1]); }));
+      var to = co.roles.some(function (r) { return !r[2]; }) ? now : Math.max.apply(null, co.roles.map(function (r) { return cvMi(r[2]); }));
+      return '<article class="cv-co"><header class="cv-co-h"><span class="cv-mark" style="--c:' + co.c + '" aria-hidden="true">' + co.mark + "</span>" +
+        "<div><h3>" + esc(co.name) + "</h3><p>" + esc(co.place) + " · <b>" + cvDur(to - from + 1) + "</b></p></div></header>" +
+        '<ol class="cv-roles' + (co.roles.length > 1 ? " many" : "") + '">' + co.roles.map(function (r) {
+          var extra = r[4].length > 5 ? r[4].length - 4 : 0;
+          return '<li class="cv-role" style="--c:' + r[3] + '"><div class="cv-role-h"><h4>' + esc(r[0]) + '</h4><span class="cv-when">' + cvYM(r[1]) + " – " + cvYM(r[2]) + "</span></div>" +
+            '<ul class="cv-pts">' + r[4].map(function (t, i) { return "<li" + (extra && i >= 4 ? " hidden" : "") + ">" + esc(t) + "</li>"; }).join("") + "</ul>" +
+            (extra ? '<button class="cv-more" type="button" data-more="' + extra + '" aria-expanded="false">Show ' + extra + " more</button>" : "") + "</li>";
+        }).join("") + "</ol></article>";
+    }).join("");
+    var side =
+      sec("Skills", CV.skills.map(function (g) { return '<div class="cv-skill"><span>' + esc(g[0]) + "</span>" + tags(g[1]) + "</div>"; }).join("")) +
+      sec("Education", '<ul class="cv-stack">' + CV.edu.map(function (e) { return "<li><b>" + esc(e[0]) + '</b><span class="cv-yr">' + e[2] + "</span><span>" + esc(e[1]) + "</span></li>"; }).join("") + "</ul>") +
+      sec("Certifications", '<ul class="cv-stack">' + CV.certs.map(function (c) { return "<li><b>" + esc(c) + "</b></li>"; }).join("") + "</ul>") +
+      sec("Languages", '<ul class="cv-stack">' + CV.langs.map(function (l) {
         var cells = ""; for (var i = 0; i < 6; i++) cells += '<i class="' + (i < l[2] ? "on" : "") + '"></i>';
-        return '<li class="cv-lang"><b>' + l[0] + "</b><small>" + l[1] + '</small><span class="cv-meter" role="img" aria-label="' + l[0] + ": " + l[1] + '">' + cells + "</span></li>";
+        return "<li><b>" + l[0] + "</b><small>" + l[1] + '</small><span class="cv-meter" role="img" aria-label="' + l[0] + ": " + l[1] + '">' + cells + "</span></li>";
       }).join("") + "</ul>") +
-      blk("Off the clock", '<ul class="cv-tags soft">' + CV.traits.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>") +
-      blk("Take it with you", "<p>The same résumé as a PDF, to save or share.</p>" + cvGet());
+      sec("Off the clock", tags(CV.traits, "soft"));
+    return '<header class="cv-head"><h1 class="big" id="sheetTitle" tabindex="-1">Résumé</h1>' +
+      '<ul class="cv-facts"><li>' + PIN_SVG + esc(CV.where) + "</li><li>" + BAG_SVG + esc(CV.role) + ", " + esc(CV.at) + "</li><li>" + CLOCK_SVG + "<span><b>" + Math.floor(total / 12) + "+</b> years in UX</span></li></ul>" +
+      '<p class="lead">' + esc(CV.summary) + "</p>" + cvGet() + "</header>" +
+      sec("Career path", '<div class="cv-bar" aria-hidden="true">' + bar + '</div><div class="cv-ticks" aria-hidden="true">' + ticks + '</div><ol class="cv-key">' + key + "</ol>", CV.start[0] + "–now") +
+      '<div class="cv-grid">' + sec("Experience", '<div class="cv-cos">' + cos + "</div>", roles.length + " roles · " + CV.cos.length + " companies") +
+      '<aside class="cv-side" aria-label="Skills, education and languages">' + side + "</aside></div>" +
+      '<section class="cv-end"><div><h2>Take it with you</h2><p>The same résumé as a PDF, to save or share.</p></div>' + cvGet() + "</section>";
   }
   // Inside Claude's artifact viewer a plain download link does nothing, so there the PDF goes through the viewer's
   // downloads capability (it asks the visitor to confirm). Anywhere else, such as GitHub Pages, window.claude is
@@ -2411,7 +2512,7 @@ body.zoomed #scene{cursor:default}
     resume: { kicker: "My Resume", html: cvHtml },
     about: { kicker: "About Me", html: function () {
       return '<h1 class="big" id="sheetTitle" tabindex="-1">Hi, I\'m Omkar.</h1>' +
-        '<p class="lead">I\'m a Senior UX Designer in Pune with 5+ years of designing digital products, mostly for fintech and B2B SaaS teams.</p>' +
+        '<p class="lead">I\'m a Senior UX Designer in Nashik with 5+ years of designing digital products, mostly for fintech and B2B SaaS teams.</p>' +
         '<div class="blk"><h2>How I think</h2><div class="blk-body"><p>I run projects end to end, from research and structure to interface, testing and the conversations with clients. What I care about most is making complex products feel simple to the people who use them every day.</p></div></div>' +
         '<div class="blk"><h2>How I work</h2><div class="blk-body">' + DD_SVG + listHtml(PHASES) + "</div></div>" +
         '<div class="blk"><h2>Off the clock</h2><div class="blk-body"><p>Mostly gaming, which is probably why this homepage looks like a lobby.</p></div></div>';
@@ -2673,6 +2774,13 @@ body.zoomed #scene{cursor:default}
   function closeClicks(e) {
     if (e.target.closest("[data-close]")) { location.hash = "lobby"; return; }
     var cp = e.target.closest("[data-copy]"); if (cp) copyEmail(cp, "Copied", "Copy email");
+    var mo = e.target.closest("[data-more]");
+    if (mo) {
+      var open = mo.getAttribute("aria-expanded") !== "true";
+      [].forEach.call(mo.parentNode.querySelectorAll(".cv-pts li"), function (li, i) { if (i >= 4) li.hidden = !open; });
+      mo.setAttribute("aria-expanded", open ? "true" : "false");
+      mo.textContent = open ? "Show less" : "Show " + mo.getAttribute("data-more") + " more";
+    }
   }
   wrap.addEventListener("click", closeClicks);
   lap.addEventListener("click", closeClicks);
