@@ -2485,10 +2485,10 @@ body.zoomed #scene{cursor:default}
      Case studies open only after the visitor enters the password Omkar shares with them. This is a light gate for a
      static page: only a SHA-256 fingerprint of the password is stored here, but it keeps casual visitors out, not a
      determined one. Once entered, it is remembered for the rest of the visit.
-     LOCK_STRICT is the switch: false = anything typed opens the case study (for now); true = only the password whose
-     SHA-256 is LOCK_HASH opens it. To lock for real, set LOCK_STRICT to true and put the new password's hash in LOCK_HASH. */
-  var LOCK_STRICT = false;
-  var LOCK_HASH = "3a820fa27584525441810da8c026c081de9927141c84701633d4e86df9f8ea0c"; // used only when LOCK_STRICT is true
+     LOCK_STRICT is the switch: true = only the password whose SHA-256 is LOCK_HASH opens it; false = anything typed
+     opens it. To change the password, put the new password's SHA-256 (lowercase) in LOCK_HASH. */
+  var LOCK_STRICT = true;
+  var LOCK_HASH = "ad05dcca5181e72fc21306e39ba8bfa0aa33d3fd5b3448f0d4369996a4d4288a";
   var lockWrap = document.getElementById("lockWrap"), lockForm = document.getElementById("lockForm"), lockInput = document.getElementById("lockInput"),
       lockErr = document.getElementById("lockErr"), lockTarget = null, lockBack = null, passedLock = false;
   function lockOpen() {
