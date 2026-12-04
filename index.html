@@ -922,33 +922,30 @@ body.zoomed #scene{cursor:default}
     }
     if (MOODS[mood]) MOODS[mood].forEach(function (px) { g.fillStyle = GRIN_COL[px[2]]; g.fillRect(px[0], px[1], 1, 1); });
   }
-  // the top-bar avatar: a round profile picture drawn 40 x 40 and shown at exactly 40 CSS px, so every art pixel is
-  // the same size. The head is a tidied version of the 18 x 22 face: same proportions, one even skin tone with light
-  // shading instead of the photo's speckle, mirrored left to right, with even lilac space round it. CSS makes the circle.
-  var AV_FACE = [
-    "...HHHHHHHHHHHH...", ".HHHHHHHHHHHHHHHH.", "HHHHHHHHHHHHHHHHHH", "HHHHHHHHHHHHHHHHHH",
-    "HHHHHHHHHHHHHHHHHH", "HHHDSSSSSSSSSSDHHH", "HHDLLLLLLLLLLLLDHH", "HHSLLLLLLLLLLLLSHH",
-    "HDLLLLLLLLLLLLLLDH", "HSLLLLLLLLLLLLLLSH", "DSLHHHHLLLLHHHHLSD", "DSLLLLLLXXLLLLLLSD",
-    "DSLSHHLLXXLLHHSLSD", "DSLLLLLLXXLLLLLLSD", "DSLLLLLLXXLLLLLLSD", "BSLLLLLSSSSLLLLLSB",
-    "BBLLLLLLLLLLLLLLBB", "BBSLLLSBBBBSLLLSBB", "BBBSSBBBBBBBBSSBBB", "BBBBBBMMMMMMBBBBBB",
-    "BBBBBBBPPPPBBBBBBB", ".BBBBBBBBBBBBBBBB."
-  ];
-  var AV_COL = { H: "#1E1713", B: "#3D2A1F", D: "#6A4430", S: "#8C5B3E", L: "#A06A4A", X: "#B98060", M: "#22150F", P: "#6F4232" };
-  function paintAvatar(g) {
-    function row(y, x0, x1, c) { g.fillStyle = c; g.fillRect(x0, y, x1 - x0 + 1, 1); }
-    g.fillStyle = "#C8B6F4"; g.fillRect(0, 0, 40, 40);
-    // neck, with a shadow under the chin
-    row(28, 16, 23, "#55372A"); row(29, 16, 23, "#6A4430"); row(30, 16, 23, "#6A4430"); row(31, 17, 22, "#6A4430");
-    // black hoodie: shoulders widen step by step, crew neck round the neck (the circle trims the outer edge)
-    var HOOD = "#2E2A26";
-    row(29, 10, 15, HOOD); row(29, 24, 29, HOOD);
-    row(30, 7, 15, HOOD); row(30, 24, 32, HOOD);
-    row(31, 5, 16, HOOD); row(31, 23, 34, HOOD);
-    for (var y = 32; y < 40; y++) row(y, 3, 36, HOOD);
-    for (var j = 0; j < 22; j++) for (var i = 0; i < 18; i++) {
-      var ch = AV_FACE[j].charAt(i); if (ch === ".") continue;
-      g.fillStyle = AV_COL[ch]; g.fillRect(11 + i, 6 + j, 1, 1);
+  // the top-bar avatar: the same voxel figure as in the room, seen straight on, one voxel to one pixel at 40 CSS px.
+  // It uses the room figure's own face texture and colours: the hood either side of the head, the dark hood edge
+  // round the neck, the black hoodie with its two drawstrings. The figure is then lifted by the room's warm light
+  // (about 1.28x, measured off the rendered face) so it reads the same as the one in the scene. Lilac behind;
+  // CSS makes the circle.
+  function paintAvatar(out) {
+    var fig = document.createElement("canvas"); fig.width = fig.height = 40;
+    var g = fig.getContext("2d");
+    function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+    var HOOD = "#222025", HOOD_D = "#161418";
+    px(5, 32, 30, 8, HOOD);                               // hoodie body (30 voxels wide, like the figure)
+    px(8, 15, 3, 16, HOOD); px(29, 15, 3, 16, HOOD);      // the hood either side of the head
+    px(10, 16, 1, 12, HOOD_D); px(29, 16, 1, 12, HOOD_D); // its shadowed inner edge, set back from the face
+    px(9, 28, 22, 4, HOOD_D);                             // the hood's rolled edge round the neck
+    px(16, 33, 1, 7, "#EDE4D3"); px(23, 33, 1, 7, "#EDE4D3"); // drawstrings
+    var f = document.createElement("canvas"); f.width = 18; f.height = 22; paintFace(f.getContext("2d"), false);
+    g.drawImage(f, 11, 6);
+    var im = g.getImageData(0, 0, 40, 40), d = im.data;
+    for (var k = 0; k < d.length; k += 4) {
+      d[k] = Math.min(255, d[k] * 1.3); d[k + 1] = Math.min(255, d[k + 1] * 1.26); d[k + 2] = Math.min(255, d[k + 2] * 1.2);
     }
+    g.putImageData(im, 0, 0);
+    out.fillStyle = "#C8B6F4"; out.fillRect(0, 0, 40, 40);
+    out.drawImage(fig, 0, 0);
   }
   var logoFace = document.getElementById("logoFace"); if (logoFace) paintAvatar(logoFace.getContext("2d"));
   var fallbackFace = document.getElementById("fallbackFace"); if (fallbackFace) paintFace(fallbackFace.getContext("2d"), false);
