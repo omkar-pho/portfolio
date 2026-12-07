@@ -503,10 +503,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-hero-text{display:flex;flex-direction:column;gap:14px;min-width:0}
 .dbf-hero .case-title{color:inherit}
 .dbf-hero .case-lede{color:inherit;margin:0;max-width:27em}
-.dbf-chips{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.dbf-chips li{display:flex;flex-direction:column;gap:5px;min-width:118px;padding:10px 14px 11px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.18);border-radius:3px}
-.dbf-chips b{font-family:var(--pixel);font-size:clamp(24px,2.3vw,30px);font-weight:600;line-height:1}
-.dbf-chips span{font-size:13px;line-height:1.3;opacity:.88}
 .dbf-shot{margin:0;justify-self:end;width:min(100%,400px);background:#fff;border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(28,26,23,.3);overflow:hidden;transform:rotate(1.5deg)}
 .dbf-shot img{display:block;width:100%;height:auto}
 .dbf{--pc-ink:color-mix(in srgb,var(--pc) 66%,#000);padding-top:clamp(18px,2.2vw,28px)}
@@ -564,7 +560,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 /* numbers use the text face, condensed and bold, so 5 and S or 8 and B never read alike */
 .stat-val,.dbf-chips b,.dbf-num,.dbf-tag span,.dbf-from b,.dbf-n,.dbf-step,.dbf-goal-k b,.dbf-inv-key b{font-family:var(--num);font-weight:700;letter-spacing:0;font-variant-numeric:lining-nums tabular-nums;font-variation-settings:"wdth" 82,"opsz" 24}
 .stat-val{font-size:22px}
-.dbf-chips b{font-size:clamp(26px,2.5vw,32px);font-variation-settings:"wdth" 78,"opsz" 48;letter-spacing:-.01em}
 .dbf-num{font-size:17px}
 .dbf-tag span,.dbf-from b{font-size:13px}
 .dbf-n{font-size:1.08em}
@@ -689,7 +684,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-route li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:2px;padding-bottom:20px}
   .dbf-step{grid-row:span 2;margin:0}
   .dbf-route li:not(:last-child)::before,.dbf-route li:nth-child(3n):not(:last-child)::before{display:block;left:16px;right:auto;top:42px;bottom:4px;border-top:0;border-left:2px dashed rgba(28,26,23,.4)}
-  .dbf-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .dbf-goal-h{flex-direction:column;gap:10px}
   .dbf-inv-bar{gap:2px}
   .dbf-inv-bar i{height:20px}
@@ -728,8 +722,132 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 }
 @media (max-width:640px){
   .dbf-insights{grid-template-columns:minmax(0,1fr)}
-  .dbf-chips li{min-width:0;flex:1 1 90px}
   .dbf-fig.tall img{max-height:440px}
+}
+/* hero numbers: a quiet row split by hairlines, not boxes */
+.dbf-chips{list-style:none;margin:10px 0 0;padding:14px 0 0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;max-width:34em;border-top:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+.dbf-chips li{display:flex;flex-direction:column;gap:5px;min-width:0;padding:0 clamp(12px,1.4vw,20px);background:none;border:0;border-left:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:0}
+.dbf-chips li:first-child{padding-left:0;border-left:0}
+.dbf-chips b{font-size:clamp(24px,2.2vw,30px);line-height:1;white-space:nowrap;font-variation-settings:"wdth" 78,"opsz" 48;letter-spacing:-.01em}
+.dbf-chips span{font-size:13px;line-height:1.3;opacity:.82}
+@media (max-width:640px){
+  .dbf-chips{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+  .dbf-chips li{padding:0 14px}
+  .dbf-chips li:nth-child(odd){padding-left:0;border-left:0}
+  .dbf-chips li:last-child:nth-child(odd){grid-column:1/-1}
+}
+/* context: the aims, ticked; a still before and after beside it */
+.dbf-before.is-goals{border-style:solid;border-color:rgba(28,26,23,.28);background:#FBF8F2}
+.dbf-before.is-goals li::before{content:"✓";background:var(--pc);border-color:var(--pc);color:var(--pt);font-size:12px}
+.dbf-pair{margin:6px 0 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dbf-pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:start}
+.dbf-pair:not(.wide) .dbf-pair-row{width:min(400px,86vw)}
+.dbf-pair-item{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.dbf-pair-item img{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:18px 18px 4px 4px;box-shadow:5px 5px 0 rgba(28,26,23,.16)}
+.dbf-pair .dbf-ba-tag{margin:0}
+.dbf-cap,.dbf-fig figcaption{margin:0;font-family:var(--pixel);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.dbf-win{margin:0;width:100%;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:5px 5px 0 rgba(28,26,23,.16)}
+.dbf-win .dbf-hwin-bar{height:16px}
+.dbf-win img{display:block;width:100%;height:auto}
+.dbf-pair.wide .dbf-pair-item img{border:0;border-radius:0;box-shadow:none}
+.dbf-ctx.wide .dbf-pair{max-width:1160px}
+/* research: the persona card and what sits beside it */
+.dbf-research{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start}
+.dbf-persona,.dbf-rivals,.dbf-past,.dbf-type,.dbf-pal{padding:18px 20px 20px;background:#FBF8F2;border:1.5px solid var(--ink);border-radius:4px}
+.dbf-persona{box-shadow:5px 5px 0 rgba(28,26,23,.14)}
+.dbf-persona header{display:flex;align-items:center;gap:14px}
+.dbf-persona-mono{flex:none;width:56px;height:56px;display:grid;place-items:center;background:var(--pc);color:var(--pt);border-radius:3px;font:700 28px/1 var(--num);font-variation-settings:"wdth" 82,"opsz" 24}
+.dbf-persona h3{margin:2px 0 0;font-size:21px;font-weight:600;line-height:1.15}
+.dbf-persona-meta{margin:2px 0 0;font-size:14.5px;color:var(--ink-2)}
+.dbf-persona-bio{margin:14px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.dbf-persona-rows{margin:14px 0 0;display:grid;gap:12px}
+.dbf-persona-rows div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.dbf-persona-rows dt{padding-top:2px;font-family:var(--pixel);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pc-ink)}
+.dbf-persona-rows dd{margin:0}
+.dbf-persona-rows ul,.dbf-ticks{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.dbf-persona-rows li,.dbf-ticks li{position:relative;padding-left:16px;font-size:15px;line-height:1.45}
+.dbf-persona-rows li::before,.dbf-ticks li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--pc);border-radius:1px}
+.dbf-rival{margin-top:10px}
+.dbf-rival + .dbf-rival{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.dbf-rival h3{margin:0;font-size:18px;font-weight:600}
+.dbf-rival > p{margin:4px 0 10px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.dbf-rivals .dbf-note,.dbf-past .dbf-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.dbf-past-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dbf-past-grid .dbf-win:first-child{grid-column:1/-1}
+.dbf-past-grid .dbf-win{box-shadow:3px 3px 0 rgba(28,26,23,.14)}
+/* problems and what we did, side by side */
+.dbf-pairs{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.dbf-pairs li{display:grid;grid-template-columns:34px minmax(0,1fr) 44px minmax(0,1fr);gap:0 16px;align-items:stretch}
+.dbf-pairs .dbf-num{position:static;align-self:start;margin-top:16px}
+.dbf-prob,.dbf-fix{display:flex;flex-direction:column;gap:5px;padding:14px 18px 16px;border-radius:4px}
+.dbf-prob{border:1.5px dashed rgba(28,26,23,.45)}
+.dbf-prob .dbf-card-tag{color:var(--ink-2)}
+.dbf-fix{background:#FBF8F2;border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(28,26,23,.14)}
+.dbf-prob h3,.dbf-fix h3{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.dbf-prob p:last-child,.dbf-fix p:last-child{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.dbf-arrow{position:relative;align-self:center;height:2px;background:var(--ink)}
+.dbf-arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+/* task flow: numbered steps in rows of five */
+.dbf-flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 22px}
+.dbf-flow li{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 14px 14px;background:#FBF8F2;border:1.5px solid var(--ink);border-radius:4px}
+.dbf-flow li.u{background:color-mix(in srgb,var(--pc) 13%,#FBF8F2)}
+.dbf-flow li:not(:last-child)::after{content:"";position:absolute;right:-16px;top:24px;width:10px;height:2px;background:var(--ink)}
+.dbf-flow li:nth-child(5n)::after{display:none}
+.dbf-flow-k{display:flex;align-items:center;gap:8px;font-family:var(--pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.dbf-flow-k b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;background:var(--ink);color:var(--cream);border-radius:2px;font:700 13px/1 var(--num);font-variation-settings:"wdth" 82,"opsz" 24}
+.dbf-flow li.u .dbf-flow-k b{background:var(--pc);color:var(--pt)}
+.dbf-flow h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.3}
+.dbf-flow p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.dbf-flow-shots{margin-top:clamp(32px,4vw,52px)}
+.dbf-flow-shots .dbf-stage{max-width:760px;margin:0 auto}
+/* wireframes in a staggered row on a soft band */
+.dbf-strip{margin-top:26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);align-items:start;padding:clamp(18px,2.4vw,32px) clamp(18px,2.4vw,32px) clamp(54px,5vw,72px);background:rgba(28,26,23,.06);border-radius:6px}
+.dbf-strip .dbf-screen:nth-child(even){margin-top:40px}
+.dbf-strip .dbf-screen img{border-radius:clamp(10px,1.1vw,16px);box-shadow:4px 4px 0 rgba(28,26,23,.14)}
+/* visual system */
+.dbf-sys{margin-top:24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px clamp(20px,2.6vw,36px);align-items:start}
+.dbf-sys-side{display:grid;gap:14px}
+.dbf-type-row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.dbf-type-row + .dbf-type-row{padding-top:12px;border-top:1px solid var(--rule)}
+.dbf-type-aa{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--pc);color:var(--pt);border-radius:3px;font-size:21px;font-weight:600}
+.dbf-type-row div{display:flex;flex-direction:column;gap:2px}
+.dbf-type-row b{font-size:18px;font-weight:600}
+.dbf-type-row div span{font-size:14px;color:var(--ink-2)}
+.dbf-pal-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;margin-top:12px}
+.dbf-pal-k{font-size:14px;color:var(--ink-2)}
+.dbf-pal ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.dbf-pal li{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dbf-pal i{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%}
+.dbf-pal code{font:500 10.5px/1 var(--pixel);letter-spacing:.04em;color:var(--ink-2)}
+.dbf-sys-fig img{border-radius:6px}
+/* outcome: the one number that matters */
+.dbf-kpi{margin:22px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+.dbf-kpi b{font-family:var(--num);font-size:clamp(64px,8vw,112px);font-weight:700;line-height:.9;letter-spacing:-.02em;color:var(--pc-ink);font-variation-settings:"wdth" 76,"opsz" 48;font-variant-numeric:lining-nums}
+.dbf-kpi span{max-width:14em;font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.25}
+@media (max-width:900px){
+  .dbf-research,.dbf-sys{grid-template-columns:minmax(0,1fr)}
+  .dbf-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dbf-flow li:nth-child(5n)::after{display:block}
+  .dbf-flow li:nth-child(2n)::after{display:none}
+  .dbf-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:24px}
+  .dbf-strip::-webkit-scrollbar{display:none}
+  .dbf-strip .dbf-screen{flex:0 0 38%;scroll-snap-align:center;translate:none}
+  .dbf-strip .dbf-screen:nth-child(even){margin-top:0}
+}
+@media (max-width:640px){
+  .dbf-pair-row{gap:12px}
+  .dbf-pair.wide .dbf-pair-row{grid-template-columns:minmax(0,1fr)}
+  .dbf-pairs li{grid-template-columns:28px minmax(0,1fr);gap:8px 12px}
+  .dbf-pairs .dbf-num{margin-top:14px;width:28px;height:28px;font-size:15px}
+  .dbf-pairs .dbf-arrow{grid-column:2;justify-self:center;width:2px;height:18px}
+  .dbf-pairs .dbf-arrow::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+  .dbf-pairs .dbf-fix{grid-column:2}
+  .dbf-flow{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dbf-flow li:nth-child(n):not(:last-child)::after{display:block;right:auto;left:26px;top:auto;bottom:-13px;width:2px;height:12px}
+  .dbf-strip{margin:22px -20px 0;padding:18px 20px 20px;border-radius:0}
+  .dbf-strip .dbf-screen{flex-basis:56%}
+  .dbf-persona-rows div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .dbf-pal-row{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 .cards,.rail,.plate{transition:opacity .45s var(--ease)}
 body.zoomed .cards,body.zoomed .rail,body.zoomed .plate{opacity:0;pointer-events:none}
@@ -836,7 +954,7 @@ body.zoomed #scene{cursor:default}
 <aside class="cards" aria-label="Projects">
   <a class="card" href="#augmont" data-project="augmont" style="--c:#B8892A;--t:#F0CD7A">
     <span class="card-art"><canvas class="pix" data-icon="gold" aria-hidden="true"></canvas></span>
-    <span class="card-text"><span class="card-tag">Fintech</span><span class="card-title">Augmont</span><span class="card-line">Digital gold for jewellers. 10% more sign-ups.</span></span>
+    <span class="card-text"><span class="card-tag">Fintech</span><span class="card-title">Augmont</span><span class="card-line">One-stop digital gold app. 10% more sign-ups.</span></span>
   </a>
   <a class="card" href="#realization-tech" data-project="realization-tech" style="--c:#C4632B;--t:#F4A877">
     <span class="card-art"><canvas class="pix" data-icon="gantt" aria-hidden="true"></canvas></span>
@@ -2182,24 +2300,79 @@ body.zoomed #scene{cursor:default}
   var CASE_ORDER = ["augmont", "realization-tech", "fedex-kyc", "bihar-krishi"];
   var CASES = {
     "augmont": {
-      name: "Augmont", domain: "Fintech, B2B2C and B2B",
-      lede: "One place for jewellers to sell digital gold and look after their clients.",
-      stat: ["10%", "more registrations after launch", "Source: Yellow Slice case study"],
-      block: [["Product", "Digital gold platform for jewellers and partners"], ["Platforms", "Responsive website, mobile app"], ["Studio", "Yellow Slice"], ["My role", "Senior UX Designer"], ["Scope", "UX research, UX design, UI design, UX testing"]],
-      brief: ["Augmont lets jewellers and partners offer digital gold, SIPs, gold loans and EMI payments to their own customers.",
-              "The market was scattered and client records were thin. In the app, sections like Gold+, Gold Loans and asset management weren't attracting the right users, and long, multi-step processes were hurting conversion."],
-      found: [["Trust is the first sale", "Buyers and sellers were afraid of being cheated. Clear fees and visible security mattered more than any feature."],
-              ["No shared record of a trade", "There was no easy way to verify the other side, track a trade, or stay in touch until it closed."],
-              ["No data, no decisions", "Jewellers couldn't see their past trades, so they couldn't tell how their business was doing."]],
-      foundNote: "We also looked at India Gold and Rupeek for how they use calculators, gamification and doorstep gold loans.",
-      moves: [["A toolkit for the jeweller", "Client and portfolio management with real-time information."],
-              ["Data on both sides", "A franchise view that gives jewellers and partners the numbers they need to decide."],
-              ["Fewer steps", "Onboarding and other key flows cut down and simplified."],
-              ["Small habits that bring better users", "Round-off savings, and saving towards a target product."]],
-      result: ["Registrations went up 10% after launch, and users reported higher satisfaction."],
-      caption: "Augmont powers the jeweller. The jeweller offers gold products to their customers.",
-      fig: { nodes: [["a", 90, 180, "Augmont"], ["j", 320, 180, "Jewellers", 1], ["c", 560, 180, "Customers"], ["g", 245, 50, "Digital gold"], ["s", 395, 50, "SIPs"], ["l", 245, 310, "Gold loans"], ["e", 395, 310, "EMI"]],
-             edges: [["a", "j"], ["j", "c"], ["j", "g"], ["j", "s"], ["j", "l"], ["j", "e"]] },
+      // v2, built from blocks: a persona, problems and fixes, a task flow and the visual system, so it isn't all sliders
+      v: 2,
+      name: "Augmont", domain: "Fintech · Mobile app and responsive web",
+      lede: "Turning Augmont's app into one place for digital gold: quicker to join, easier to find your way around, and with more reasons to keep saving.",
+      hero: { shots: [["img/aug-onb.jpg", 600, 1298, "Onboarding: Invest in 100% pure gold, 24K 999 gold certified by BIS and NABL."],
+                      ["img/aug-home-long.jpg", 600, 3159, "The new home: today's gold price, the portfolio in grams, and a lowest-price nudge."],
+                      ["img/aug-sip.jpg", 600, 1298, "SIP summary: start an SIP to earn a Ram Mandir coin, with milestones and rewards."]] },
+      chips: [["10%", "more registrations after launch"], ["6 months", "from research to final UI"], ["5", "objectives agreed with Augmont"]],
+      facts: [["Client", "Augmont"], ["Role", "Senior UX Designer"], ["Team", "Yellow Slice: UX research, UX and UI design"], ["Platform", "Mobile app, responsive web"], ["Duration", "6 months"]],
+      tldr: [["Problem", "Gold+, Gold Loans and asset management weren't drawing the right users, and long, multi-step flows in a dated app were pulling conversion down."],
+             ["Approach", "Competitor analysis and personas, then new task flows, a sitemap and wireframes, then UI options, a design system and the final screens."],
+             ["Result", "A shorter onboarding, new ways to save like round-offs and goal-based SIPs, and 10% more registrations after launch."]],
+      blocks: [
+        { type: "context", h: "A century in gold, and an app that wasn't pulling its weight",
+          p: "Augmont is India's leading integrated gold company, from refining to retail. Its app sells digital gold, SIPs, gold loans and Gold+, but business from it was low: the interface was dated and the experience got in people's way.",
+          tags: ["B2C", "Digital gold", "SIPs", "Gold loans", "Gold+"],
+          goals: { t: "What Augmont asked for", items: ["More of the right users for Gold+, Gold Loans and asset management", "Higher conversion in the app", "A simpler onboarding", "An app and website that are easy to find your way around", "One place for everything to do with digital gold"] },
+          pair: { old: ["img/aug-old.jpg", 315, 430, "The old app: gold and silver rates, a grams-or-amount converter and a Quick Buy button."],
+                  now: ["img/aug-new.jpg", 315, 430, "The new SIP summary: gold and silver tabs, the price per gram with a price alert, and a trend chart."],
+                  cap: "The old app and the new SIP summary" } },
+        { type: "persona", label: "Research", h: "Designing for a careful first-time investor",
+          p: "A competitive analysis showed what Augmont lacked next to other gold apps, and the UX research gave us personas to design for.",
+          persona: { name: "Abhish", meta: "Student, 23",
+                     bio: "Studying for a bachelor's degree and keen on new ways to grow his money. He's at home with digital platforms and values convenience and efficiency.",
+                     rows: [["Pains", ["Not much money to invest", "Worried about security: wants biometrics and two-factor login", "Can't see what he's being charged"]],
+                            ["Goals", ["Invest in digital gold with confidence, with accurate prices and charges", "Keep up with the market and invest at the right time", "Use a platform with the latest security"]],
+                            ["Values", ["Hard-working, educated, into tech"]]] },
+          rivals: { t: "Competitor analysis",
+                    items: [["IndiaGold", "A fintech app for gold loans online, with flexible repayment.", ["Gamification to keep people engaged", "Calculators that make trading simpler", "Vaults run with partner banks, for security"]]],
+                    note: "Comparing apps like this showed the gaps in Augmont's own journey." } },
+        { type: "pairs", label: "Problems and fixes", h: "Three problems, and what we did about each",
+          items: [["Not enough of the right users", "Gold+, Gold Loans and asset management drew few quality users, which meant lower conversion and revenue.", "New reasons to save", "A round-off feature, and the option to save towards a product as a target, to bring in users who stay."],
+                  ["Conversion was falling", "Processes were complex and had many steps.", "Fewer steps", "Several processes, onboarding included, were simplified and cut down."],
+                  ["A dated, hard-to-use app", "Navigation was difficult and the interface looked old, so traffic and engagement suffered.", "A clearer, friendlier look", "A refreshed interface, with illustrations and icons throughout."]] },
+        { type: "flow", label: "Task flow", h: "Onboarding in nine steps, with security built in",
+          p: "The research and personas shaped new task flows. Onboarding is one short path: returning users skip straight to Home, and new users set up a PIN and fingerprint unlock on the way.",
+          who: { u: "You", s: "App" },
+          steps: [["u", "Opens the app", "A splash, then a short walkthrough to skip or start"],
+                  ["u", "Enters a phone number", "An invalid number is caught right away"],
+                  ["s", "Sends an OTP", "It can be resent after two minutes"],
+                  ["u", "Verifies the OTP", "Returning users go straight to Home"],
+                  ["u", "Sets a 6-digit PIN", ""],
+                  ["s", "Offers fingerprint unlock", "Allow it, or not now"],
+                  ["u", "Adds name and email", "A referral code is optional, and checked before moving on"],
+                  ["s", "Asks three or four quick questions", "To personalise the app; they can be skipped"],
+                  ["s", "Opens Home with a short tour", "A referral reward pops up here"]],
+          shots: [["img/aug-onb.jpg", 600, 1298, "Walkthrough", "A walkthrough screen: Invest in 100% pure gold, with Next and Skip."],
+                  ["img/aug-pin.jpg", 600, 1298, "PIN and fingerprint", "After setting a security PIN, a sheet offers to unlock with a fingerprint, or not now."],
+                  ["img/aug-done.jpg", 600, 1298, "Account ready", "Congratulations, your account is ready: the OTP is verified and the account is set to invest."]] },
+        { type: "moves", label: "Key screens", h: "A home and SIPs that give people reasons to come back",
+          items: [
+            { k: "Screen", t: "A home that shows your gold and what to do next",
+              p: "Home opens on today's gold price and the portfolio in grams of gold, silver and Gold+ earned. Below that: a nudge when gold is at a three-month low, an SIP step-up calculator, savings levels, gifting and referrals, gold coins to buy and a way into silver.",
+              scroll: ["img/aug-home-long.jpg", 600, 3159, "The full home screen: gold price, portfolio, a lowest-price nudge, SIP step-up, savings levels, gift and refer cards, gold coins to buy, and silver.", "Home, scrolls as you read"] },
+            { k: "Screen", t: "Save towards something you want",
+              p: "An SIP can have a goal, like earning a Ram Mandir coin, with milestones and scratch-card rewards on the way. An SIP can be paused for one to three months, and paying a jeweller with digital gold says clearly when the balance falls short.",
+              shots: [["img/aug-sip.jpg", 600, 1298, "SIP goal", "SIP summary: start an SIP to earn a Ram Mandir coin, with milestones and scratch-card rewards."],
+                      ["img/aug-pause.jpg", 600, 1298, "Pause an SIP", "A sheet to pause an SIP for one, two or three months, or until it's restarted."],
+                      ["img/aug-pay.jpg", 600, 1298, "Pay a jeweller", "Paying a jeweller with digital gold, with a clear message when the balance isn't enough."]] }
+          ] },
+        { type: "system", label: "Visual design", h: "A design system in deep teal and gold",
+          p: "Once Augmont approved a UI direction, we built a design system and drew every screen from it: two typefaces, a teal-and-gold palette, a set of line icons and reusable components.",
+          fonts: [["Cabinet Grotesk", "Bold, Semibold, Medium, Regular, Light"], ["Gilroy", "Bold, Semibold, Medium, Regular, Light"]],
+          colors: [["Primary", ["#013443", "#D69A2D"]], ["Secondary", ["#CAFFFD", "#F5ECCC", "#E4E8E9"]], ["Others", ["#0D576C", "#633620", "#393E40"]]],
+          img: ["img/aug-comps.jpg", 1140, 835, "UI components: a Gold+ card, a loan instalment card, order status, a gold price chart, a growth calculator and a returns gauge."],
+          cap: "UI components" }
+      ],
+      outcome: {
+        h: "Launched, and registrations went up",
+        kpi: ["10%", "more user registrations since launch"],
+        p: "The redesigned app launched just before the Ganpati festival. Since then, user registrations are up 10%, and users report higher satisfaction.",
+        modules: ["Onboarding", "Home", "SIPs", "Gold+", "Gold loans", "Shop", "Pay at a jeweller", "Design system"]
+      },
       sources: [["Yellow Slice: Augmont", "https://www.yellowslice.in/project/augmont"]]
     },
     "realization-tech": {
@@ -2210,7 +2383,7 @@ body.zoomed #scene{cursor:default}
       hero: { src: "img/rt-dash.jpg",
               wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
                      ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
-      chips: [["7", "modules redesigned"], ["4", "goals set for the redesign"], ["2", "visual styles explored"], ["2", "UI samples, one chosen"]],
+      chips: [["7", "desktop modules redesigned"], ["4", "goals the redesign answers to"]],
       facts: [["Client", "Realization Technologies"], ["Role", "UX Designer"], ["Team", "Yellow Slice: UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
       tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
              ["My role", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
@@ -2283,25 +2456,88 @@ body.zoomed #scene{cursor:default}
       }
     },
     "fedex-kyc": {
-      name: "FedEx KYC", domain: "Onboarding and compliance, B2C and B2B",
-      lede: "Turning FedEx's eKYC into one guided route that people can finish on the first try.",
-      stat: ["22%", "faster KYC turnaround", "Source: Yellow Slice case study"],
-      block: [["Product", "eKYC microsite"], ["Platforms", "Responsive website"], ["Studio", "Yellow Slice"], ["My role", "Senior UX Designer"], ["Scope", "UX research, UX design, UI design"]],
-      brief: ["Before they can ship, individuals and businesses complete KYC on a FedEx microsite. Too many people were getting stuck halfway.",
-              "Steps weren't clear, progress wasn't visible, the language was full of jargon, and OTP delays and downtime made a slow process feel broken."],
-      found: [["People want the map first", "Users wanted to know every step before they started."],
-              ["Jargon stops first-timers", "Technical terms led to mistakes and second-guessing."],
-              ["Predictable feels safe", "A steady, transparent journey made people comfortable sharing their ID documents."]],
-      foundNote: "We reviewed the existing screens and flows, and compared how DHL, UPS and Blue Dart handle onboarding and support.",
-      moves: [["One route for three kinds of applicant", "Personal, Business and Others now follow the same one-way flow."],
-              ["Progress you can see", "Every screen shows where you are and what's left."],
-              ["Plain words", "Technical terms rewritten so a first-time user understands them."],
-              ["Help at the right moment", "Prompts during document upload and verification, plus a recommended chatbot and FAQ."]],
-      movesNote: "The visual system stayed true to FedEx: FedEx Sans, the purple and orange palette, and a set of colourful icons.",
-      result: ["KYC turnaround got 22% faster. With clearer paths, more people finished identity verification with confidence."],
-      caption: "Three kinds of applicant, one guided route, progress at every step.",
-      fig: { nodes: [["p", 60, 80, "Personal"], ["b", 60, 180, "Business"], ["o", 60, 280, "Others"], ["m", 190, 180, "", 2], ["s1", 290, 180, "Details"], ["s2", 400, 180, "Documents"], ["s3", 505, 180, "Verify"], ["s4", 600, 180, "Done", 1]],
-             edges: [["p", "m"], ["b", "m"], ["o", "m"], ["m", "s1"], ["s1", "s2"], ["s2", "s3"], ["s3", "s4"]] },
+      // v2, built from blocks, like Augmont
+      v: 2,
+      name: "FedEx KYC", domain: "Logistics · Responsive web",
+      lede: "Redesigning FedEx's KYC microsite in India so individuals and businesses can get through KYC, and get their shipments cleared, without getting lost.",
+      hero: { shots: [["img/fdx-req.jpg", 600, 1211, "Required documents: tabs for individual, company and others, with answers to common questions."],
+                      ["img/fdx-home.jpg", 600, 1301, "The KYC microsite home: Submit KYC, Update KYC and Submit AD Code, with Ask FedEx."],
+                      ["img/fdx-faq.jpg", 600, 1298, "Frequently asked questions: search, topics like the KYC process and OTP, and top questions."]] },
+      chips: [["22%", "faster KYC turnaround"], ["3", "kinds of applicant, one route"], ["8–10", "weeks from research to final UI"]],
+      facts: [["Client", "FedEx"], ["Role", "Senior UX Designer"], ["Team", "Yellow Slice: UX research, UX and UI design"], ["Platform", "Responsive website"], ["Duration", "8–10 weeks"]],
+      tldr: [["Problem", "The old microsite sent people back and forth, used jargon, and suffered OTP delays and downtime. First-timers got lost and support requests went up."],
+             ["Approach", "We studied the old screens, wrote personas, redesigned the information architecture and task flows, then took approved UI samples to final screens."],
+             ["Result", "One way through KYC for personal, business and other applicants, plain language and built-in help, and a 22% faster KYC turnaround."]],
+      blocks: [
+        { type: "context", h: "KYC stands between a parcel and customs clearance",
+          p: "FedEx ships to more than 220 countries. In India, people and companies receiving shipments complete KYC on a FedEx microsite so their parcels can clear customs. The old site made that harder than it needed to be.",
+          tags: ["Individuals", "Businesses", "Import clearance", "Responsive web"],
+          goals: { t: "What we set out to do", items: ["Study the past screens and find what to improve", "Improve the user journey so the process runs faster", "Create an engaging interface that brings more people to the site"] },
+          pair: { wide: true,
+                  old: ["img/fdx-old.jpg", 1400, 652, "The old welcome page: three orange buttons in a box over a photo, each under a long instruction."],
+                  now: ["img/fdx-new.jpg", 1440, 1024, "The new microsite home: Submit KYC, Update KYC and Submit AD Code as clear banners, with call-back and Ask FedEx at hand."],
+                  cap: "The old welcome page and the new microsite home" } },
+        { type: "persona", label: "Research", h: "Starting from the old screens, and the people stuck on them",
+          p: "We went through the past screens to find where people struggled, and wrote personas for the users most likely to come to the site.",
+          persona: { name: "Avinash Kapoor", meta: "Individual, 24",
+                     bio: "A software engineer at a small firm in Mumbai. His cousin is shipping him a PlayStation 5 that's out of stock in India, and it's stuck in transit because his KYC isn't complete.",
+                     rows: [["Pains", ["Doesn't know how to fill in the KYC documents"]], ["Goals", ["Get his parcel as quickly as possible"]], ["Values", ["Eager, excited"]]] },
+          past: { t: "Past screens we reviewed",
+                  items: [["img/fdx-past-steps.jpg", 1000, 422, "The old instructions page: a long list of numbered steps for using the microsite."],
+                          ["img/fdx-past-faq.jpg", 1000, 468, "The old FAQ: dense paragraphs about regulations."],
+                          ["img/fdx-past-form.jpg", 1000, 477, "The old form: grey fields with capitalised labels and a captcha."]],
+                  note: "We also looked at how DHL, UPS and Blue Dart handle onboarding: clear steps, key requirements early, and support at every touchpoint." } },
+        { type: "pairs", label: "Problems and fixes", h: "Four problems, and what we did about each",
+          items: [["Back and forth", "The older flow kept sending people back a step.", "One way through", "A new task flow gives all three kinds of applicant, personal, business and others, one smooth, one-way route."],
+                  ["Lost first-timers", "First-time users couldn't follow the journey, so support requests went up.", "Help built in", "A simpler journey, plus a chatbot and FAQ we recommended, for quick answers."],
+                  ["OTP delays and downtime", "Technical issues got in the way of the experience.", "Faster, steadier servers", "We recommended technical upgrades alongside the design, so the server responds quickly and without interruption."],
+                  ["Jargon", "Complex terms meant people couldn't spot their own mistakes quickly.", "Plain words", "Terms rewritten so anyone can understand them, with fewer chances to go wrong."]] },
+        { type: "flow", label: "Task flow", h: "Resubmitting documents, from email to audit",
+          p: "We designed the task flows with UX principles and usability pointers. This one covers a common case: the auditor needs more documents from someone who has already applied.",
+          who: { u: "User", s: "Site" },
+          steps: [["u", "Gets an email asking for documents", "With a new reference ID and a link"],
+                  ["s", "Opens the sign-up page", "Shipment and contact details are already filled in"],
+                  ["u", "Enters the reference ID", "And asks for an OTP"],
+                  ["s", "Checks the details and emails an OTP", "A wrong code can be re-entered, or resent when the timer ends"],
+                  ["s", "Shows every KYC step in a wizard", "Steps that need attention are marked red"],
+                  ["u", "Picks a step that needs work", ""],
+                  ["s", "Lists exactly which documents to add", "Leaving warns that the KYC will be rejected"],
+                  ["u", "Uploads them and accepts the declaration", "With the document's number and expiry date"],
+                  ["s", "Shows a review summary", "Every step at a glance, each one editable; submit or save"],
+                  ["s", "Confirms it's gone to audit", "An email confirms the documents were received"]] },
+        { type: "strip", label: "Wireframes", h: "Wireframes first, for every step",
+          p: "With what we learned from the old screens and the new task flows, we made high-fidelity wireframes before any visual design. Explainers like ‘What is IEC?’ were part of them from the start.",
+          imgs: [["img/fdx-wf-importer.jpg", 480, 1039, "Type of importer", "Wireframe: choose the type of importer and of consignee."],
+                 ["img/fdx-wf-iec.jpg", 480, 1039, "IEC selection", "Wireframe: enter or choose an Importer Exporter Code."],
+                 ["img/fdx-wf-what.jpg", 480, 1039, "What is IEC?", "Wireframe: a sheet explaining what an IEC is, in plain words."],
+                 ["img/fdx-wf-upload.jpg", 480, 1039, "Upload documents", "Wireframe: upload a mandatory document, with an image-quality check."],
+                 ["img/fdx-wf-review.jpg", 480, 1039, "Review summary", "Wireframe: every detail grouped by step, each with an edit button, and Submit."]] },
+        { type: "moves", label: "Key screens", h: "Clear routes, clear requirements, help at hand",
+          items: [
+            { k: "Screen", t: "Three routes from the first screen",
+              p: "The microsite opens on one question, what are you looking for today, with three routes: submit KYC, update an incomplete one, or submit an AD code. Applicants then say whether they're an individual, a company or something else, and see only the documents that apply to them.",
+              shots: [["img/fdx-home.jpg", 600, 1301, "Three routes", "The microsite home: Submit KYC, Update KYC and Submit AD Code."],
+                      ["img/fdx-consignee.jpg", 390, 844, "Who's applying", "Consignee details: individual, company or others, then GST registration and company details."],
+                      ["img/fdx-req.jpg", 600, 1211, "What you'll need", "Required documents by type of applicant, with answers to common questions."]] },
+            { k: "Screen", t: "Progress and help on every step",
+              p: "Every step shows how far along you are and roughly how long it takes. Document lists say which one is preferred, Ask FedEx is always a tap away, and declining the terms explains what happens before anything is reset.",
+              shots: [["img/fdx-docs.jpg", 600, 1298, "Progress", "Documentation: 80% done and about four minutes left, with Add additional documents."],
+                      ["img/fdx-docsel.jpg", 600, 1298, "Preferred document", "Choosing documents: Aadhar card is marked as preferred for identity and address."],
+                      ["img/fdx-decline.jpg", 600, 1298, "Before you decline", "A sheet explaining that declining the terms resets the form, with Proceed anyway and Back to T&C."]] }
+          ] },
+        { type: "system", label: "Visual design", h: "On brand: FedEx Sans, purple and orange",
+          p: "UI samples went to the stakeholders first, and the final screens followed the approved one. We kept to FedEx's own type and colours, added gradients and colourful icons, and kept text in neutral greys and black.",
+          fonts: [["FedEx Sans", "Bold, Semibold, Medium, Regular, Light"]],
+          colors: [["Primary", ["#4D1C8C", "#FF6200"]], ["Gradient", ["#4D1C8C,#FF6200"]], ["Semantic", ["#ED4554", "#45ED7E", "#F2F2F2"]], ["Text", ["#FAFBFC", "#A1A1A1", "#666666", "#282C32", "#4D1C8C"]]],
+          img: ["img/fdx-comps.jpg", 1480, 587, "UI components: a selectable card, Ask FedEx, a Submit KYC banner, an upload box with an image-quality check, an IEC option and a video card."],
+          cap: "UI components" }
+      ],
+      outcome: {
+        h: "Clearer paths, and faster KYC",
+        kpi: ["22%", "faster KYC turnaround"],
+        p: "With a clearer interface and registration paths, the microsite became easier to use, people completed identity verification with confidence, and KYC turnaround got 22% faster.",
+        modules: ["Microsite home", "Submit KYC", "Update KYC", "Submit AD code", "Consignee details", "Documents", "Review and submit", "FAQ", "Design system"]
+      },
       sources: [["Yellow Slice: FedEx", "https://www.yellowslice.in/project/fedex"]]
     },
     "bihar-krishi": {
@@ -2380,9 +2616,9 @@ body.zoomed #scene{cursor:default}
     }
   };
   var LINES = {
-    "augmont": ["Fintech, web and mobile app", "A digital gold platform for jewellers to trade gold and manage clients. <strong>10% more registrations after launch.</strong>"],
+    "augmont": ["Fintech, mobile app and web", "A one-stop digital gold app, with a shorter onboarding and new ways to save. <strong>10% more registrations after launch.</strong>"],
     "realization-tech": ["B2B SaaS, desktop web app", "An enterprise project management tool, redesigned so clients can find their way around it and see what needs them."],
-    "fedex-kyc": ["Onboarding and compliance, responsive web", "eKYC turned into one guided route for individuals and businesses. <strong>22% faster KYC turnaround.</strong>"],
+    "fedex-kyc": ["Logistics, responsive web", "FedEx's KYC microsite, turned into one clear route for individuals and businesses. <strong>22% faster KYC turnaround.</strong>"],
     "bihar-krishi": ["GovTech, mobile app", "Advice, schemes and market prices in one place, for farmers who are new to smartphones."]
   };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -2444,7 +2680,7 @@ body.zoomed #scene{cursor:default}
       '<div class="lap-hero-top"><span class="lap-kicker">Case study</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>' +
       '<div class="dbf-hero-main"><div class="dbf-hero-text"><p class="lap-domain">' + esc(c.domain) + "</p>" +
       '<h1 class="case-title" id="sheetTitle" tabindex="-1">' + esc(c.name) + '</h1><p class="case-lede">' + esc(c.lede) + "</p>" +
-      '<ul class="dbf-chips">' + c.chips.map(function (x) { return '<li><b data-n="' + esc(x[0]) + '">' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ul></div>" +
+      '<ul class="dbf-chips" style="--n:' + c.chips.length + '">' + c.chips.map(function (x) { return '<li><b data-n="' + esc(x[0]) + '">' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ul></div>" +
       (c.hero.wins ? '<div class="dbf-hwins">' + c.hero.wins.map(function (x, k) {
           return '<figure class="dbf-hwin k' + k + '" style="--sp:' + [26, -14][k % 2] + '"><span class="dbf-hwin-bar" aria-hidden="true"><i></i><i></i><i></i></span>' + img(x, "", false) + "</figure>"; }).join("") + "</div>"
       : c.hero.shots ? '<div class="dbf-hshots">' + c.hero.shots.map(function (x, k) {
@@ -2461,15 +2697,33 @@ body.zoomed #scene{cursor:default}
                 '<input type="range" min="0" max="100" value="50" aria-label="' + esc(label) + '"></div>' +
         "<figcaption>" + esc(b.cap) + "</figcaption></figure>";
     }
-    var cx = c.context, cmp = cx.compare;
-    var ba = cmp ? baHtml(cmp, ["Before", "After"], cmp.label || "Compare the old and new home screens: 0 shows the new one, 100 the old one") : "";
-    var ctx = sec("Context", cx.h, '<div class="dbf-ctx' + (ba ? " has-ba" : "") + (cmp && cmp.wide ? " wide" : "") + '"><div class="dbf-ctx-text"><p class="dbf-p rv">' + esc(cx.p) + '</p><ul class="dbf-tags rv">' + li(cx.tags) + "</ul>" +
-      (cx.before ? '<div class="dbf-before rv"><p class="dbf-card-tag">' + esc(cx.before.t) + "</p><ul>" + li(cx.before.items) + "</ul></div>" : "") + "</div>" + ba + "</div>");
-    var learned = sec(c.learned.label || "What we learned", c.learned.h, '<p class="dbf-p rv">' + esc(c.learned.p) + '</p><ol class="dbf-insights">' +
-      c.learned.items.map(function (it, i) { return '<li class="rv"' + d(i) + ' id="' + id + "-i" + (i + 1) + '"><span class="dbf-num">' + (i + 1) + "</span><h3>" + esc(it[0]) + "</h3><p>" + esc(it[1]) + "</p></li>"; }).join("") + "</ol>");
-    var proc = "";
-    if (c.process) {
-      var inv = c.process.inv, invHtml = "";
+    // a still before and after: two screens side by side, each with its tag; wide ones are desktop pages in browser windows
+    var BAR = '<span class="dbf-hwin-bar" aria-hidden="true"><i></i><i></i><i></i></span>';
+    function pairHtml(b) {
+      function one(x, tag, k) {
+        return '<figure class="dbf-pair-item"><span class="dbf-ba-tag ' + k + '">' + esc(tag) + "</span>" + (b.wide ? '<div class="dbf-win">' + BAR + img(x) + "</div>" : img(x)) + "</figure>";
+      }
+      return '<div class="dbf-pair' + (b.wide ? " wide" : "") + ' rv"><div class="dbf-pair-row">' + one(b.old, "Before", "b") + one(b.now, "After", "a") + "</div>" +
+        (b.cap ? '<p class="dbf-cap">' + esc(b.cap) + "</p>" : "") + "</div>";
+    }
+    function stageHtml(shots) {
+      return '<div class="dbf-stage">' + shots.map(function (x, k) {
+        return '<figure class="dbf-screen rv"' + d(k + 1).replace('"', '"--sp:' + SP[k % 3] + ";") + ">" + img([x[0], x[1], x[2], x[4]]) + "<figcaption>" + esc(x[3]) + "</figcaption></figure>"; }).join("") + "</div>";
+    }
+    function ctxBlock(cx) {
+      var cmp = cx.compare, wide = (cmp && cmp.wide) || (cx.pair && cx.pair.wide);
+      var fig = cmp ? baHtml(cmp, ["Before", "After"], cmp.label || "Compare the old and new home screens: 0 shows the new one, 100 the old one") : cx.pair ? pairHtml(cx.pair) : "";
+      var list = cx.before ? '<div class="dbf-before rv"><p class="dbf-card-tag">' + esc(cx.before.t) + "</p><ul>" + li(cx.before.items) + "</ul></div>"
+        : cx.goals ? '<div class="dbf-before is-goals rv"><p class="dbf-card-tag">' + esc(cx.goals.t) + "</p><ul>" + li(cx.goals.items) + "</ul></div>" : "";
+      return sec(cx.label || "Context", cx.h, '<div class="dbf-ctx' + (fig ? " has-ba" : "") + (wide ? " wide" : "") + '"><div class="dbf-ctx-text"><p class="dbf-p rv">' + esc(cx.p) + '</p><ul class="dbf-tags rv">' + li(cx.tags) + "</ul>" +
+        list + "</div>" + fig + "</div>");
+    }
+    function learnedBlock(l) {
+      return sec(l.label || "What we learned", l.h, '<p class="dbf-p rv">' + esc(l.p) + '</p><ol class="dbf-insights">' +
+        l.items.map(function (it, i) { return '<li class="rv"' + d(i) + ' id="' + id + "-i" + (i + 1) + '"><span class="dbf-num">' + (i + 1) + "</span><h3>" + esc(it[0]) + "</h3><p>" + esc(it[1]) + "</p></li>"; }).join("") + "</ol>");
+    }
+    function procBlock(pr) {
+      var inv = pr.inv, invHtml = "";
       if (inv) {
         var total = inv.groups.reduce(function (t, g) { return t + g[2]; }, 0), cells = "", ci = 0;
         inv.groups.forEach(function (g) { for (var k = 0; k < g[2]; k++) cells += '<i class="' + g[0] + '" style="--i:' + (ci++) + '"></i>'; });
@@ -2478,11 +2732,11 @@ body.zoomed #scene{cursor:default}
           '<ul class="dbf-inv-key">' + inv.groups.map(function (g) { return '<li><i class="' + g[0] + '"></i><b>' + g[2] + "</b>" + esc(g[1]) + "</li>"; }).join("") + "</ul>" +
           '<p class="dbf-note">' + esc(inv.p) + "</p></div>";
       }
-      proc = sec("How I ran it", c.process.h, '<ol class="dbf-route">' + c.process.steps.map(function (st, i) {
+      return sec(pr.label || "How I ran it", pr.h, '<ol class="dbf-route">' + pr.steps.map(function (st, i) {
           return '<li class="rv"' + d(i) + '><span class="dbf-step">' + (i + 1) + "</span><b>" + esc(st[0]) + "</b><p>" + esc(st[1]) + "</p></li>"; }).join("") + "</ol>" +
-        invHtml + (c.process.note ? '<p class="dbf-p dbf-proc-note rv">' + esc(c.process.note) + "</p>" : ""));
+        invHtml + (pr.note ? '<p class="dbf-p dbf-proc-note rv">' + esc(pr.note) + "</p>" : ""));
     }
-    var mv = c.moves, count = 0, SP = [-26, 22, -12];
+    var count = 0, SP = [-26, 22, -12];
     function moveHtml(m) {
       var i = count++, stage;
       if (m.ba) {
@@ -2490,30 +2744,73 @@ body.zoomed #scene{cursor:default}
       } else if (m.scroll) {
         stage = '<figure class="dbf-scroller rv"><div class="dbf-scroller-win">' + img(m.scroll) + '<i class="dbf-thumb" aria-hidden="true"></i></div><figcaption>' + esc(m.scroll[4]) + "</figcaption></figure>";
       } else {
-        stage = '<div class="dbf-stage">' + m.shots.map(function (x, k) {
-          return '<figure class="dbf-screen rv"' + d(k + 1).replace('"', '"--sp:' + SP[k % 3] + ";") + ">" + img([x[0], x[1], x[2], x[4]]) + "<figcaption>" + esc(x[3]) + "</figcaption></figure>"; }).join("") + "</div>";
+        stage = stageHtml(m.shots);
       }
-      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">Move <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
-        '<p class="dbf-from">From ' + (c.learned.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(c.learned.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p></div>" + stage + "</li>";
+      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">' + esc(m.k || "Move") + ' <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
+        (m.from && c.learned ? '<p class="dbf-from">From ' + (c.learned.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(c.learned.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p>" : "") + "</div>" + stage + "</li>";
     }
     // on phones a list of moves is a row of cards you swipe through; the dots under it say which card is in view
     function moveList(list) {
       return '<ol class="dbf-moves">' + list.map(moveHtml).join("") + '</ol><p class="dbf-dots" aria-hidden="true">' +
         list.map(function (m, k) { return k ? "<i></i>" : '<i class="on"></i>'; }).join("") + "</p>";
     }
-    var movesBody = mv.goals ? mv.goals.map(function (g, gi) {
-        return '<div class="dbf-goal"><div class="dbf-goal-h rv"><span class="dbf-goal-k">Goal <b>' + (gi + 1) + "</b></span><div><h3>" + esc(g[0]) + "</h3><p>" + esc(g[1]) + "</p></div></div>" +
-          moveList(mv.items.filter(function (m) { return m.g === gi; })) + "</div>";
-      }).join("") : moveList(mv.items);
-    var moves = sec("Key decisions", mv.h, movesBody);
+    function movesBlock(mv) {
+      return sec(mv.label || "Key decisions", mv.h, (mv.p ? '<p class="dbf-p rv">' + esc(mv.p) + "</p>" : "") + (mv.goals ? mv.goals.map(function (g, gi) {
+          return '<div class="dbf-goal"><div class="dbf-goal-h rv"><span class="dbf-goal-k">Goal <b>' + (gi + 1) + "</b></span><div><h3>" + esc(g[0]) + "</h3><p>" + esc(g[1]) + "</p></div></div>" +
+            moveList(mv.items.filter(function (m) { return m.g === gi; })) + "</div>";
+        }).join("") : moveList(mv.items)));
+    }
+    // a persona card, with what the competitors do or the old screens we started from beside it
+    function personaBlock(b) {
+      var pe = b.persona, side = "";
+      var card = '<article class="dbf-persona rv"><header><span class="dbf-persona-mono" aria-hidden="true">' + esc(pe.name.charAt(0)) + '</span><div><p class="dbf-card-tag">Persona</p><h3>' + esc(pe.name) + '</h3><p class="dbf-persona-meta">' + esc(pe.meta) + "</p></div></header>" +
+        '<p class="dbf-persona-bio">' + esc(pe.bio) + '</p><dl class="dbf-persona-rows">' + pe.rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd><ul>" + li(r[1]) + "</ul></dd></div>"; }).join("") + "</dl></article>";
+      if (b.rivals) side = '<div class="dbf-rivals rv"' + d(1) + '><p class="dbf-card-tag">' + esc(b.rivals.t) + "</p>" + b.rivals.items.map(function (r) {
+          return '<div class="dbf-rival"><h3>' + esc(r[0]) + "</h3><p>" + esc(r[1]) + '</p><ul class="dbf-ticks">' + li(r[2]) + "</ul></div>"; }).join("") + (b.rivals.note ? '<p class="dbf-note">' + esc(b.rivals.note) + "</p>" : "") + "</div>";
+      if (b.past) side = '<div class="dbf-past rv"' + d(1) + '><p class="dbf-card-tag">' + esc(b.past.t) + '</p><div class="dbf-past-grid">' + b.past.items.map(function (x) {
+          return '<figure class="dbf-win">' + BAR + img(x) + "</figure>"; }).join("") + "</div>" + (b.past.note ? '<p class="dbf-note">' + esc(b.past.note) + "</p>" : "") + "</div>";
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-research">' + card + side + "</div>");
+    }
+    // each problem next to what we did about it
+    function pairsBlock(b) {
+      return sec(b.label, b.h, (b.p ? '<p class="dbf-p rv">' + esc(b.p) + "</p>" : "") + '<ol class="dbf-pairs">' + b.items.map(function (it, i) {
+        return '<li class="rv"' + d(i) + '><span class="dbf-num">' + (i + 1) + '</span><div class="dbf-prob"><p class="dbf-card-tag">Problem</p><h3>' + esc(it[0]) + "</h3><p>" + esc(it[1]) + "</p></div>" +
+          '<span class="dbf-arrow" aria-hidden="true"></span><div class="dbf-fix"><p class="dbf-card-tag">What we did</p><h3>' + esc(it[2]) + "</h3><p>" + esc(it[3]) + "</p></div></li>"; }).join("") + "</ol>");
+    }
+    // a task flow as numbered steps: the person's steps are tinted, the system's are plain
+    function flowBlock(b) {
+      var steps = '<ol class="dbf-flow">' + b.steps.map(function (s, i) {
+        return '<li class="rv ' + s[0] + '"' + d(i % 5) + '><span class="dbf-flow-k"><b>' + (i + 1) + "</b>" + esc(b.who[s[0]]) + "</span><h3>" + esc(s[1]) + "</h3>" + (s[2] ? "<p>" + esc(s[2]) + "</p>" : "") + "</li>"; }).join("") + "</ol>";
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + "</p>" + steps + (b.shots ? '<div class="dbf-flow-shots">' + stageHtml(b.shots) + "</div>" : ""));
+    }
+    // a row of wireframes, staggered
+    function stripBlock(b) {
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-strip">' + b.imgs.map(function (x, k) {
+        return '<figure class="dbf-screen rv"' + d(k).replace('"', '"--sp:' + [-14, 18, -22, 12, -8][k % 5] + ";") + ">" + img([x[0], x[1], x[2], x[4]]) + "<figcaption>" + esc(x[3]) + "</figcaption></figure>"; }).join("") + "</div>");
+    }
+    // the visual system: type, colour swatches and a sheet of components
+    function systemBlock(b) {
+      var type = '<div class="dbf-type rv"><p class="dbf-card-tag">Typography</p>' + b.fonts.map(function (t) {
+        return '<div class="dbf-type-row"><span class="dbf-type-aa" aria-hidden="true">Aa</span><div><b>' + esc(t[0]) + "</b><span>" + esc(t[1]) + "</span></div></div>"; }).join("") + "</div>";
+      var pal = '<div class="dbf-pal rv"' + d(1) + '><p class="dbf-card-tag">Colour</p>' + b.colors.map(function (g) {
+        return '<div class="dbf-pal-row"><span class="dbf-pal-k">' + esc(g[0]) + "</span><ul>" + g[1].map(function (h) {
+          var grad = h.indexOf(",") > 0;
+          return '<li><i style="background:' + (grad ? "linear-gradient(90deg," + h + ")" : h) + '"></i><code>' + esc(grad ? "Gradient" : h) + "</code></li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-sys"><div class="dbf-sys-side">' + type + pal + "</div>" +
+        '<figure class="dbf-fig dbf-sys-fig rv"' + d(2) + ">" + img(b.img) + "<figcaption>" + esc(b.cap) + "</figcaption></figure></div>");
+    }
+    var BLOCKS = { context: ctxBlock, learned: learnedBlock, process: procBlock, moves: movesBlock, persona: personaBlock, pairs: pairsBlock, flow: flowBlock, strip: stripBlock, system: systemBlock };
+    var body = c.blocks ? c.blocks.map(function (b) { return BLOCKS[b.type](b); }).join("")
+      : ctxBlock(c.context) + learnedBlock(c.learned) + (c.process ? procBlock(c.process) : "") + movesBlock(c.moves);
     var o = c.outcome;
-    var out = sec("Outcome", o.h, '<p class="dbf-p rv">' + esc(o.p) + '</p><ul class="dbf-tags dbf-mods rv">' + li(o.modules) + "</ul>" +
+    var out = sec("Outcome", o.h, (o.kpi ? '<p class="dbf-kpi rv"><b>' + esc(o.kpi[0]) + "</b><span>" + esc(o.kpi[1]) + "</span></p>" : "") +
+      '<p class="dbf-p rv">' + esc(o.p) + '</p><ul class="dbf-tags dbf-mods rv">' + li(o.modules) + "</ul>" +
       (o.context ? '<p class="dbf-p dbf-context rv">' + esc(o.context) + "</p>" : "") + (o.note ? '<p class="dbf-note">' + esc(o.note) + "</p>" : ""));
     var foot = '<div class="case-foot">' + (c.sources ? '<div class="sources"><span>Sources</span>' + c.sources.map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + " ↗</a>"; }).join("") + "</div>" : "") +
       '<a class="next-case dbf-next" href="#' + nextId + '"><span>Next</span><span>' + esc(CASES[nextId].name) + "</span></a></div>";
     return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
       '<div class="lap-content dbf" style="--pc:' + p.color + ";--pt:" + p.text + '"><div class="case-top"><a class="back" href="#work">← All work</a>' + (c.draft ? '<p class="draft-note">' + esc(c.draft) + "</p>" : "") + "</div>" +
-      facts + tldr + ctx + learned + proc + moves + out + foot + "</div>";
+      facts + tldr + body + out + foot + "</div>";
   }
   function caseHtml(id) {
     var c = CASES[id], nextId = CASE_ORDER[(CASE_ORDER.indexOf(id) + 1) % CASE_ORDER.length];
