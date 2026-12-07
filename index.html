@@ -2002,6 +2002,10 @@ body.zoomed #scene{cursor:default}
       [deskLamp, loungeLamp].forEach(function (l) { l.userData.glow.intensity = 0.3 * lit; l.userData.shade.color.copy(shadeOn).lerp(shadeOff, dk); });
       screenLight.intensity = lerp(screenLight.userData.base, 1.5, dk); screenLight.distance = lerp(1.4, 2.4, dk);
       phoneLight.distance = lerp(0.8, 1.4, dk);
+      // In the dark his screen is the only light, so nothing may throw a shadow onto his face. Lambert materials
+      // darken every light inside a shadow, so the window's shadows of his hand and phone would mask the glow.
+      var shadows = lit > 0.15;
+      if (sun.castShadow !== shadows) sun.castShadow = shadows;
     }
     // the salute and its speech bubble
     var saluteUntil = 0, sal = 0, bubble = document.getElementById("bubble"), headTop = new THREE.Vector3();
