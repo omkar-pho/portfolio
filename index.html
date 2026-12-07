@@ -573,6 +573,18 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-hshots{justify-self:center;width:min(100%,400px);height:clamp(250px,64vw,320px)}
 }
 @media (prefers-reduced-motion:reduce){ .dbf-hcard{animation:none;translate:none} }
+/* hero for desktop products: two browser windows rising from the bottom edge of the band */
+.dbf-hero:has(.dbf-hwins){overflow:hidden}
+.dbf-hwins{position:relative;justify-self:end;align-self:end;width:min(100%,580px);height:clamp(270px,27vw,370px);margin-bottom:calc(-1 * clamp(28px,3.6vw,44px))}
+.dbf-hwin{position:absolute;margin:0;width:80%;background:#fff;border:2px solid var(--ink);border-radius:8px 8px 0 0;overflow:hidden;box-shadow:6px 6px 0 rgba(0,0,0,.24);
+  translate:0 calc(var(--p,0) * var(--sp,0) * 1px);animation:dbf-rise .9s var(--ease) both}
+.dbf-hwin-bar{display:flex;align-items:center;gap:5px;height:18px;padding:0 9px;background:#EFE8DA;border-bottom:2px solid var(--ink)}
+.dbf-hwin-bar i{width:6px;height:6px;background:var(--ink);border-radius:1px}
+.dbf-hwin img{display:block;width:100%;height:auto}
+.dbf-hwin.k0{right:0;top:0;animation-delay:.45s}
+.dbf-hwin.k1{left:0;top:24%;z-index:2;animation-delay:.3s}
+@media (max-width:900px){ .dbf-hwins{justify-self:center;width:min(100%,520px);height:clamp(230px,58vw,330px)} }
+@media (prefers-reduced-motion:reduce){ .dbf-hwin{animation:none;translate:none} }
 /* things rise in as they scroll into view */
 .dbf .rv{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease) var(--d,0s),transform .75s var(--ease) var(--d,0s)}
 .dbf .rv.in{opacity:1;transform:none}
@@ -594,6 +606,18 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-ba-tag.a{right:10px;background:var(--pc);color:var(--pt)}
 .dbf-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}
 .dbf-ba:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
+/* wide slider for desktop screens: the wireframe or old screen sits on white at the new screen's proportions */
+.dbf-ctx.has-ba.wide{grid-template-columns:minmax(0,1fr);gap:28px}
+.dbf-ctx.has-ba.wide .dbf-before ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dbf-ba-wrap.wide{margin:0;align-items:stretch}
+.dbf-ctx .dbf-ba-wrap.wide{max-width:1160px}
+.dbf-ba.wide{width:100%;border-radius:8px}
+.dbf-ba.wide img{object-fit:contain;object-position:left top;background:#fff}
+.dbf-ba.wide .dbf-ba-tag{top:auto;bottom:10px}
+.dbf-ba-wrap.wide figcaption{text-align:center}
+.dbf-move.has-ba{grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr)}
+.dbf-move.has-ba.flip{grid-template-columns:minmax(0,1.36fr) minmax(0,.64fr)}
+.dbf-proc-note{margin-top:22px}
 .dbf-ba-wrap figcaption,.dbf-screen figcaption,.dbf-scroller figcaption{font-family:var(--pixel);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 /* process */
 .dbf-route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 18px}
@@ -641,14 +665,18 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 @media (max-width:900px){
   .dbf-route{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dbf-route li:nth-child(3n)::before{display:none}
-  .dbf-move.has-stage,.dbf-move.has-scroll,.dbf-move.has-stage.flip,.dbf-move.has-scroll.flip{grid-template-columns:minmax(0,1fr)}
-  .dbf-move.has-stage.flip .dbf-move-text{order:0}
+  .dbf-move.has-stage,.dbf-move.has-scroll,.dbf-move.has-stage.flip,.dbf-move.has-scroll.flip,.dbf-move.has-ba,.dbf-move.has-ba.flip{grid-template-columns:minmax(0,1fr)}
+  .dbf-move.has-stage.flip .dbf-move-text,.dbf-move.has-ba.flip .dbf-move-text{order:0}
 }
 @media (max-width:760px){
   .dbf-ctx.has-ba{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
-  .dbf-before ul{grid-template-columns:minmax(0,1fr)}
+  .dbf-before ul,.dbf-ctx.has-ba.wide .dbf-before ul{grid-template-columns:minmax(0,1fr)}
+  .dbf-ba.wide .dbf-ba-knob{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:14px}
+  .dbf-ba.wide .dbf-ba-tag{bottom:6px;padding:3px 6px 4px;font-size:9.5px}
+  .dbf-ba.wide .dbf-ba-tag.b{left:6px}
+  .dbf-ba.wide .dbf-ba-tag.a{right:6px}
   .dbf-route{grid-template-columns:minmax(0,1fr);gap:0}
   .dbf-route li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:2px;padding-bottom:20px}
   .dbf-step{grid-row:span 2;margin:0}
@@ -789,9 +817,9 @@ body.zoomed #scene{cursor:default}
     <span class="card-art"><canvas class="pix" data-icon="gold" aria-hidden="true"></canvas></span>
     <span class="card-text"><span class="card-tag">Fintech</span><span class="card-title">Augmont</span><span class="card-line">Digital gold for jewellers. 10% more sign-ups.</span></span>
   </a>
-  <a class="card" href="#civitbuild" data-project="civitbuild" style="--c:#C4632B;--t:#F4A877">
-    <span class="card-art"><canvas class="pix" data-icon="crane" aria-hidden="true"></canvas></span>
-    <span class="card-text"><span class="card-tag">B2B SaaS</span><span class="card-title">CivitBuild</span><span class="card-line">Mobile-first construction ERP. 10.5% more usable.</span></span>
+  <a class="card" href="#realization-tech" data-project="realization-tech" style="--c:#C4632B;--t:#F4A877">
+    <span class="card-art"><canvas class="pix" data-icon="gantt" aria-hidden="true"></canvas></span>
+    <span class="card-text"><span class="card-tag">B2B SaaS</span><span class="card-title">Realization Tech</span><span class="card-line">Enterprise project tool, simplified for clients.</span></span>
   </a>
   <a class="card" href="#fedex-kyc" data-project="fedex-kyc" style="--c:#5E3FB0;--t:#BCA6F2">
     <span class="card-art"><canvas class="pix" data-icon="check" aria-hidden="true"></canvas></span>
@@ -953,7 +981,7 @@ body.zoomed #scene{cursor:default}
   // Small pixel icons for the project cards. a = ink, b = cream.
   var ICONS = {
     gold:   ["...........", "...........", "...aaaaa...", "..abbbbba..", "..aaaaaaa..", "...........", "aaaaa.aaaaa", "abbba.abbba", "aaaaa.aaaaa", "...........", "..........."],
-    crane:  ["aaaaaaaaaaa", "a.a.a.a.a.a", "aaaaaaaaaaa", ".a.......b.", ".a.......b.", ".a......bbb", ".a......bbb", ".a.........", ".a.........", "aaa........", "aaa........"],
+    gantt:  ["...........", "a.bbbb.....", "a.bbbb.....", "a..........", "a...bbbbb..", "a...bbbbb..", "a..........", "a......bbbb", "a......bbbb", "a..........", "aaaaaaaaaaa"],
     check:  ["...........", "..........b", ".........bb", "........bb.", "b......bb..", "bb....bb...", ".bb..bb....", "..bbbb.....", "...bb......", "...........", "..........."],
     sprout: [".......bb..", "......bbbb.", "..bb..bbbb.", ".bbbb..bb..", ".bbbbb.b...", "..bbbbbb...", ".....a.....", ".....a.....", "..aaaaaaa..", "...aaaaa...", "....aaa...."],
     flag:   ["aa.........", "abbbbbb....", "abbbbbbbb..", "abbbbbbb...", "abbbbb.....", "a..........", "a..........", "a..........", "a..........", "a..........", "aaa........"],
@@ -994,7 +1022,7 @@ body.zoomed #scene{cursor:default}
 
   var PROJECTS = {
     "augmont": { color: "#B8892A", icon: "gold", text: "#1C1A17" },
-    "civitbuild": { color: "#C4632B", icon: "crane", text: "#1C1A17" },
+    "realization-tech": { color: "#C4632B", icon: "gantt", text: "#1C1A17" },
     "fedex-kyc": { color: "#5E3FB0", icon: "check", text: "#F2EDE3" },
     "bihar-krishi": { color: "#3B8452", icon: "sprout", text: "#F2EDE3" }
   };
@@ -2072,7 +2100,7 @@ body.zoomed #scene{cursor:default}
   if (!lobby) { document.getElementById("no3d").classList.add("on"); }
 
   // Each project's pixel icon plays a little loop while its card is hovered: the gold bars stack and shine,
-  // the crane lowers its hook, the check mark draws itself, the sprout grows.
+  // the Gantt bars fill in one after another, the check mark draws itself, the sprout grows.
   var INK = "#1C1A17", CREAM = "#F2EDE3", SHINE = "#FFF6D6";
   function px(g, x, y, c) { g.fillStyle = c; g.fillRect(x, y, 1, 1); }
   function rowsAt(g, rows, dy, skip) {
@@ -2088,11 +2116,13 @@ body.zoomed #scene{cursor:default}
       rowsAt(g, R.slice(0, 5), drop); rowsAt(g, R.slice(5), 0); // shift the top bar, keep the two below
       if (f >= 3) { var x = f - 3; [3, 7].forEach(function (y) { [x, x + 1].forEach(function (sx) { if (sx < 11 && ICONS.gold[y].charAt(sx) === "b") px(g, sx, y, SHINE); }); }); }
     } },
-    crane: { frames: 8, draw: function (g, f) {
-      var k = [0, 1, 2, 3, 3, 2, 1, 0][f];
-      rowsAt(g, ICONS.crane, 0, function (i, j) { return i >= 8 && j >= 3 && j <= 6; }); // everything but the hook
-      for (var y = 3; y <= 4 + k; y++) px(g, 9, y, CREAM);                              // the cable
-      for (var x = 8; x <= 10; x++) { px(g, x, 5 + k, CREAM); px(g, x, 6 + k, CREAM); } // the load
+    gantt: { frames: 16, draw: function (g, f) {
+      var R = ICONS.gantt;
+      rowsAt(g, R, 0, function (i, j) { return R[j].charAt(i) === "b"; });              // the axes
+      [[1, 2, 4], [4, 4, 5], [7, 7, 4]].forEach(function (b, k) {                       // [row, first column, length]
+        var n = Math.max(0, Math.min(b[2], f - k * 3));
+        for (var x = 0; x < n; x++) { px(g, b[1] + x, b[0], CREAM); px(g, b[1] + x, b[0] + 1, CREAM); }
+      });
     } },
     check: { frames: 14, draw: function (g, f) {
       var n = Math.min(CHECK_PATH.length, f * 3);
@@ -2124,7 +2154,7 @@ body.zoomed #scene{cursor:default}
   /* ---------------- case studies ----------------
      Drafts written from public sources (Yellow Slice case studies, MSC's Bihar Krishi report).
      Replace the words here when the real details are ready; the layout follows automatically. */
-  var CASE_ORDER = ["augmont", "civitbuild", "fedex-kyc", "bihar-krishi"];
+  var CASE_ORDER = ["augmont", "realization-tech", "fedex-kyc", "bihar-krishi"];
   var CASES = {
     "augmont": {
       name: "Augmont", domain: "Fintech, B2B2C and B2B",
@@ -2147,27 +2177,85 @@ body.zoomed #scene{cursor:default}
              edges: [["a", "j"], ["j", "c"], ["j", "g"], ["j", "s"], ["j", "l"], ["j", "e"]] },
       sources: [["Yellow Slice: Augmont", "https://www.yellowslice.in/project/augmont"]]
     },
-    "civitbuild": {
-      name: "CivitBuild", domain: "B2B SaaS, construction tech",
-      lede: "Rebuilding a construction ERP so the people on site can run it from their phones.",
-      stat: ["10.5%", "better platform usability", "Source: Yellow Slice case study"],
-      block: [["Product", "Construction management ERP"], ["Platforms", "Web app, mobile app"], ["Studio", "Yellow Slice"], ["My role", "Senior UX Designer"], ["Scope", "UX research, UX design, UI design, UX writing"]],
-      brief: ["CivitBuild helps construction businesses run projects, control costs and keep their data safely backed up. It could do a lot, but it was hard to find your way around, it barely worked on a phone, and the interface looked its age.",
-              "The people who felt this most were site teams. They spend the day away from a desk, and the product had been built for one."],
-      found: [["Built for a desk, used on site", "Our audit showed on-site users struggling with navigation on small screens. The product needed to start from mobile."],
-              ["Too many steps to get anything done", "Core task flows were long and unclear, which slowed people down and sent them looking for help."],
-              ["Control is what people valued", "Interviews kept coming back to real-time tracking and easy collaboration between the field and the office. We designed around that."]],
-      foundNote: "We also studied Procore and Fieldwire for field-to-office collaboration, and HCSS and Autodesk for onboarding and guidance.",
-      moves: [["Rebuilt from the ground up", "A new structure, task flows and sitemaps for web and mobile, shaped to the client's goals and budget."],
-              ["Mobile first", "Designed for the site first, then scaled up to the desk."],
-              ["Plain enough for anyone", "Fewer steps and clearer words, so non-technical users can finish tasks quickly."],
-              ["Visuals that explain", "Custom icons, illustrations and small animations that make information easier to read at a glance."]],
-      result: ["Platform usability went up by 10.5%. Half of the users we spoke to said coordination felt smoother and project updates came faster.",
-               "The client reported better task completion and fewer requests for help."],
-      caption: "Who CivitBuild serves. The redesign started from the site team.",
-      fig: { nodes: [["c", 320, 180, "CivitBuild", 1], ["s", 120, 80, "Site teams"], ["p", 520, 80, "Project managers"], ["o", 320, 320, "Owners and clients"]],
-             edges: [["s", "c"], ["p", "c"], ["o", "c"], ["s", "p"]] },
-      sources: [["Yellow Slice: CivitBuild", "https://www.yellowslice.in/project/civit-build"]]
+    "realization-tech": {
+      // v2: the "mission debrief" layout, with desktop screens: wireframe-to-final sliders instead of phone shots
+      v: 2,
+      name: "Realization Tech", domain: "B2B SaaS · Desktop web app",
+      lede: "Redesigning an enterprise project management portal so clients can find their way around it, see what needs them and act on it.",
+      hero: { src: "img/rt-dash.jpg",
+              wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
+                     ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
+      chips: [["7", "modules redesigned"], ["4", "goals set for the redesign"], ["2", "visual styles explored"], ["2", "UI samples, one chosen"]],
+      facts: [["Client", "Realization Technologies"], ["My role", "UX Designer, working on navigation design and wireframes"], ["Team", "A Yellow Slice team across UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
+      tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
+             ["What I did", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
+             ["Delivered", "Final UI for all seven modules, handed over with a design system, icons, illustrations and motion assets."]],
+      context: {
+        h: "A capable project tool that was hard to find your way around",
+        p: "Realization Tech's platform helps enterprise clients run their projects: it tracks tasks in real time, keeps priorities aligned and shows progress on dashboards, with the aim of cutting delivery delays. The old portal had all of that, but it was cluttered and lacked clarity.",
+        tags: ["Enterprise clients", "Desktop web", "Dense, data-heavy screens", "Full-kits, buffers and fever charts"],
+        before: { t: "What was wrong with the old portal", items: ["Cluttered screens that lacked clarity", "Hard to navigate", "Confusion and low engagement", "Clients relied on support to get things done"] },
+        compare: { wide: true,
+                   old: ["img/rt-old.jpg", 1440, 769, "The old portal's dashboard: a long nested menu on the left and stacked panels of stuck tasks, tasks and issues with their trends."],
+                   now: ["img/rt-dash-top.jpg", 1440, 769, "The new dashboard: a grouped sidebar, project data widgets in one panel, and a Gantt view of departments with a Today marker."],
+                   cap: "Drag to compare the old and new dashboard",
+                   label: "Compare the old and new dashboards: 0 shows the new one, 100 the old one" }
+      },
+      learned: {
+        label: "Goals", ref: "goal",
+        h: "Four goals, and every decision answers to one",
+        p: "The redesign was framed by four goals and KPIs. Each decision below names the goals it serves.",
+        items: [["Simplify complicated processes", "Take the roadblocks out of everyday project work."],
+                ["Raise engagement and usage", "More clients managing their projects in the portal, more often."],
+                ["Bring UX and UI up to industry standard", "An interface on par with modern enterprise tools."],
+                ["Increase onboarding", "More new users getting set up and started."]]
+      },
+      process: {
+        h: "From goals to handoff, in six steps",
+        steps: [["Goals", "Four goals and KPIs to design against"],
+                ["Navigation", "One sidebar structure for every module"],
+                ["Wireframes", "Seven desktop modules, laid out in detail"],
+                ["Moodboards", "Two visual styles, to gauge the look"],
+                ["UI samples", "Two takes on one screen; one direction chosen"],
+                ["UI and assets", "Final UI, design system, icons, illustrations and motion"]],
+        note: "My part was navigation and wireframes, with the UX team. The UI team took the visual design from moodboards to final screens, and the graphics team made the icons, illustrations and animations."
+      },
+      moves: {
+        h: "Five decisions, from wireframe to final",
+        items: [
+          { t: "Every module in one named sidebar", from: [1, 4],
+            p: "The old portal's menu listed a dozen pages under Dashboard alone. The new sidebar gives each module one named row, from Home and the Dashboard to Pipeline, Files and Work Flow. Sub-pages open under their module only when needed, and pinned projects, feedback and help stay in the same place on every screen.",
+            ba: { old: ["img/rt-config-wf.jpg", 1440, 1025, "Configuration wireframe: a narrow rail with three modules, and a list of settings areas."],
+                  now: ["img/rt-config.jpg", 1440, 1024, "Final Configuration screen: a named sidebar with every module and pinned projects, and the settings list with System Settings open."],
+                  cap: "Configuration: early wireframe to final", name: "the Configuration screen" } },
+          { t: "A home that says what needs you", from: [1, 2],
+            p: "Home opens on totals and velocity across projects, then six cards: Project Planning, Tasks and DPRs, Full-Kits, Issues, Action Items and Processes. Each card lists what needs attention, like projects nearing their due date or issues that have escalated, with a button that goes straight to that part of the tool.",
+            ba: { old: ["img/rt-home-wf.jpg", 1440, 969, "Home wireframe: totals and velocity, then cards for planning, tasks, full-kits and issues, each with a yellow button."],
+                  now: ["img/rt-home.jpg", 1331, 935, "Final Home: a welcome and an announcement banner, totals and velocity charts, and cards with icons and a dark button into each module."],
+                  cap: "Home: wireframe to final", name: "Home" } },
+          { t: "Project health at a glance", from: [2, 3],
+            p: "The dashboard pulls the key numbers into one panel: health status with a fever chart, criticality, velocity, delay, task completion, and resource and finance reports. Below it, the Project Control Room lays every department out on a Gantt view, with a Today marker and how many days each one is running late.",
+            ba: { old: ["img/rt-dash-wf.jpg", 1440, 969, "Dashboard wireframe: summary cards along the top and a Project Control Room with a Gantt chart below."],
+                  now: ["img/rt-dash.jpg", 1440, 1025, "Final Dashboard: project data widgets in one panel, and the Project Control Room with department bars, a Today marker and days of delay."],
+                  cap: "Dashboard: wireframe to final", name: "the Dashboard" } },
+          { t: "Every project's plan in one list", from: [1, 3],
+            p: "Project Planning lists each project with its manager, labels, dates and state, which can be changed in place. A check-in tag shows whether a plan is free to edit, and a flag says who is editing it and since when, so two people don't change the same plan.",
+            ba: { old: ["img/rt-plan-wf.jpg", 1440, 1024, "Project Planning wireframe: an icon rail and a list of project rows with dates, a state menu and actions."],
+                  now: ["img/rt-plan.jpg", 1440, 1025, "Final Project Planning: colour-coded project rows with dates, a state menu, check-in tags and an edit-mode flag."],
+                  cap: "Project Planning: wireframe to final", name: "Project Planning" } },
+          { t: "Try a timeline before you commit to it", from: [1, 2],
+            p: "The Pipeline lets planners try out timelines across projects, by phase or by resource, within constraints and capacity. They can switch between a Gantt and a table, ask for feasible dates, see where each project would run late, and only then commit the scenario.",
+            ba: { old: ["img/rt-pipe-wf.jpg", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
+                  now: ["img/rt-pipe.jpg", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
+                  cap: "Pipeline: wireframe to final", name: "the Pipeline" } }
+        ]
+      },
+      outcome: {
+        h: "Delivered, with next steps mapped",
+        p: "Seven desktop modules, each with wireframes and final visual design, plus a design system, icons, illustrations and motion assets.",
+        modules: ["Home", "Dashboard", "Project Planning", "Deliverable Management", "Pipeline", "File Management", "Configurations"],
+        context: "Next, Yellow Slice proposed a mobile version, user testing on the updated designs, and design iterations based on what users say."
+      }
     },
     "fedex-kyc": {
       name: "FedEx KYC", domain: "Onboarding and compliance, B2C and B2B",
@@ -2268,7 +2356,7 @@ body.zoomed #scene{cursor:default}
   };
   var LINES = {
     "augmont": ["Fintech, web and mobile app", "A digital gold platform for jewellers to trade gold and manage clients. <strong>10% more registrations after launch.</strong>"],
-    "civitbuild": ["B2B SaaS, web and mobile app", "A construction ERP rebuilt so site teams can run projects from their phones. <strong>10.5% better platform usability.</strong>"],
+    "realization-tech": ["B2B SaaS, desktop web app", "An enterprise project management tool, redesigned so clients can find their way around it and see what needs them."],
     "fedex-kyc": ["Onboarding and compliance, responsive web", "eKYC turned into one guided route for individuals and businesses. <strong>22% faster KYC turnaround.</strong>"],
     "bihar-krishi": ["GovTech, mobile app", "Advice, schemes and market prices in one place, for farmers who are new to smartphones."]
   };
@@ -2332,43 +2420,56 @@ body.zoomed #scene{cursor:default}
       '<div class="dbf-hero-main"><div class="dbf-hero-text"><p class="lap-domain">' + esc(c.domain) + "</p>" +
       '<h1 class="case-title" id="sheetTitle" tabindex="-1">' + esc(c.name) + '</h1><p class="case-lede">' + esc(c.lede) + "</p>" +
       '<ul class="dbf-chips">' + c.chips.map(function (x) { return '<li><b data-n="' + esc(x[0]) + '">' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ul></div>" +
-      (c.hero.shots ? '<div class="dbf-hshots">' + c.hero.shots.map(function (x, k) {
+      (c.hero.wins ? '<div class="dbf-hwins">' + c.hero.wins.map(function (x, k) {
+          return '<figure class="dbf-hwin k' + k + '" style="--sp:' + [26, -14][k % 2] + '"><span class="dbf-hwin-bar" aria-hidden="true"><i></i><i></i><i></i></span>' + img(x, "", false) + "</figure>"; }).join("") + "</div>"
+      : c.hero.shots ? '<div class="dbf-hshots">' + c.hero.shots.map(function (x, k) {
           return '<figure class="dbf-hcard k' + k + '" style="--sp:' + [22, -16, 30][k % 3] + '">' + img(x, "", false) + "</figure>"; }).join("") + "</div>"
         : '<figure class="dbf-shot"><img src="' + c.hero.src + '" width="' + c.hero.w + '" height="' + c.hero.h + '" alt="' + esc(c.hero.alt) + '"></figure>') + "</div></header>";
     var facts = '<dl class="dbf-facts">' + c.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>";
     var tldr = '<div class="dbf-tldr" aria-label="In short">' + c.tldr.map(function (t, i) { return '<div class="dbf-card rv"' + d(i) + '><p class="dbf-card-tag">' + esc(t[0]) + "</p><p>" + esc(t[1]) + "</p></div>"; }).join("") + "</div>";
+    // a before and after slider; wide ones hold desktop screens at the "after" image's proportions
+    function baHtml(b, tags, label) {
+      return '<figure class="dbf-ba-wrap' + (b.wide ? " wide" : "") + ' rv"><div class="dbf-ba' + (b.wide ? " wide" : "") + '" style="--x:50%' + (b.wide ? ";aspect-ratio:" + b.now[1] + "/" + b.now[2] : "") + '">' +
+        img(b.now, "dbf-ba-now") + img(b.old, "dbf-ba-old") +
+        '<span class="dbf-ba-line" aria-hidden="true"></span><span class="dbf-ba-knob" aria-hidden="true">‹ ›</span>' +
+        '<span class="dbf-ba-tag b" aria-hidden="true">' + esc(tags[0]) + '</span><span class="dbf-ba-tag a" aria-hidden="true">' + esc(tags[1]) + "</span>" +
+        '<input type="range" min="0" max="100" value="50" aria-label="' + esc(label) + '"></div>' +
+        "<figcaption>" + esc(b.cap) + "</figcaption></figure>";
+    }
     var cx = c.context, cmp = cx.compare;
-    var ba = cmp ? '<figure class="dbf-ba-wrap rv"><div class="dbf-ba" style="--x:50%">' + img(cmp.now, "dbf-ba-now") + img(cmp.old, "dbf-ba-old") +
-      '<span class="dbf-ba-line" aria-hidden="true"></span><span class="dbf-ba-knob" aria-hidden="true">‹ ›</span>' +
-      '<span class="dbf-ba-tag b" aria-hidden="true">Before</span><span class="dbf-ba-tag a" aria-hidden="true">After</span>' +
-      '<input type="range" min="0" max="100" value="50" aria-label="Compare the old and new home screens: 0 shows the new one, 100 the old one"></div>' +
-      "<figcaption>" + esc(cmp.cap) + "</figcaption></figure>" : "";
-    var ctx = sec("Context", cx.h, '<div class="dbf-ctx' + (ba ? " has-ba" : "") + '"><div class="dbf-ctx-text"><p class="dbf-p rv">' + esc(cx.p) + '</p><ul class="dbf-tags rv">' + li(cx.tags) + "</ul>" +
+    var ba = cmp ? baHtml(cmp, ["Before", "After"], cmp.label || "Compare the old and new home screens: 0 shows the new one, 100 the old one") : "";
+    var ctx = sec("Context", cx.h, '<div class="dbf-ctx' + (ba ? " has-ba" : "") + (cmp && cmp.wide ? " wide" : "") + '"><div class="dbf-ctx-text"><p class="dbf-p rv">' + esc(cx.p) + '</p><ul class="dbf-tags rv">' + li(cx.tags) + "</ul>" +
       (cx.before ? '<div class="dbf-before rv"><p class="dbf-card-tag">' + esc(cx.before.t) + "</p><ul>" + li(cx.before.items) + "</ul></div>" : "") + "</div>" + ba + "</div>");
-    var learned = sec("What we learned", c.learned.h, '<p class="dbf-p rv">' + esc(c.learned.p) + '</p><ol class="dbf-insights">' +
+    var learned = sec(c.learned.label || "What we learned", c.learned.h, '<p class="dbf-p rv">' + esc(c.learned.p) + '</p><ol class="dbf-insights">' +
       c.learned.items.map(function (it, i) { return '<li class="rv"' + d(i) + ' id="' + id + "-i" + (i + 1) + '"><span class="dbf-num">' + (i + 1) + "</span><h3>" + esc(it[0]) + "</h3><p>" + esc(it[1]) + "</p></li>"; }).join("") + "</ol>");
     var proc = "";
     if (c.process) {
-      var inv = c.process.inv, total = inv.groups.reduce(function (t, g) { return t + g[2]; }, 0), cells = "", ci = 0;
-      inv.groups.forEach(function (g) { for (var k = 0; k < g[2]; k++) cells += '<i class="' + g[0] + '" style="--i:' + (ci++) + '"></i>'; });
+      var inv = c.process.inv, invHtml = "";
+      if (inv) {
+        var total = inv.groups.reduce(function (t, g) { return t + g[2]; }, 0), cells = "", ci = 0;
+        inv.groups.forEach(function (g) { for (var k = 0; k < g[2]; k++) cells += '<i class="' + g[0] + '" style="--i:' + (ci++) + '"></i>'; });
+        invHtml = '<div class="dbf-inv rv"><p class="dbf-card-tag">' + esc(inv.t) + ' · <span class="dbf-n">' + total + "</span> features</p>" +
+          '<div class="dbf-inv-bar" role="img" aria-label="' + esc(inv.groups.map(function (g) { return g[2] + " " + g[1].toLowerCase(); }).join(", ")) + '">' + cells + "</div>" +
+          '<ul class="dbf-inv-key">' + inv.groups.map(function (g) { return '<li><i class="' + g[0] + '"></i><b>' + g[2] + "</b>" + esc(g[1]) + "</li>"; }).join("") + "</ul>" +
+          '<p class="dbf-note">' + esc(inv.p) + "</p></div>";
+      }
       proc = sec("How I ran it", c.process.h, '<ol class="dbf-route">' + c.process.steps.map(function (st, i) {
           return '<li class="rv"' + d(i) + '><span class="dbf-step">' + (i + 1) + "</span><b>" + esc(st[0]) + "</b><p>" + esc(st[1]) + "</p></li>"; }).join("") + "</ol>" +
-        '<div class="dbf-inv rv"><p class="dbf-card-tag">' + esc(inv.t) + ' · <span class="dbf-n">' + total + "</span> features</p>" +
-        '<div class="dbf-inv-bar" role="img" aria-label="' + esc(inv.groups.map(function (g) { return g[2] + " " + g[1].toLowerCase(); }).join(", ")) + '">' + cells + "</div>" +
-        '<ul class="dbf-inv-key">' + inv.groups.map(function (g) { return '<li><i class="' + g[0] + '"></i><b>' + g[2] + "</b>" + esc(g[1]) + "</li>"; }).join("") + "</ul>" +
-        '<p class="dbf-note">' + esc(inv.p) + "</p></div>");
+        invHtml + (c.process.note ? '<p class="dbf-p dbf-proc-note rv">' + esc(c.process.note) + "</p>" : ""));
     }
     var mv = c.moves, count = 0, SP = [-26, 22, -12];
     function moveHtml(m) {
       var i = count++, stage;
-      if (m.scroll) {
+      if (m.ba) {
+        stage = baHtml({ old: m.ba.old, now: m.ba.now, cap: m.ba.cap, wide: true }, ["Wireframe", "Final"], "Compare the wireframe and the final design of " + m.ba.name + ": 0 shows the final, 100 the wireframe");
+      } else if (m.scroll) {
         stage = '<figure class="dbf-scroller rv"><div class="dbf-scroller-win">' + img(m.scroll) + '<i class="dbf-thumb" aria-hidden="true"></i></div><figcaption>' + esc(m.scroll[4]) + "</figcaption></figure>";
       } else {
         stage = '<div class="dbf-stage">' + m.shots.map(function (x, k) {
           return '<figure class="dbf-screen rv"' + d(k + 1).replace('"', '"--sp:' + SP[k % 3] + ";") + ">" + img([x[0], x[1], x[2], x[4]]) + "<figcaption>" + esc(x[3]) + "</figcaption></figure>"; }).join("") + "</div>";
       }
-      return '<li class="dbf-move ' + (m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">Move <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
-        '<p class="dbf-from">From insight ' + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(c.learned.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p></div>" + stage + "</li>";
+      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">Move <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
+        '<p class="dbf-from">From ' + (c.learned.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(c.learned.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p></div>" + stage + "</li>";
     }
     var movesBody = mv.goals ? mv.goals.map(function (g, gi) {
         return '<div class="dbf-goal"><div class="dbf-goal-h rv"><span class="dbf-goal-k">Goal <b>' + (gi + 1) + "</b></span><div><h3>" + esc(g[0]) + "</h3><p>" + esc(g[1]) + "</p></div></div>" +
@@ -2608,7 +2709,7 @@ body.zoomed #scene{cursor:default}
   var lapIO = null, lapPar = [], lapWins = [], lapTick = false;
   function lapEffects() {
     if (lapIO) { lapIO.disconnect(); lapIO = null; }
-    lapPar = [].slice.call(lapScreen.querySelectorAll(".dbf-screen,.dbf-hcard"));
+    lapPar = [].slice.call(lapScreen.querySelectorAll(".dbf-screen,.dbf-hcard,.dbf-hwin"));
     lapWins = [].slice.call(lapScreen.querySelectorAll(".dbf-scroller-win"));
     var rv = lapScreen.querySelectorAll(".rv");
     if (reduce || !("IntersectionObserver" in window)) [].forEach.call(rv, function (e) { e.classList.add("in"); });
