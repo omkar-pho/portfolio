@@ -798,6 +798,10 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-flow li.u .dbf-flow-k b{background:var(--pc);color:var(--pt)}
 .dbf-flow h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.3}
 .dbf-flow p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+@media (min-width:901px){
+  .dbf-flow.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .dbf-flow.c6 li:nth-child(5n)::after{display:block}
+}
 .dbf-flow-shots{margin-top:clamp(32px,4vw,52px)}
 .dbf-flow-shots .dbf-stage{max-width:760px;margin:0 auto}
 /* wireframes in a staggered row on a soft band */
@@ -848,6 +852,64 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-strip .dbf-screen{flex-basis:56%}
   .dbf-persona-rows div{grid-template-columns:minmax(0,1fr);gap:6px}
   .dbf-pal-row{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+/* a final screen with its wireframe tucked behind, offset up and to the side */
+.dbf-move.has-pip{grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr)}
+.dbf-move.has-pip.flip{grid-template-columns:minmax(0,1.36fr) minmax(0,.64fr)}
+.dbf-pip{margin:0;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:12px 0;min-width:0}
+.dbf-pip-wf,.dbf-pip-now{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.dbf-pip-wf{grid-area:1/1/2/13;z-index:0}
+.dbf-pip-now{grid-area:1/6/2/21;z-index:1;margin-top:clamp(56px,7vw,96px)}
+.dbf-pip-wf .dbf-win{box-shadow:none;border-color:rgba(28,26,23,.45);filter:saturate(0)}
+.dbf-pip-wf .dbf-hwin-bar{background:#F3F1EC;border-bottom-color:rgba(28,26,23,.45)}
+.dbf-pip-wf .dbf-hwin-bar i{background:rgba(28,26,23,.45)}
+.dbf-pip figcaption{grid-column:1/-1;font-family:var(--pixel);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.dbf-move.has-pip.flip .dbf-pip-wf{grid-area:1/9/2/21}
+.dbf-move.has-pip.flip .dbf-pip-wf{align-items:flex-end}
+.dbf-move.has-pip.flip .dbf-pip-now{grid-area:1/1/2/16}
+/* views: a list of tabs beside one window */
+.dbf-views{margin-top:26px;display:grid;grid-template-columns:minmax(220px,.3fr) minmax(0,1fr);gap:16px clamp(20px,2.6vw,36px);align-items:start}
+.dbf-views-tabs{display:flex;flex-direction:column;gap:8px}
+.dbf-views-tabs button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px 11px;background:#FBF8F2;color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;font:inherit;text-align:left;cursor:pointer;transition:background .15s,box-shadow .15s}
+.dbf-vt-h{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:600;line-height:1.2}
+.dbf-vt-h b{flex:none;display:grid;place-items:center;width:24px;height:24px;background:var(--ink);color:var(--cream);border-radius:2px;font:700 13px/1 var(--num)}
+.dbf-vt-p{display:none;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.dbf-views-tabs button:hover{background:#fff}
+.dbf-views-tabs button[aria-selected=true]{background:color-mix(in srgb,var(--pc) 13%,#FBF8F2);box-shadow:4px 4px 0 rgba(28,26,23,.16)}
+.dbf-views-tabs button[aria-selected=true] .dbf-vt-h b{background:var(--pc);color:var(--pt)}
+.dbf-views-tabs button[aria-selected=true] .dbf-vt-p{display:block}
+.dbf-views-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dbf-views-stage{display:grid;min-width:0}
+.dbf-views-panel{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;transition:opacity .25s var(--ease),visibility 0s linear .25s}
+.dbf-views-panel.on{visibility:visible;opacity:1;transition:opacity .25s var(--ease)}
+/* flow: two screens under the steps */
+.dbf-flow-wins{margin-top:clamp(28px,3.4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:start}
+.dbf-fw{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dbf-fw figcaption{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.dbf-fw figcaption b{color:var(--ink);font-weight:600}
+/* bento of small states */
+.dbf-bento{margin-top:24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.dbf-tile{margin:0;display:flex;flex-direction:column;min-width:0;background:#FBF8F2;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.dbf-tile.s5{grid-column:span 5}
+.dbf-tile.s7{grid-column:span 7}
+.dbf-tile-img{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(16px,2vw,26px);background:#fff;border-bottom:1.5px solid var(--ink)}
+.dbf-tile-img img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(200px,22vw,290px)}
+.dbf-tile.is-modal .dbf-tile-img{background:color-mix(in srgb,var(--pc) 16%,#E9E5DD)}
+.dbf-tile.is-modal .dbf-tile-img img{border-radius:4px;box-shadow:0 10px 30px rgba(28,26,23,.22),0 0 0 1px rgba(28,26,23,.12)}
+.dbf-tile figcaption{padding:12px 16px 15px;display:flex;flex-direction:column;gap:4px}
+.dbf-tile figcaption p:last-child{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+@media (max-width:900px){
+  .dbf-views{grid-template-columns:minmax(0,1fr)}
+  .dbf-move.has-pip,.dbf-move.has-pip.flip{grid-template-columns:minmax(0,1fr)}
+  .dbf-move.has-pip.flip .dbf-move-text{order:0}
+  .dbf-move.has-pip.flip .dbf-pip-wf{grid-area:1/1/2/13;align-items:flex-start}
+  .dbf-move.has-pip.flip .dbf-pip-now{grid-area:1/6/2/21}
+}
+@media (max-width:640px){
+  .dbf-flow-wins{grid-template-columns:minmax(0,1fr)}
+  .dbf-bento{grid-template-columns:minmax(0,1fr)}
+  .dbf-tile.s5,.dbf-tile.s7{grid-column:auto}
+  .dbf-pip-now{margin-top:44px}
 }
 .cards,.rail,.plate{transition:opacity .45s var(--ease)}
 body.zoomed .cards,body.zoomed .rail,body.zoomed .plate{opacity:0;pointer-events:none}
@@ -2376,78 +2438,115 @@ body.zoomed #scene{cursor:default}
       sources: [["Yellow Slice: Augmont", "https://www.yellowslice.in/project/augmont"]]
     },
     "realization-tech": {
-      // v2: the "mission debrief" layout, with desktop screens: wireframe-to-final sliders instead of phone shots
+      // v2, built from blocks: one before and after slider; the rest is still screens, tabs, a task flow and states from the UX file
       v: 2,
       name: "Realization Tech", domain: "B2B SaaS · Desktop web app",
       lede: "Redesigning an enterprise project management portal so clients can find their way around it, see what needs them and act on it.",
       hero: { src: "img/rt-dash.jpg",
               wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
                      ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
-      chips: [["7", "desktop modules redesigned"], ["4", "goals the redesign answers to"]],
+      chips: [["7", "desktop modules redesigned"], ["200+", "screens wireframed in the UX file"], ["4", "ways to read one project plan"]],
       facts: [["Client", "Realization Technologies"], ["Role", "UX Designer"], ["Team", "Yellow Slice: UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
       tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
              ["My role", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
              ["Delivered", "Final UI for all seven modules, handed over with a design system, icons, illustrations and motion assets."]],
-      context: {
-        h: "A capable project tool that was hard to find your way around",
-        p: "Realization Tech's platform helps enterprise clients run their projects: it tracks tasks in real time, keeps priorities aligned and shows progress on dashboards, with the aim of cutting delivery delays. The old portal had all of that, but it was cluttered and lacked clarity.",
-        tags: ["Enterprise clients", "Desktop web", "Dense, data-heavy screens", "Full-kits, buffers and fever charts"],
-        before: { t: "What was wrong with the old portal", items: ["Cluttered screens that lacked clarity", "Hard to navigate", "Confusion and low engagement", "Clients relied on support to get things done"] },
-        compare: { wide: true,
-                   old: ["img/rt-old.jpg", 1440, 769, "The old portal's dashboard: a long nested menu on the left and stacked panels of stuck tasks, tasks and issues with their trends."],
-                   now: ["img/rt-dash-top.jpg", 1440, 769, "The new dashboard: a grouped sidebar, project data widgets in one panel, and a Gantt view of departments with a Today marker."],
-                   cap: "Drag to compare the old and new dashboard",
-                   label: "Compare the old and new dashboards: 0 shows the new one, 100 the old one" }
-      },
-      learned: {
-        label: "Goals", ref: "goal",
-        h: "Four goals, and every decision answers to one",
-        p: "The redesign was framed by four goals and KPIs. Each decision below names the goals it serves.",
-        items: [["Simplify complicated processes", "Take the roadblocks out of everyday project work."],
-                ["Raise engagement and usage", "More clients managing their projects in the portal, more often."],
-                ["Bring UX and UI up to industry standard", "An interface on par with modern enterprise tools."],
-                ["Increase onboarding", "More new users getting set up and started."]]
-      },
-      process: {
-        h: "From goals to handoff, in six steps",
-        steps: [["Goals", "Four goals and KPIs to design against"],
-                ["Navigation", "One sidebar structure for every module"],
-                ["Wireframes", "Seven desktop modules, laid out in detail"],
-                ["Moodboards", "Two visual styles, to gauge the look"],
-                ["UI samples", "Two takes on one screen; one direction chosen"],
-                ["UI and assets", "Final UI, design system, icons, illustrations and motion"]],
-        note: "My part was navigation and wireframes, with the UX team. The UI team took the visual design from moodboards to final screens, and the graphics team made the icons, illustrations and animations."
-      },
-      moves: {
-        h: "Five decisions, from wireframe to final",
-        items: [
-          { t: "Every module in one named sidebar", from: [1, 4],
-            p: "The old portal's menu listed a dozen pages under Dashboard alone. The new sidebar gives each module one named row, from Home and the Dashboard to Pipeline, Files and Work Flow. Sub-pages open under their module only when needed, and pinned projects, feedback and help stay in the same place on every screen.",
-            ba: { old: ["img/rt-config-wf.jpg", 1440, 1025, "Configuration wireframe: a narrow rail with three modules, and a list of settings areas."],
-                  now: ["img/rt-config.jpg", 1440, 1024, "Final Configuration screen: a named sidebar with every module and pinned projects, and the settings list with System Settings open."],
-                  cap: "Configuration: early wireframe to final", name: "the Configuration screen" } },
-          { t: "A home that says what needs you", from: [1, 2],
-            p: "Home opens on totals and velocity across projects, then six cards: Project Planning, Tasks and DPRs, Full-Kits, Issues, Action Items and Processes. Each card lists what needs attention, like projects nearing their due date or issues that have escalated, with a button that goes straight to that part of the tool.",
-            ba: { old: ["img/rt-home-wf.jpg", 1440, 969, "Home wireframe: totals and velocity, then cards for planning, tasks, full-kits and issues, each with a yellow button."],
-                  now: ["img/rt-home.jpg", 1331, 935, "Final Home: a welcome and an announcement banner, totals and velocity charts, and cards with icons and a dark button into each module."],
-                  cap: "Home: wireframe to final", name: "Home" } },
-          { t: "Project health at a glance", from: [2, 3],
-            p: "The dashboard pulls the key numbers into one panel: health status with a fever chart, criticality, velocity, delay, task completion, and resource and finance reports. Below it, the Project Control Room lays every department out on a Gantt view, with a Today marker and how many days each one is running late.",
-            ba: { old: ["img/rt-dash-wf.jpg", 1440, 969, "Dashboard wireframe: summary cards along the top and a Project Control Room with a Gantt chart below."],
-                  now: ["img/rt-dash.jpg", 1440, 1025, "Final Dashboard: project data widgets in one panel, and the Project Control Room with department bars, a Today marker and days of delay."],
-                  cap: "Dashboard: wireframe to final", name: "the Dashboard" } },
-          { t: "Every project's plan in one list", from: [1, 3],
-            p: "Project Planning lists each project with its manager, labels, dates and state, which can be changed in place. A check-in tag shows whether a plan is free to edit, and a flag says who is editing it and since when, so two people don't change the same plan.",
-            ba: { old: ["img/rt-plan-wf.jpg", 1440, 1024, "Project Planning wireframe: an icon rail and a list of project rows with dates, a state menu and actions."],
-                  now: ["img/rt-plan.jpg", 1440, 1025, "Final Project Planning: colour-coded project rows with dates, a state menu, check-in tags and an edit-mode flag."],
-                  cap: "Project Planning: wireframe to final", name: "Project Planning" } },
-          { t: "Try a timeline before you commit to it", from: [1, 2],
-            p: "The Pipeline lets planners try out timelines across projects, by phase or by resource, within constraints and capacity. They can switch between a Gantt and a table, ask for feasible dates, see where each project would run late, and only then commit the scenario.",
-            ba: { old: ["img/rt-pipe-wf.jpg", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
-                  now: ["img/rt-pipe.jpg", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
-                  cap: "Pipeline: wireframe to final", name: "the Pipeline" } }
-        ]
-      },
+      blocks: [
+        { type: "context",
+          h: "A capable project tool that was hard to find your way around",
+          p: "Realization Tech's platform helps enterprise clients run their projects: it tracks tasks in real time, keeps priorities aligned and shows progress on dashboards, with the aim of cutting delivery delays. The old portal had all of that, but it was cluttered and lacked clarity.",
+          tags: ["Enterprise clients", "Desktop web", "Dense, data-heavy screens", "Full-kits, buffers and fever charts"],
+          before: { t: "What was wrong with the old portal", items: ["Cluttered screens that lacked clarity", "Hard to navigate", "Confusion and low engagement", "Clients relied on support to get things done"] },
+          compare: { wide: true,
+                     old: ["img/rt-old.jpg", 1440, 769, "The old portal's dashboard: a long nested menu on the left and stacked panels of stuck tasks, tasks and issues with their trends."],
+                     now: ["img/rt-dash-top.jpg", 1440, 769, "The new dashboard: a grouped sidebar, project data widgets in one panel, and a Gantt view of departments with a Today marker."],
+                     cap: "Drag to compare the old and new dashboard",
+                     label: "Compare the old and new dashboards: 0 shows the new one, 100 the old one" } },
+        { type: "learned",
+          label: "Goals", ref: "goal",
+          h: "Four goals, and every decision answers to one",
+          p: "The redesign was framed by four goals and KPIs. Each decision below names the goals it serves.",
+          items: [["Simplify complicated processes", "Take the roadblocks out of everyday project work."],
+                  ["Raise engagement and usage", "More clients managing their projects in the portal, more often."],
+                  ["Bring UX and UI up to industry standard", "An interface on par with modern enterprise tools."],
+                  ["Increase onboarding", "More new users getting set up and started."]] },
+        { type: "process",
+          h: "From goals to handoff, in six steps",
+          steps: [["Goals", "Four goals and KPIs to design against"],
+                  ["Navigation", "One sidebar structure for every module"],
+                  ["Wireframes", "Seven desktop modules, laid out in detail"],
+                  ["Moodboards", "Two visual styles, to gauge the look"],
+                  ["UI samples", "Two takes on one screen; one direction chosen"],
+                  ["UI and assets", "Final UI, design system, icons, illustrations and motion"]],
+          note: "My part was navigation and wireframes, with the UX team. The UI team took the visual design from moodboards to final screens, and the graphics team made the icons, illustrations and animations." },
+        { type: "moves",
+          h: "Five decisions, from wireframe to final",
+          items: [
+            { t: "Every module in one named sidebar", from: [1, 4],
+              p: "The old portal's menu listed a dozen pages under Dashboard alone. The new sidebar gives each module one named row, from Home and the Dashboard to Pipeline, Files and Work Flow. Sub-pages open under their module only when needed, and pinned projects, feedback and help stay in the same place on every screen.",
+              pip: { wf: ["img/rt-config-wf.jpg", 1440, 1025, "Configuration wireframe: a narrow rail with three modules, and a list of settings areas."],
+                     now: ["img/rt-config.jpg", 1440, 1024, "Final Configuration screen: a named sidebar with every module and pinned projects, and the settings list with System Settings open."],
+                     cap: "Configuration: early wireframe and final" } },
+            { t: "A home that says what needs you", from: [1, 2],
+              p: "Home opens on totals and velocity across projects, then six cards: Project Planning, Tasks and DPRs, Full-Kits, Issues, Action Items and Processes. Each card lists what needs attention, like projects nearing their due date or issues that have escalated, with a button that goes straight to that part of the tool.",
+              pip: { wf: ["img/rt-home-wf.jpg", 1440, 969, "Home wireframe: totals and velocity, then cards for planning, tasks, full-kits and issues, each with a yellow button."],
+                     now: ["img/rt-home.jpg", 1331, 935, "Final Home: a welcome and an announcement banner, totals and velocity charts, and cards with icons and a dark button into each module."],
+                     cap: "Home: wireframe and final" } },
+            { t: "Project health at a glance", from: [2, 3],
+              p: "The dashboard pulls the key numbers into one panel: health status with a fever chart, criticality, velocity, delay, task completion, and resource and finance reports. Below it, the Project Control Room lays every department out on a Gantt view, with a Today marker and how many days each one is running late.",
+              pip: { wf: ["img/rt-dash-wf.jpg", 1440, 969, "Dashboard wireframe: summary cards along the top and a Project Control Room with a Gantt chart below."],
+                     now: ["img/rt-dash.jpg", 1440, 1025, "Final Dashboard: project data widgets in one panel, and the Project Control Room with department bars, a Today marker and days of delay."],
+                     cap: "Dashboard: wireframe and final" } },
+            { t: "Every project's plan in one list", from: [1, 3],
+              p: "Project Planning lists each project with its manager, labels, dates and state, which can be changed in place. A check-in tag shows whether a plan is free to edit, and a flag says who is editing it and since when, so two people don't change the same plan.",
+              pip: { wf: ["img/rt-plan-wf.jpg", 1440, 1024, "Project Planning wireframe: an icon rail and a list of project rows with dates, a state menu and actions."],
+                     now: ["img/rt-plan.jpg", 1440, 1025, "Final Project Planning: colour-coded project rows with dates, a state menu, check-in tags and an edit-mode flag."],
+                     cap: "Project Planning: wireframe and final" } },
+            { t: "Try a timeline before you commit to it", from: [1, 2],
+              p: "The Pipeline lets planners try out timelines across projects, by phase or by resource, within constraints and capacity. They can switch between a Gantt and a table, ask for feasible dates, see where each project would run late, and only then commit the scenario.",
+              pip: { wf: ["img/rt-pipe-wf.jpg", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
+                     now: ["img/rt-pipe.jpg", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
+                     cap: "Pipeline: wireframe and final" } }
+          ] },
+        { type: "views", label: "Planning views",
+          h: "One project plan, four ways to read it",
+          p: "Inside a project, planners switch views without losing their place, and each view answers a different question about the same plan. These are wireframes from the UX file.",
+          aria: "Views of a project plan",
+          items: [
+            { t: "Table", img: ["img/rt-v-table.jpg", 1680, 1195, "Tabular view wireframe: tasks and subtasks in rows with duration, phase, scope, predecessors and successors, and two row menus open."],
+              p: "Every task and subtask in a row, with its duration, phase, scope, predecessors and successors. Rarer actions, like duplicating a task, marking it as IMS or reporting an issue, wait in each row's menu." },
+            { t: "Gantt", img: ["img/rt-v-gantt.jpg", 1680, 1194, "Gantt view wireframe: task rows beside bars across quarters from 2023 to 2026, linked by dependency arrows, with a hover card and a zoom control."],
+              p: "The same rows, with a toggle that draws them as bars on a timeline. Arrows show what depends on what, hovering a bar shows its start and end, and the zoom runs from years to days." },
+            { t: "PERT", img: ["img/rt-v-pert.jpg", 1680, 1195, "PERT view wireframe: task nodes grouped by scope and phase, joined by dependency lines that end in a milestone."],
+              p: "Tasks as a network, grouped by scope and phase, so the chain of dependencies through to a milestone is easy to follow. A floating toolbar holds the editing tools." },
+            { t: "Workstream", img: ["img/rt-v-ws.jpg", 1680, 1195, "Workstream view wireframe: five workstreams across the months with progress, overlapping tasks, a Today line and a due date."],
+              p: "Each workstream as a lane across the months, with its progress, overlapping tasks flagged, a Today line and the due date. Tabs above switch to the project, chain and resource views." }
+          ] },
+        { type: "flow", label: "Task flow",
+          h: "Setting up a workflow, step by step",
+          p: "A task's progress report (DPR) can follow a workflow: a tree of stages, such as files, checklists and reviews, that each activity passes through. The UX file maps the planner's setup in six steps.",
+          who: { u: "" },
+          steps: [["u", "Choose Workflow DPR", "Pick it as the DPR type when creating one."],
+                  ["u", "Add activities", "Add the task's activities by hand."],
+                  ["u", "Assign managers and predecessors", "Who runs each activity, and what must finish first."],
+                  ["u", "Assign a workflow", "Attach a workflow to the activities."],
+                  ["u", "Set stage quantities", "Enter the quantity for each stage in the workflow."],
+                  ["u", "Save or launch", "Save it for later, or launch it now."]],
+          wins: [["img/rt-f-builder.jpg", 1680, 1196, ["Workflow Builder.", "In Configuration, a workflow is drawn once: a trigger, then files and statements, checklists and reviews, branching where needed."], "Workflow Builder wireframe: name, manager, label and description fields over a tree from a trigger to files, a statement, checklists and reviews."],
+                 ["img/rt-f-proc.jpg", 1680, 1196, ["Process structure.", "Each run shows the same tree, with expected start dates on every stage, delays flagged and how many stages are complete."], "Process structure wireframe: a workflow tree with expected start dates on each stage, a delay flag and 2 of 6 stages completed."]] },
+        { type: "bento", label: "States",
+          h: "Designing for the empty, the first time and the failed",
+          p: "A planning tool spends a lot of its life half full. The wireframes cover what a screen says before there is anything in it, and what happens when something goes wrong.",
+          items: [
+            { k: "First run", span: 5, modal: true, img: ["img/rt-s-create.jpg", 1000, 901, "Create New Project modal: upload a .SL file, upload a .XLSX file using a template, or skip this step."],
+              p: "A new project starts with a choice: upload an existing plan as an .SL or .XLSX file, or skip and build it here." },
+            { k: "Empty plan", span: 7, img: ["img/rt-s-plan.jpg", 1100, 724, "Empty state wireframe: Project plan not added yet, with an Add a new Task button."],
+              p: "An empty plan says what to do first, with one button to add the first task." },
+            { k: "Empty pipeline", span: 7, img: ["img/rt-s-scen.jpg", 1100, 724, "Empty state wireframe: Scenario not selected yet, with a Create New scenario button."],
+              p: "The pipeline starts the same way: no scenario yet, and one button to create one." },
+            { k: "Upload failed", span: 5, modal: true, img: ["img/rt-s-upload.jpg", 1000, 877, "Upload a File modal: the upload failed, a table lists two errors with what caused them, and a Try Again button."],
+              p: "A failed upload lists each error and its cause, then offers Try again." }
+          ] }
+      ],
       outcome: {
         h: "Delivered, with next steps mapped",
         p: "Seven desktop modules, each with wireframes and final visual design, plus a design system, icons, illustrations and motion assets.",
@@ -2736,18 +2835,21 @@ body.zoomed #scene{cursor:default}
           return '<li class="rv"' + d(i) + '><span class="dbf-step">' + (i + 1) + "</span><b>" + esc(st[0]) + "</b><p>" + esc(st[1]) + "</p></li>"; }).join("") + "</ol>" +
         invHtml + (pr.note ? '<p class="dbf-p dbf-proc-note rv">' + esc(pr.note) + "</p>" : ""));
     }
-    var count = 0, SP = [-26, 22, -12];
+    var count = 0, SP = [-26, 22, -12], L = c.learned || (c.blocks || []).filter(function (b) { return b.type === "learned"; })[0];
     function moveHtml(m) {
       var i = count++, stage;
       if (m.ba) {
         stage = baHtml({ old: m.ba.old, now: m.ba.now, cap: m.ba.cap, wide: true }, ["Wireframe", "Final"], "Compare the wireframe and the final design of " + m.ba.name + ": 0 shows the final, 100 the wireframe");
+      } else if (m.pip) {
+        stage = '<figure class="dbf-pip rv"><div class="dbf-pip-wf"><span class="dbf-ba-tag b">Wireframe</span><div class="dbf-win">' + BAR + img(m.pip.wf) + '</div></div>' +
+          '<div class="dbf-pip-now"><span class="dbf-ba-tag a">Final</span><div class="dbf-win">' + BAR + img(m.pip.now) + "</div></div><figcaption>" + esc(m.pip.cap) + "</figcaption></figure>";
       } else if (m.scroll) {
         stage = '<figure class="dbf-scroller rv"><div class="dbf-scroller-win">' + img(m.scroll) + '<i class="dbf-thumb" aria-hidden="true"></i></div><figcaption>' + esc(m.scroll[4]) + "</figcaption></figure>";
       } else {
         stage = stageHtml(m.shots);
       }
-      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">' + esc(m.k || "Move") + ' <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
-        (m.from && c.learned ? '<p class="dbf-from">From ' + (c.learned.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(c.learned.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p>" : "") + "</div>" + stage + "</li>";
+      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.pip ? "has-pip" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">' + esc(m.k || "Move") + ' <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
+        (m.from && L ? '<p class="dbf-from">From ' + (L.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(L.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p>" : "") + "</div>" + stage + "</li>";
     }
     // on phones a list of moves is a row of cards you swipe through; the dots under it say which card is in view
     function moveList(list) {
@@ -2779,9 +2881,11 @@ body.zoomed #scene{cursor:default}
     }
     // a task flow as numbered steps: the person's steps are tinted, the system's are plain
     function flowBlock(b) {
-      var steps = '<ol class="dbf-flow">' + b.steps.map(function (s, i) {
+      var steps = '<ol class="dbf-flow' + (b.steps.length === 6 ? " c6" : "") + '">' + b.steps.map(function (s, i) {
         return '<li class="rv ' + s[0] + '"' + d(i % 5) + '><span class="dbf-flow-k"><b>' + (i + 1) + "</b>" + esc(b.who[s[0]]) + "</span><h3>" + esc(s[1]) + "</h3>" + (s[2] ? "<p>" + esc(s[2]) + "</p>" : "") + "</li>"; }).join("") + "</ol>";
-      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + "</p>" + steps + (b.shots ? '<div class="dbf-flow-shots">' + stageHtml(b.shots) + "</div>" : ""));
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + "</p>" + steps + (b.shots ? '<div class="dbf-flow-shots">' + stageHtml(b.shots) + "</div>" : "") +
+        (b.wins ? '<div class="dbf-flow-wins">' + b.wins.map(function (x, k) {
+          return '<figure class="dbf-fw rv"' + d(k) + '><div class="dbf-win">' + BAR + img([x[0], x[1], x[2], x[4]]) + "</div><figcaption><b>" + esc(x[3][0]) + "</b> " + esc(x[3][1]) + "</figcaption></figure>"; }).join("") + "</div>" : ""));
     }
     // a row of wireframes, staggered
     function stripBlock(b) {
@@ -2799,7 +2903,21 @@ body.zoomed #scene{cursor:default}
       return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-sys"><div class="dbf-sys-side">' + type + pal + "</div>" +
         '<figure class="dbf-fig dbf-sys-fig rv"' + d(2) + ">" + img(b.img) + "<figcaption>" + esc(b.cap) + "</figcaption></figure></div>");
     }
-    var BLOCKS = { context: ctxBlock, learned: learnedBlock, process: procBlock, moves: movesBlock, persona: personaBlock, pairs: pairsBlock, flow: flowBlock, strip: stripBlock, system: systemBlock };
+    // one plan seen several ways: a list of tabs beside one browser window; the chosen tab opens to say what its view is for
+    function viewsBlock(b) {
+      var vid = id + "-views";
+      var tabs = '<div class="dbf-views-tabs" role="tablist" aria-label="' + esc(b.aria) + '">' + b.items.map(function (v, k) {
+        return '<button type="button" role="tab" id="' + vid + "-t" + k + '" aria-controls="' + vid + "-p" + k + '" aria-selected="' + (k ? "false" : "true") + '"' + (k ? ' tabindex="-1"' : "") + '><span class="dbf-vt-h"><b>' + (k + 1) + "</b>" + esc(v.t) + '</span><span class="dbf-vt-p">' + esc(v.p) + "</span></button>"; }).join("") + "</div>";
+      var panels = '<div class="dbf-views-stage">' + b.items.map(function (v, k) {
+        return '<div class="dbf-views-panel' + (k ? "" : " on") + '" role="tabpanel" id="' + vid + "-p" + k + '" aria-labelledby="' + vid + "-t" + k + '"><div class="dbf-win">' + BAR + img(v.img) + "</div></div>"; }).join("") + "</div>";
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-views rv">' + tabs + panels + "</div>");
+    }
+    // small moments in a grid of cards: each a crop of the screen, a tag and one line
+    function bentoBlock(b) {
+      return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-bento">' + b.items.map(function (x, k) {
+        return '<figure class="dbf-tile rv s' + x.span + (x.modal ? " is-modal" : "") + '"' + d(k) + '><div class="dbf-tile-img">' + img(x.img) + '</div><figcaption><p class="dbf-card-tag">' + esc(x.k) + "</p><p>" + esc(x.p) + "</p></figcaption></figure>"; }).join("") + "</div>");
+    }
+    var BLOCKS = { views: viewsBlock, bento: bentoBlock, context: ctxBlock, learned: learnedBlock, process: procBlock, moves: movesBlock, persona: personaBlock, pairs: pairsBlock, flow: flowBlock, strip: stripBlock, system: systemBlock };
     var body = c.blocks ? c.blocks.map(function (b) { return BLOCKS[b.type](b); }).join("")
       : ctxBlock(c.context) + learnedBlock(c.learned) + (c.process ? procBlock(c.process) : "") + movesBlock(c.moves);
     var o = c.outcome;
@@ -3082,6 +3200,18 @@ body.zoomed #scene{cursor:default}
     var k = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2 ? n - 1 : Math.round(row.scrollLeft / step);
     [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === k); });
   }, { capture: true, passive: true });
+  // the views tabs: click a tab, or move along them with the arrow keys, Home and End
+  function pickView(tab) {
+    var list = tab.parentNode, tabs = [].slice.call(list.children);
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on); });
+  }
+  lapScreen.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".dbf-views-tabs [role=tab]"); if (t) pickView(t); });
+  lapScreen.addEventListener("keydown", function (e) {
+    var t = e.target; if (!t.matches || !t.matches(".dbf-views-tabs [role=tab]")) return;
+    var tabs = [].slice.call(t.parentNode.children), i = tabs.indexOf(t), j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault(); j = (j + tabs.length) % tabs.length; tabs[j].focus(); pickView(tabs[j]);
+  });
   // the before and after slider: drag (or use the arrow keys) to move the line; it sweeps once on its own when first seen
   lapScreen.addEventListener("input", function (e) {
     var t = e.target; if (!t.matches || !t.matches(".dbf-ba input")) return;
