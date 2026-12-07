@@ -512,10 +512,19 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf{--pc-ink:color-mix(in srgb,var(--pc) 66%,#000);padding-top:clamp(18px,2.2vw,28px)}
 .dbf .case-top{margin-bottom:18px}
 .dbf .draft-note{font-size:14px}
-.dbf-facts{margin:0;display:flex;flex-wrap:wrap;gap:0 34px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
-.dbf-facts div{flex:1 1 150px;padding-block:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+/* fact strip: short answers in equal columns, split by hairlines; two columns on phones */
+.dbf-facts{margin:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.dbf-facts div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 18px 16px;border-left:1px solid var(--rule)}
+.dbf-facts div:first-child{padding-left:0;border-left:0}
 .dbf-facts dt{font-family:var(--pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.dbf-facts dd{margin:0;font-size:15px;line-height:1.35;font-weight:500}
+.dbf-facts dd{margin:0;font-size:15.5px;line-height:1.35;font-weight:600;text-wrap:balance}
+@media (max-width:760px){
+  .dbf-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dbf-facts div{padding:12px 16px 13px}
+  .dbf-facts div:nth-child(odd){padding-left:0;border-left:0}
+  .dbf-facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .dbf-facts div:last-child:nth-child(odd){grid-column:1/-1}
+}
 .dbf-tldr{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .dbf-card{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;background:#FBF8F2;border:1.5px solid var(--ink);border-radius:4px}
 .dbf-card-tag{margin:0;font-family:var(--pixel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pc-ink)}
@@ -601,9 +610,9 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-ba-old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .dbf-ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
 .dbf-ba-knob{position:absolute;top:50%;left:var(--x);width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;background:var(--ink);color:var(--cream);border-radius:3px;font:700 17px/1 var(--num);pointer-events:none;box-shadow:3px 3px 0 rgba(28,26,23,.25)}
-.dbf-ba-tag{position:absolute;top:10px;padding:4px 8px 5px;background:var(--ink);color:var(--cream);border-radius:2px;font-family:var(--pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
-.dbf-ba-tag.b{left:10px}
-.dbf-ba-tag.a{right:10px;background:var(--pc);color:var(--pt)}
+.dbf-ba-tags{display:flex;justify-content:space-between;width:min(290px,76vw);margin-bottom:-4px}
+.dbf-ba-tag{padding:4px 8px 5px;background:var(--ink);color:var(--cream);border-radius:2px;font-family:var(--pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.dbf-ba-tag.a{background:var(--pc);color:var(--pt)}
 .dbf-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}
 .dbf-ba:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
 /* wide slider for desktop screens: the wireframe or old screen sits on white at the new screen's proportions */
@@ -613,12 +622,13 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-ctx .dbf-ba-wrap.wide{max-width:1160px}
 .dbf-ba.wide{width:100%;border-radius:8px}
 .dbf-ba.wide img{object-fit:contain;object-position:left top;background:#fff}
-.dbf-ba.wide .dbf-ba-tag{top:auto;bottom:10px}
+.dbf-ba-wrap.wide .dbf-ba-tags{width:auto}
 .dbf-ba-wrap.wide figcaption{text-align:center}
 .dbf-move.has-ba{grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr)}
 .dbf-move.has-ba.flip{grid-template-columns:minmax(0,1.36fr) minmax(0,.64fr)}
 .dbf-proc-note{margin-top:22px}
 .dbf-ba-wrap figcaption,.dbf-screen figcaption,.dbf-scroller figcaption{font-family:var(--pixel);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.dbf-screen figcaption,.dbf-scroller figcaption{text-align:center}
 /* process */
 .dbf-route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 18px}
 .dbf-route li{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -661,6 +671,7 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-scroller{margin:0;justify-self:center;width:min(100%,300px);display:flex;flex-direction:column;gap:10px}
 .dbf-scroller-win{position:relative;aspect-ratio:600/1240;overflow:hidden;border-radius:26px}
 .dbf-scroller-win img{display:block;width:100%;height:auto;will-change:transform}
+.dbf-dots{display:none}
 .dbf-thumb{position:absolute;right:5px;top:calc(8px + var(--k,0) * (100% - 72px));width:4px;height:56px;border-radius:2px;background:rgba(28,26,23,.35)}
 @media (max-width:900px){
   .dbf-route{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -674,9 +685,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 @media (max-width:640px){
   .dbf-before ul,.dbf-ctx.has-ba.wide .dbf-before ul{grid-template-columns:minmax(0,1fr)}
   .dbf-ba.wide .dbf-ba-knob{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:14px}
-  .dbf-ba.wide .dbf-ba-tag{bottom:6px;padding:3px 6px 4px;font-size:9.5px}
-  .dbf-ba.wide .dbf-ba-tag.b{left:6px}
-  .dbf-ba.wide .dbf-ba-tag.a{right:6px}
   .dbf-route{grid-template-columns:minmax(0,1fr);gap:0}
   .dbf-route li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;row-gap:2px;padding-bottom:20px}
   .dbf-step{grid-row:span 2;margin:0}
@@ -691,6 +699,19 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-stage .dbf-screen{flex:0 0 68%;scroll-snap-align:center;translate:none}
   .dbf-stage .dbf-screen:nth-child(2){margin-top:0}
   .dbf-scroller{width:min(100%,270px)}
+  /* key decisions: each list of moves becomes a row of cards you swipe through, the next one peeking in */
+  .dbf-moves,.dbf-goal .dbf-moves{flex-direction:row;align-items:stretch;gap:12px;margin:22px -20px 0;padding:4px 20px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .dbf-moves::-webkit-scrollbar{display:none}
+  .dbf-move{flex:0 0 86%;display:flex;flex-direction:column;justify-content:flex-start;gap:18px;padding:16px 16px 18px;background:#FBF8F2;border:1.5px solid var(--ink);border-radius:4px;scroll-snap-align:start}
+  .dbf-move-text h3{font-size:20px}
+  .dbf-move .dbf-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;overflow:visible}
+  .dbf-move .dbf-stage .dbf-screen{flex:none;gap:7px}
+  .dbf-move .dbf-screen img{border-width:1.5px;border-radius:10px;box-shadow:3px 3px 0 rgba(28,26,23,.16)}
+  .dbf-move .dbf-screen figcaption{font-size:9.5px;letter-spacing:.04em}
+  .dbf-move .dbf-scroller{width:64%;align-self:center}
+  .dbf-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+  .dbf-dots i{width:8px;height:8px;border-radius:1px;background:rgba(28,26,23,.22);transition:width .25s var(--ease),background-color .25s}
+  .dbf-dots i.on{width:20px;background:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){
   .dbf .rv,.dbf .dbf-inv.rv .dbf-inv-bar i{opacity:1;transform:none;transition:none}
@@ -2190,9 +2211,9 @@ body.zoomed #scene{cursor:default}
               wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
                      ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
       chips: [["7", "modules redesigned"], ["4", "goals set for the redesign"], ["2", "visual styles explored"], ["2", "UI samples, one chosen"]],
-      facts: [["Client", "Realization Technologies"], ["My role", "UX Designer, working on navigation design and wireframes"], ["Team", "A Yellow Slice team across UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
+      facts: [["Client", "Realization Technologies"], ["Role", "UX Designer"], ["Team", "Yellow Slice: UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
       tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
-             ["What I did", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
+             ["My role", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
              ["Delivered", "Final UI for all seven modules, handed over with a design system, icons, illustrations and motion assets."]],
       context: {
         h: "A capable project tool that was hard to find your way around",
@@ -2293,9 +2314,9 @@ body.zoomed #scene{cursor:default}
                       ["img/bk-home-long.jpg", 700, 1987, "The redesigned home screen: search with a mic, district weather, a scheme banner and categories."],
                       ["img/bk-m-price.jpg", 600, 1261, "A mandi price screen: rice prices with a trend chart and a price alert."]] },
       chips: [["25", "farmers interviewed"], ["30", "features mapped"], ["15", "modules designed"], ["850K+", "farmers on the platform"]],
-      facts: [["Client", "Government of Bihar, with MSC"], ["My role", "Lead Product Designer, owning the design end to end: research insights, structure, wireframes and final UI"], ["Team", "A cross-functional Yellow Slice team of researchers and UX, UI and graphic designers"], ["Timeline", "Dec 2025 – Jul 2026"], ["Status", "Design delivered"]],
+      facts: [["Client", "Government of Bihar, with MSC"], ["Role", "Lead Product Designer"], ["Team", "Yellow Slice: research, UX, UI and graphic design"], ["Timeline", "Dec 2025\u00a0– Jul 2026"], ["Status", "Design delivered"]],
       tldr: [["Problem", "Farmers came for schemes, advice and prices but couldn't find them in a crowded menu, and applying for anything stalled people new to forms."],
-             ["What I did", "I led the design from research insights to UI: the feature list, task flows, sitemap, wireframes and visual design for 15 modules."],
+             ["My role", "I led the design from research insights to UI: the feature list, task flows, sitemap, wireframes and visual design for 15 modules."],
              ["Delivered", "An app built around two goals, simpler decisions and better farming, with a design system, icons and motion for the development team."]],
       context: {
         h: "A one-stop farmer app that farmers found hard to use",
@@ -2429,15 +2450,15 @@ body.zoomed #scene{cursor:default}
       : c.hero.shots ? '<div class="dbf-hshots">' + c.hero.shots.map(function (x, k) {
           return '<figure class="dbf-hcard k' + k + '" style="--sp:' + [22, -16, 30][k % 3] + '">' + img(x, "", false) + "</figure>"; }).join("") + "</div>"
         : '<figure class="dbf-shot"><img src="' + c.hero.src + '" width="' + c.hero.w + '" height="' + c.hero.h + '" alt="' + esc(c.hero.alt) + '"></figure>') + "</div></header>";
-    var facts = '<dl class="dbf-facts">' + c.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>";
+    var facts = '<dl class="dbf-facts" style="--n:' + c.facts.length + '">' + c.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>";
     var tldr = '<div class="dbf-tldr" aria-label="In short">' + c.tldr.map(function (t, i) { return '<div class="dbf-card rv"' + d(i) + '><p class="dbf-card-tag">' + esc(t[0]) + "</p><p>" + esc(t[1]) + "</p></div>"; }).join("") + "</div>";
     // a before and after slider; wide ones hold desktop screens at the "after" image's proportions
     function baHtml(b, tags, label) {
-      return '<figure class="dbf-ba-wrap' + (b.wide ? " wide" : "") + ' rv"><div class="dbf-ba' + (b.wide ? " wide" : "") + '" style="--x:50%' + (b.wide ? ";aspect-ratio:" + b.now[1] + "/" + b.now[2] : "") + '">' +
+      return '<figure class="dbf-ba-wrap' + (b.wide ? " wide" : "") + ' rv"><div class="dbf-ba-tags" aria-hidden="true"><span class="dbf-ba-tag b">' + esc(tags[0]) + '</span><span class="dbf-ba-tag a">' + esc(tags[1]) + "</span></div>" +
+        '<div class="dbf-ba' + (b.wide ? " wide" : "") + '" style="--x:50%' + (b.wide ? ";aspect-ratio:" + b.now[1] + "/" + b.now[2] : "") + '">' +
         img(b.now, "dbf-ba-now") + img(b.old, "dbf-ba-old") +
         '<span class="dbf-ba-line" aria-hidden="true"></span><span class="dbf-ba-knob" aria-hidden="true">‹ ›</span>' +
-        '<span class="dbf-ba-tag b" aria-hidden="true">' + esc(tags[0]) + '</span><span class="dbf-ba-tag a" aria-hidden="true">' + esc(tags[1]) + "</span>" +
-        '<input type="range" min="0" max="100" value="50" aria-label="' + esc(label) + '"></div>' +
+                '<input type="range" min="0" max="100" value="50" aria-label="' + esc(label) + '"></div>' +
         "<figcaption>" + esc(b.cap) + "</figcaption></figure>";
     }
     var cx = c.context, cmp = cx.compare;
@@ -2475,16 +2496,21 @@ body.zoomed #scene{cursor:default}
       return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">Move <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
         '<p class="dbf-from">From ' + (c.learned.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(c.learned.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p></div>" + stage + "</li>";
     }
+    // on phones a list of moves is a row of cards you swipe through; the dots under it say which card is in view
+    function moveList(list) {
+      return '<ol class="dbf-moves">' + list.map(moveHtml).join("") + '</ol><p class="dbf-dots" aria-hidden="true">' +
+        list.map(function (m, k) { return k ? "<i></i>" : '<i class="on"></i>'; }).join("") + "</p>";
+    }
     var movesBody = mv.goals ? mv.goals.map(function (g, gi) {
         return '<div class="dbf-goal"><div class="dbf-goal-h rv"><span class="dbf-goal-k">Goal <b>' + (gi + 1) + "</b></span><div><h3>" + esc(g[0]) + "</h3><p>" + esc(g[1]) + "</p></div></div>" +
-          '<ol class="dbf-moves">' + mv.items.filter(function (m) { return m.g === gi; }).map(moveHtml).join("") + "</ol></div>";
-      }).join("") : '<ol class="dbf-moves">' + mv.items.map(moveHtml).join("") + "</ol>";
+          moveList(mv.items.filter(function (m) { return m.g === gi; })) + "</div>";
+      }).join("") : moveList(mv.items);
     var moves = sec("Key decisions", mv.h, movesBody);
     var o = c.outcome;
     var out = sec("Outcome", o.h, '<p class="dbf-p rv">' + esc(o.p) + '</p><ul class="dbf-tags dbf-mods rv">' + li(o.modules) + "</ul>" +
       (o.context ? '<p class="dbf-p dbf-context rv">' + esc(o.context) + "</p>" : "") + (o.note ? '<p class="dbf-note">' + esc(o.note) + "</p>" : ""));
     var foot = '<div class="case-foot">' + (c.sources ? '<div class="sources"><span>Sources</span>' + c.sources.map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + " ↗</a>"; }).join("") + "</div>" : "") +
-      '<a class="next-case dbf-next" href="#' + nextId + '"><span>Next mission ▶</span><span>' + esc(CASES[nextId].name) + "</span></a></div>";
+      '<a class="next-case dbf-next" href="#' + nextId + '"><span>Next</span><span>' + esc(CASES[nextId].name) + "</span></a></div>";
     return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
       '<div class="lap-content dbf" style="--pc:' + p.color + ";--pt:" + p.text + '"><div class="case-top"><a class="back" href="#work">← All work</a>' + (c.draft ? '<p class="draft-note">' + esc(c.draft) + "</p>" : "") + "</div>" +
       facts + tldr + ctx + learned + proc + moves + out + foot + "</div>";
@@ -2751,6 +2777,14 @@ body.zoomed #scene{cursor:default}
   function lapNudge() { if (!lapTick) { lapTick = true; requestAnimationFrame(lapMove); } }
   lapScreen.addEventListener("scroll", lapNudge, { passive: true });
   window.addEventListener("resize", lapNudge);
+  // the dots under a row of move cards follow the card in view (scroll events don't bubble, so listen while capturing)
+  lapScreen.addEventListener("scroll", function (e) {
+    var row = e.target; if (!row.classList || !row.classList.contains("dbf-moves")) return;
+    var dots = row.nextElementSibling, first = row.firstElementChild; if (!dots || !first || !dots.classList.contains("dbf-dots")) return;
+    var n = dots.children.length, step = first.offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0);
+    var k = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2 ? n - 1 : Math.round(row.scrollLeft / step);
+    [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === k); });
+  }, { capture: true, passive: true });
   // the before and after slider: drag (or use the arrow keys) to move the line; it sweeps once on its own when first seen
   lapScreen.addEventListener("input", function (e) {
     var t = e.target; if (!t.matches || !t.matches(".dbf-ba input")) return;
