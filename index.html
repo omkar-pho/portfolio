@@ -1224,18 +1224,30 @@ body.zoomed #scene{cursor:default}
   // round the neck, the black hoodie with its two drawstrings. The figure is then lifted by the room's warm light
   // (about 1.28x, measured off the rendered face) so it reads the same as the one in the scene. Lilac behind;
   // CSS makes the circle.
-  function paintAvatar(out) {
+  // lx (-2 to 2) and ly (-1 to 1) turn the head that many voxels inside the hood, toward where he's looking,
+  // and his eyes slide the same way along their slits; 0, 0 is straight at the visitor.
+  function paintAvatar(out, lx, ly) {
+    lx = lx || 0; ly = ly || 0;
     var fig = document.createElement("canvas"); fig.width = fig.height = 40;
     var g = fig.getContext("2d");
     function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
     var HOOD = "#222025", HOOD_D = "#161418";
+    px(10, 15, 20, 14, HOOD_D);                           // the hood's dark inside, which shows as the head turns
+    var f = document.createElement("canvas"); f.width = 18; f.height = 22;
+    var fg = f.getContext("2d"); paintFace(fg, false);
+    if (lx) [4, 12].forEach(function (c) {                // each eye: dark at the corner he looks toward, light at the other
+      var ex = lx > 0 ? 1 : -1;
+      fg.fillStyle = SKIN[2]; fg.fillRect(c - 1, 12, 3, 1);
+      fg.fillStyle = SKIN[0]; fg.fillRect(c + ex, 12, 1, 1);
+      fg.fillStyle = SKIN[4]; fg.fillRect(c - ex, 12, 1, 1);
+    });
+    g.drawImage(f, 11 + lx, 6 + ly);
+    // the hood goes on after the face, so a turned head tucks under its edge
     px(5, 32, 30, 8, HOOD);                               // hoodie body (30 voxels wide, like the figure)
     px(8, 15, 3, 16, HOOD); px(29, 15, 3, 16, HOOD);      // the hood either side of the head
     px(10, 16, 1, 12, HOOD_D); px(29, 16, 1, 12, HOOD_D); // its shadowed inner edge, set back from the face
     px(9, 28, 22, 4, HOOD_D);                             // the hood's rolled edge round the neck
     px(16, 33, 1, 7, "#EDE4D3"); px(23, 33, 1, 7, "#EDE4D3"); // drawstrings
-    var f = document.createElement("canvas"); f.width = 18; f.height = 22; paintFace(f.getContext("2d"), false);
-    g.drawImage(f, 11, 6);
     var im = g.getImageData(0, 0, 40, 40), d = im.data;
     for (var k = 0; k < d.length; k += 4) {
       d[k] = Math.min(255, d[k] * 1.3); d[k + 1] = Math.min(255, d[k + 1] * 1.26); d[k + 2] = Math.min(255, d[k + 2] * 1.2);
@@ -1245,6 +1257,30 @@ body.zoomed #scene{cursor:default}
     out.drawImage(fig, 0, 0);
   }
   var logoFace = document.getElementById("logoFace"); if (logoFace) paintAvatar(logoFace.getContext("2d"));
+  // He looks toward the pointer while it is within 24 px of the avatar, and back at the visitor once it leaves.
+  // Mouse and pen only: a finger has no hover.
+  if (logoFace) (function () {
+    var NEAR = 24, at = null, raf = 0, shown = "0,0";
+    function look() {
+      raf = 0;
+      var r = logoFace.getBoundingClientRect(), lx = 0, ly = 0;
+      if (at && r.width) {
+        var half = r.width / 2, vx = at.x - (r.left + half), vy = at.y - (r.top + half);
+        var ox = Math.max(0, Math.abs(vx) - half), oy = Math.max(0, Math.abs(vy) - half);
+        if (ox * ox + oy * oy <= NEAR * NEAR) {
+          var R = half + NEAR;
+          lx = Math.round(Math.max(-1, Math.min(1, vx / R)) * 2);
+          ly = Math.round(Math.max(-1, Math.min(1, vy / R)));
+        }
+      }
+      var key = lx + "," + ly;
+      if (key !== shown) { shown = key; paintAvatar(logoFace.getContext("2d"), lx, ly); }
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(look); }
+    document.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; at = { x: e.clientX, y: e.clientY }; ask(); }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { at = null; ask(); });
+    window.addEventListener("blur", function () { at = null; ask(); });
+  })();
   var fallbackFace = document.getElementById("fallbackFace"); if (fallbackFace) paintFace(fallbackFace.getContext("2d"), false);
 
   // Small pixel icons for the project cards. a = ink, b = cream.
