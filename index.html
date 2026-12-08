@@ -283,7 +283,7 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .sheet-close:hover{background:var(--ink);color:var(--paper)}
 .sheet-close kbd{font-family:var(--pixel);font-size:11px;opacity:.7}
 .sheet-body{padding:clamp(28px,4vw,56px) max(20px, env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) clamp(20px,5vw,64px)}
-.big,.case-title,.case-stat-n,.next-case span:last-child,.work-name{margin:0;font-size:var(--big);font-weight:500;font-variation-settings:"wdth" 75,"opsz" 96;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.big,.case-title,.case-stat-n,.next-case span:last-child{margin:0;font-size:var(--big);font-weight:500;font-variation-settings:"wdth" 75,"opsz" 96;line-height:.95;letter-spacing:-.015em;text-wrap:balance}
 .muted{color:var(--ink-2)}
 .lead{margin:20px 0 0;max-width:34em;color:var(--ink-2)}
 .blk{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:16px 44px}
@@ -295,16 +295,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .list h3{margin:0;font-size:var(--text);font-weight:600;line-height:1.4}
 .list p{margin:0;color:var(--ink-2)}
 @media (max-width:760px){.blk{grid-template-columns:minmax(0,1fr)}}
-.work-list{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:flex;flex-direction:column}
-.work-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:28px 0;border-top:1.5px solid var(--ink);text-decoration:none}
-.work-item:hover{color:inherit}
-.work-item:hover .work-name{color:var(--accent)}
-.work-swatch{width:64px;height:64px;background:var(--c);display:grid;place-items:center;border-radius:2px}
-.work-swatch canvas{width:40px;height:40px}
-.work-meta{color:var(--ink-2)}
-.work-line{color:var(--ink-2);max-width:36em}
-.work-line strong{color:var(--ink);font-weight:600}
-.work-more{padding:24px 0 0;border-top:1.5px dashed var(--ink-2);color:var(--ink-2)}
 .email-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .email{font-weight:600;user-select:all;word-break:break-all}
 .copy{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
@@ -930,6 +920,60 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf .ab-foot{justify-content:space-between;align-items:center}
 @media (max-width:900px){.ab-hero .dbf-hero-main{grid-template-columns:minmax(0,1fr)}.ab-card{justify-self:start;transform:none}}
 @media (max-width:760px){.ab-duo,.ab-off{grid-template-columns:minmax(0,1fr)}.ab-belief::after{display:none}.ab-kit{width:96px}.dbf .ab-foot{flex-direction:column-reverse;align-items:flex-start}}
+/* "My Work": the room dims and the four project cards light up one after another */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.spot-scrim{position:fixed;inset:0;z-index:3;background:rgba(14,11,9,.52);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+body.spot .spot-scrim{opacity:1}
+body.spot .plate{opacity:.3}
+.cards a.card:nth-child(2){--i:1}.cards a.card:nth-child(3){--i:2}.cards a.card:nth-child(4){--i:3}
+a.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateX(-100%);
+  background:linear-gradient(100deg,transparent 25%,color-mix(in srgb,var(--t) 30%,transparent) 50%,transparent 75%)}
+body.spot a.card{border-color:color-mix(in srgb,var(--t) 65%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,rgba(26,22,19,.92)),var(--panel) 75%);
+  animation:cardSpot .6s steps(6) both;animation-delay:calc(var(--i,0) * 140ms)}
+body.spot a.card::before{animation:cardSweep .9s var(--ease) both;animation-delay:calc(var(--i,0) * 140ms + .1s)}
+body.spot a.card::after{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 140ms)}
+body.spot a.card .card-tag::before{width:1.25em;opacity:1;transition-delay:calc(var(--i,0) * 140ms)}
+body.spot-end a.card{animation:cardSpotOut .4s steps(4) both}
+@keyframes cardSpot{0%{box-shadow:inset 0 0 0 0 transparent}50%{box-shadow:inset 0 0 0 3px var(--t),inset 0 0 26px -6px var(--t)}100%{box-shadow:inset 0 0 0 2px var(--t),inset 0 0 18px -10px var(--t)}}
+@keyframes cardSpotOut{from{box-shadow:inset 0 0 0 2px var(--t),inset 0 0 18px -10px var(--t)}to{box-shadow:inset 0 0 0 0 transparent}}
+@keyframes cardSweep{0%{opacity:1;transform:translateX(-100%)}100%{opacity:1;transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){
+  body.spot a.card,body.spot-end a.card{animation:none;box-shadow:inset 0 0 0 2px var(--t)}
+  body.spot-end a.card{box-shadow:none}
+  body.spot a.card::before{animation:none}
+  .spot-scrim{transition:none}
+}
+
+/* Get in Touch: a short form */
+.ct{margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;max-width:46em}
+.ct[hidden]{display:none}
+.ct-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ct-wide{grid-column:1/-1}
+.ct-f label{font-weight:600;font-size:15px;line-height:1.3}
+.ct-lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ct-hint{font-size:13.5px;line-height:1.35;color:var(--ink-2)}
+.ct-f input,.ct-f textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--ink);border-radius:4px;background:#FBF8F2;color:var(--ink);font:16px/1.45 var(--font)}
+.ct-f textarea{min-height:150px;resize:vertical}
+.ct-f input:focus,.ct-f textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.ct-f [aria-invalid="true"]{border-color:#B42318}
+.ct-err{margin:0;color:#B42318;font-size:14px;font-weight:600;line-height:1.3}
+.ct-err:empty{display:none}
+.ct-row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.ct-send{min-height:48px;padding:0 28px}
+.ct-send:disabled{opacity:.6;cursor:progress}
+.ct-note{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.ct-note a{color:var(--ink)}
+.ct-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ct-done{margin-top:clamp(32px,4vw,52px);max-width:40em;padding:24px clamp(20px,3vw,32px);border:1.5px solid var(--ink);border-radius:4px;background:#FBF8F2;display:flex;flex-direction:column;gap:10px}
+.ct-done[hidden]{display:none}
+.ct-done:focus{outline:none}
+.ct-done .ct-done-h{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.15;color:var(--ink)}
+.ct-done p{margin:0;color:var(--ink-2)}
+.ct-done b{color:var(--ink);overflow-wrap:anywhere}
+.ct-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ct-acts .copy{display:inline-flex;align-items:center;text-decoration:none}
+@media (max-width:600px){.ct{grid-template-columns:minmax(0,1fr)}}
+
 .cards,.rail,.plate{transition:opacity .45s var(--ease)}
 body.zoomed .cards,body.zoomed .rail,body.zoomed .plate{opacity:0;pointer-events:none}
 body.zoomed #scene{cursor:default}
@@ -1033,6 +1077,8 @@ body.zoomed #scene{cursor:default}
 </header>
 
 
+<div class="spot-scrim" aria-hidden="true"></div>
+<p class="sr" id="spotSay" role="status"></p>
 <aside class="cards" aria-label="Projects">
   <a class="card" href="#augmont" data-project="augmont" style="--c:#B8892A;--t:#F0CD7A">
     <span class="card-art"><canvas class="pix" data-icon="gold" aria-hidden="true"></canvas></span>
@@ -1347,7 +1393,7 @@ body.zoomed #scene{cursor:default}
     });
     plane(1.3, 1.0, lam(printTex), -0.9, 1.75, 4.26, room);
 
-    // The window shows the sky over Nashik right now, by India time (IST, UTC+5:30), whatever the visitor's clock says:
+    // The window shows the sky over Mumbai right now, by India time (IST, UTC+5:30), whatever the visitor's clock says:
     // night, dawn, day, evening or dusk. The city skyline stays the same; its windows light up after dark.
     var skyline = [], hgt = 26; for (var q = 0; q < 64; q++) { if (q % 3 === 0) hgt = 20 + Math.floor(rnd() * 8); skyline.push(hgt); }
     var STARS = [[4, 3], [11, 7], [17, 2], [23, 9], [29, 4], [35, 11], [40, 3], [44, 8], [52, 12], [57, 4], [61, 9], [8, 13], [20, 14], [33, 6]];
@@ -1623,7 +1669,7 @@ body.zoomed #scene{cursor:default}
         g.drawImage(face, 16, 26, 18, 22);
         g.fillStyle = "#1C1A17"; g.font = '600 12px "Pixelify Sans", sans-serif'; g.fillText("Omkar Phopale", 14, 64);
         g.fillStyle = "#4A453C"; g.font = '500 9px "Pixelify Sans", sans-serif'; g.fillText("Senior UX Designer", 14, 75);
-        g.fillStyle = "#7A746A"; g.fillText("Nashik, India", 14, 85);
+        g.fillStyle = "#7A746A"; g.fillText("Mumbai, India", 14, 85);
         g.fillStyle = "#0A66C2"; g.fillRect(W2 - 58, 70, 44, 14);
         g.fillStyle = "#FFFFFF"; g.font = '600 9px "Pixelify Sans", sans-serif'; g.fillText("Connect", W2 - 52, 80);
       } else {
@@ -1831,7 +1877,7 @@ body.zoomed #scene{cursor:default}
         g.drawImage(face, 5, 21, 18, 22);
         g.fillStyle = "#1C1A17"; g.font = '600 9px "Pixelify Sans", sans-serif'; g.fillText("Omkar", 4, 56); g.fillText("Phopale", 4, 66);
         g.fillStyle = "#4A453C"; g.font = '500 6px "Pixelify Sans", sans-serif'; g.fillText("Senior UX Designer", 4, 76);
-        g.fillStyle = "#7A746A"; g.fillText("Nashik, India", 4, 84);
+        g.fillStyle = "#7A746A"; g.fillText("Mumbai, India", 4, 84);
         g.fillStyle = "#0A66C2"; g.fillRect(4, 90, 30, 10);
         g.fillStyle = "#FFFFFF"; g.font = '600 6px "Pixelify Sans", sans-serif'; g.fillText("Connect", 7, 97);
         g.fillStyle = "#FFFFFF"; g.fillRect(0, 106, W2, H2 - 106);
@@ -1983,7 +2029,7 @@ body.zoomed #scene{cursor:default}
       // upright phones get the sofa; everything else keeps the desk
       var sofa = upright.matches;
       set.visible = !sofa; lounge.visible = sofa; pickRig();
-      if (sofa) { home.fov = 44; home.pos.set(0.8, 2.2, 4.9); home.look.set(-0.15, 0.2, 0); } // pulled back so the whole sofa sits in frame
+      if (sofa) { home.fov = 44; home.pos.set(0.895, 2.4, 5.39); home.look.set(-0.15, 0.2, 0); } // pulled back (about 10% further than before) so the whole sofa sits in frame with room around it
       else if (a < 0.85) { home.fov = 34; home.pos.set(0, 1.4, 6.4); home.look.set(0, 0.5, 0); }
       else if (H < 520) { home.fov = 28; home.pos.set(0, 1.25, 5.0); home.look.set(0, 0.86, 0); }
       else { home.fov = 30; home.pos.set(0, 1.42, 6.3); home.look.set(0, 0.8, 0); } // pulled back to show more of the room
@@ -2761,12 +2807,6 @@ body.zoomed #scene{cursor:default}
       }
     }
   };
-  var LINES = {
-    "augmont": ["Fintech, mobile app and web", "A one-stop digital gold app, with a shorter onboarding and new ways to save. <strong>10% more registrations after launch.</strong>"],
-    "realization-tech": ["B2B SaaS, desktop web app", "An enterprise project management tool, redesigned so clients can find their way around it and see what needs them."],
-    "fedex-kyc": ["Logistics, responsive web", "FedEx's KYC microsite, turned into one clear route for individuals and businesses. <strong>22% faster KYC turnaround.</strong>"],
-    "bihar-krishi": ["GovTech, mobile app", "Advice, schemes and market prices in one place, for farmers who are new to smartphones."]
-  };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function f1(n) { return n.toFixed(1); }
   function pointsHtml(list) { return '<ol class="points">' + list.map(function (p) { return "<li><h3>" + esc(p[0]) + "</h3><p>" + esc(p[1]) + "</p></li>"; }).join("") + "</ol>"; }
@@ -3000,7 +3040,7 @@ body.zoomed #scene{cursor:default}
   // the résumé, as it reads in the PDF (the PDF itself is scanned, so this is the version people can read and search)
   var CV_PDF = "files/Omkar-Phopale-Resume.pdf", CV_FILE = "Omkar-Phopale-Resume.pdf";
   var CV = {
-    where: "Nashik, India", role: "Senior UX Designer", at: "Yellow Slice", start: [2021, 3],
+    where: "Mumbai, India", role: "Senior UX Designer", at: "Yellow Slice", start: [2021, 3],
     summary: "Dedicated and adaptable professional with a proactive attitude and the ability to learn quickly. Strong work ethic and effective communication skills. Eager to contribute to a dynamic team and support organizational goals.",
     // each company: its roles, newest first: [title, from [y, m], to [y, m] or null for now, colour, points]
     cos: [
@@ -3118,22 +3158,115 @@ body.zoomed #scene{cursor:default}
     cvSaver.save({ filename: CV_FILE, data: cvBlob }).catch(function () {});
   });
 
+  /* ---------------- Get in Touch: name, email (so Omkar can reply) and the requirement.
+     FORM_KEY empty: Send opens the visitor's own email app with the note written out and addressed to EMAIL.
+     FORM_KEY set to a Web3Forms access key made for EMAIL: Send delivers it straight to that inbox from the page,
+     and falls back to the email app only if that fails. ---------------- */
+  var FORM_KEY = "";
+  var ctDraft = { name: "", email: "", message: "" };
+  function ctField(id, name, label, hint, control) {
+    var desc = (hint ? id + "Hint " : "") + id + "Err";
+    return '<div class="ct-f' + (name === "message" ? " ct-wide" : "") + '"><div class="ct-lab"><label for="' + id + '">' + label + "</label>" +
+      (hint ? '<span class="ct-hint" id="' + id + 'Hint">' + hint + "</span>" : "") + "</div>" +
+      control.replace(">", ' id="' + id + '" name="' + name + '" aria-describedby="' + desc + '" required>') + '<p class="ct-err" id="' + id + 'Err"></p></div>';
+  }
+  function contactHtml() {
+    return '<h1 class="big" id="sheetTitle" tabindex="-1">Let\'s talk.</h1><p class="lead">Hiring, or have a project in mind? Tell me what you need and I\'ll get back to you.</p>' +
+      '<form class="ct" id="ctForm" novalidate>' +
+      ctField("ctName", "name", "Your name", "", '<input type="text" autocomplete="name" maxlength="80">') +
+      ctField("ctEmail", "email", "Your email", "So I can reply.", '<input type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120">') +
+      ctField("ctNeed", "message", "Your requirement", "A role, a project, or a problem you're working on.", '<textarea rows="5" maxlength="3000"></textarea>') +
+      '<input class="ct-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<div class="ct-row"><button class="game-go ct-send" type="submit">Send</button><p class="ct-note" id="ctNote">' + (FORM_KEY ? "" : "Opens your email app with this ready to send.") + "</p></div></form>" +
+      '<div class="ct-done" id="ctDone" tabindex="-1" hidden></div>' +
+      '<div class="blk"><h2>Or email me</h2><div class="blk-body">' + emailHtml + "</div></div>" +
+      '<div class="blk"><h2>Elsewhere</h2><div class="blk-body">' + linksHtml + "</div></div>";
+  }
+  function fillContact() {
+    document.getElementById("ctName").value = ctDraft.name;
+    document.getElementById("ctEmail").value = ctDraft.email;
+    document.getElementById("ctNeed").value = ctDraft.message;
+  }
+  function ctData() {
+    return { name: document.getElementById("ctName").value.trim(), email: document.getElementById("ctEmail").value.trim(), message: document.getElementById("ctNeed").value.trim() };
+  }
+  function ctCheck() {
+    var first = null;
+    [["ctName", function (v) { return v ? "" : "Add your name."; }],
+     ["ctEmail", function (v) { return !v ? "Add your email, so I can reply." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "That email doesn't look right."; }],
+     ["ctNeed", function (v) { return v ? "" : "Tell me a little about what you need."; }]].forEach(function (r) {
+      var el = document.getElementById(r[0]), msg = r[1](el.value.trim());
+      if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+      document.getElementById(r[0] + "Err").textContent = msg;
+      if (msg && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function ctSubject(d) { return "Portfolio enquiry from " + d.name; }
+  function ctBody(d) { return d.message + "\n\n" + d.name + "\n" + d.email; }
+  function ctMailto(d) { return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(ctSubject(d)) + "&body=" + encodeURIComponent(ctBody(d)); }
+  function ctShow(kind, d) {
+    var form = document.getElementById("ctForm"), done = document.getElementById("ctDone");
+    if (kind === "mail") {
+      done.innerHTML = '<p class="ct-done-h">Your email app should be open now.</p>' +
+        "<p>Your note is written out there, addressed to <b>" + esc(EMAIL) + "</b>. Press send in that app and it reaches me.</p>" +
+        "<p>Nothing opened? Copy the note and email it to me from wherever you like.</p>" +
+        '<div class="ct-acts"><button class="game-go" type="button" data-ct-copy>Copy the note</button><a class="copy" href="' + esc(ctMailto(d)) + '">Open email app again</a><button class="copy" type="button" data-ct-edit>Edit the note</button></div>';
+    } else {
+      done.innerHTML = '<p class="ct-done-h">Sent. Thank you, ' + esc(d.name) + ".</p><p>I'll reply to <b>" + esc(d.email) + "</b>.</p>" +
+        '<div class="ct-acts"><button class="copy" type="button" data-ct-edit>Write another</button></div>';
+    }
+    form.hidden = true; done.hidden = false; done.focus({ preventScroll: false });
+  }
+  function ctSubmit(e) {
+    if (e.target.id !== "ctForm") return;
+    e.preventDefault();
+    if (!ctCheck()) return;
+    var d = ctData(), form = e.target;
+    if (form.querySelector(".ct-trap").checked) { ctShow("sent", d); return; } // a bot ticked the hidden box: say it went, send nothing
+    if (!FORM_KEY) { location.href = ctMailto(d); ctShow("mail", d); return; }
+    var btn = form.querySelector(".ct-send"), note = document.getElementById("ctNote");
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    btn.disabled = true; btn.textContent = "Sending…"; note.textContent = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ access_key: FORM_KEY, subject: ctSubject(d), from_name: "Omkar Phopale's portfolio", name: d.name, email: d.email, message: d.message })
+    }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.success) throw new Error("not sent"); }).then(function () {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = "Send";
+      ctDraft = { name: "", email: "", message: "" }; ctShow("sent", d);
+    }, function () {
+      clearTimeout(timer); btn.disabled = false; btn.textContent = "Send";
+      note.innerHTML = 'It didn\'t go through from here. <a href="' + esc(ctMailto(d)) + '">Send it from your email app</a> instead.';
+    });
+  }
+  function ctInput(e) {
+    var el = e.target;
+    if (!el.closest || !el.closest("#ctForm") || !(el.name in ctDraft)) return;
+    ctDraft[el.name] = el.value;
+    if (el.hasAttribute("aria-invalid")) { el.removeAttribute("aria-invalid"); document.getElementById(el.id + "Err").textContent = ""; }
+  }
+  function ctClicks(e) {
+    var cp = e.target.closest("[data-ct-copy]");
+    if (cp) {
+      var d = ctData(), text = "To: " + EMAIL + "\nSubject: " + ctSubject(d) + "\n\n" + ctBody(d);
+      var said = function (t) { cp.textContent = t; setTimeout(function () { cp.textContent = "Copy the note"; }, 2600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { said("Copied"); }, function () { said("Couldn't copy here"); });
+      else said("Couldn't copy here");
+      return;
+    }
+    if (e.target.closest("[data-ct-edit]")) {
+      var form = document.getElementById("ctForm");
+      document.getElementById("ctDone").hidden = true; form.hidden = false; fillContact();
+      document.getElementById(ctDraft.name ? "ctNeed" : "ctName").focus();
+    }
+  }
+
   var PANELS = {
-    work: { kicker: "My Work", html: function () {
-      return '<h1 class="big" id="sheetTitle" tabindex="-1">Selected work</h1><p class="lead">Fintech, B2B SaaS and the products in between. Open any project for the full case study.</p>' +
-        '<ol class="work-list">' + CASE_ORDER.map(function (id) {
-          var p = PROJECTS[id];
-          return '<li><a class="work-item" href="#' + id + '"><span class="work-swatch" style="--c:' + p.color + '"><canvas class="pix" data-icon="' + p.icon + '"></canvas></span>' +
-            '<span><span class="work-meta">' + esc(LINES[id][0]) + '</span><span class="work-name" style="display:block">' + esc(CASES[id].name) + '</span><span class="work-line" style="display:block">' + LINES[id][1] + "</span></span></a></li>";
-        }).join("") + '<li class="work-more">More work being written up: Realization Tech (enterprise project management), Neowaa (rentals for owners, tenants and agents), Feltive (content localisation) and The Actor\'s Truth (an acting school app).</li></ol>';
-    } },
     resume: { kicker: "My Resume", html: cvHtml },
     about: { kicker: "About Me" }, // opens as its own page after the camera reaches his face; see openAbout
-    contact: { kicker: "Get in Touch", html: function () {
-      return '<h1 class="big" id="sheetTitle" tabindex="-1">Let\'s talk.</h1><p class="lead">Hiring for fintech or B2B SaaS? Email is the quickest way to reach me.</p>' +
-        '<div class="blk"><h2>Email</h2><div class="blk-body">' + emailHtml + "</div></div>" +
-        '<div class="blk"><h2>Elsewhere</h2><div class="blk-body">' + linksHtml + "</div></div>";
-    } }
+    contact: { kicker: "Get in Touch", html: contactHtml, after: fillContact }
+    // My Work has no panel: the four project cards on the home screen are the work, so it lights them up (see spotWork)
   };
 
   var wrap = document.getElementById("sheetWrap"), sheet = document.getElementById("sheet"), sheetBody = document.getElementById("sheetBody"), kicker = document.getElementById("sheetKicker");
@@ -3145,6 +3278,7 @@ body.zoomed #scene{cursor:default}
     kicker.textContent = PANELS[name].kicker;
     document.getElementById("sheetDl").hidden = name !== "resume";
     sheetBody.innerHTML = PANELS[name].html();
+    if (PANELS[name].after) PANELS[name].after();
     iconCanvases(sheetBody);
     wrap.hidden = false; sheet.scrollTop = 0;
     setCurrent(name);
@@ -3379,10 +3513,51 @@ body.zoomed #scene{cursor:default}
     setTimeout(back, 460);
   }
 
-  // The shared version: projects open as usual (the camera dives into his screen), but the other sections
-  // (work, resume, about, contact) are still being written, so they get a "Coming soon" and a salute.
-  // Set to false to open those panels again. Panels listed in READY open even while COMING_SOON is on.
-  var COMING_SOON = true, READY = { resume: true, about: true }, bubbleTimer = 0;
+  /* ---------------- My Work: the four project cards on the home screen are the work. The room dims, the cards light up
+     one after another, and each one takes a turn on his laptop (or phone) screen, as if hovered. ---------------- */
+  var spotCards = Array.prototype.slice.call(document.querySelectorAll(".cards a.card")), spotSay = document.getElementById("spotSay");
+  var spotTimers = [], byKeys = false;
+  document.addEventListener("keydown", function () { byKeys = true; }, true);
+  document.addEventListener("pointerdown", function () { byKeys = false; }, true);
+  function spotRest() { // the screen and icons go back to whatever the visitor is actually pointing at
+    var held = spotCards.filter(function (c) { return c === document.activeElement || c.matches(":hover"); })[0];
+    spotCards.forEach(function (c) { if (c !== held) stopIcon(c); });
+    if (lobby && !current) lobby.screen(held ? held.getAttribute("data-project") : null);
+  }
+  function endSpot() {
+    var b = document.body;
+    if (!b.classList.contains("spot")) return;
+    spotTimers.forEach(clearTimeout); spotTimers = [];
+    b.classList.remove("spot"); b.classList.add("spot-end");
+    spotRest();
+    if (!current && wrap.hidden) setCurrent("");
+    spotTimers.push(setTimeout(function () { b.classList.remove("spot-end"); }, 450));
+  }
+  function spotWork() {
+    var b = document.body;
+    spotTimers.forEach(clearTimeout); spotTimers = [];
+    b.classList.remove("spot", "spot-end"); void b.offsetWidth; b.classList.add("spot");
+    setCurrent("work");
+    spotSay.textContent = "";
+    spotTimers.push(setTimeout(function () {
+      spotSay.textContent = "My work: " + spotCards.map(function (c) { return c.querySelector(".card-title").textContent; }).join(", ") + ". Pick one to open its case study.";
+    }, 80));
+    if (byKeys && spotCards[0]) spotCards[0].focus();
+    spotCards.forEach(function (c, i) {
+      spotTimers.push(setTimeout(function () {
+        if (i) stopIcon(spotCards[i - 1]);
+        animateIcon(c); if (lobby) lobby.screen(c.getAttribute("data-project"));
+      }, 200 + i * 650));
+    });
+    spotTimers.push(setTimeout(spotRest, 200 + spotCards.length * 650));
+    spotTimers.push(setTimeout(endSpot, 200 + spotCards.length * 650 + 500));
+  }
+  // any tap, scroll or key ends it early (a tap on a card still opens that card)
+  ["pointerdown", "wheel", "keydown"].forEach(function (t) { document.addEventListener(t, endSpot, { capture: true, passive: true }); });
+
+  // The shared version: projects open as usual (the camera dives into his screen). A section not listed in READY
+  // gets a "Coming soon" and a salute instead. Set COMING_SOON to false to open every panel.
+  var COMING_SOON = true, READY = { resume: true, about: true, contact: true }, bubbleTimer = 0;
   function comingSoon(name) {
     document.getElementById("bubbleSub").textContent = PANELS[name] ? PANELS[name].kicker : "";
     if (lobby) { lobby.salute(); return; }
@@ -3453,6 +3628,12 @@ body.zoomed #scene{cursor:default}
     }
     if (CASES[name]) { openProject(name); return; }
     if (name === "about") { closeSheet(); if (current && current !== "about") closeProject(openAbout); else openAbout(); return; }
+    if (name === "work") { // back to the lobby (flying out of a project first), then light up the cards
+      try { history.replaceState(null, "", "#lobby"); } catch (e) {}
+      closeSheet();
+      if (current) closeProject(spotWork); else spotWork();
+      return;
+    }
     if (COMING_SOON && name && name !== "lobby" && !READY[name]) {
       try { history.replaceState(null, "", "#lobby"); } catch (e) {}
       closeSheet(); // the résumé may be open; the salute happens in the lobby
@@ -3476,6 +3657,9 @@ body.zoomed #scene{cursor:default}
     }
   }
   wrap.addEventListener("click", closeClicks);
+  wrap.addEventListener("click", ctClicks);
+  wrap.addEventListener("submit", ctSubmit);
+  wrap.addEventListener("input", ctInput);
   lap.addEventListener("click", closeClicks);
   /* ---------------- the Playground (opened from the arcade machine) ---------------- */
   var GAMES = {
