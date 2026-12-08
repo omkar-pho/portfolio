@@ -545,8 +545,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-move-text h3{margin:0;font-size:clamp(21px,1.9vw,27px);font-weight:600;line-height:1.2}
 .dbf-move-text p{margin:0}
 .dbf-move-text p:not([class]){color:var(--ink-2)}
-.dbf-from{font-size:14px;color:var(--ink-2)}
-.dbf-from b{display:inline-grid;place-items:center;min-width:22px;height:22px;margin:0 2px;padding:0 4px;background:var(--pc);color:var(--pt);border-radius:2px;font-family:var(--pixel);font-size:12px;font-weight:600}
 .dbf-fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 .dbf-fig img{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(28,26,23,.18)}
 .dbf-fig.tall{align-items:center}
@@ -555,13 +553,14 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-mods li{border-color:rgba(28,26,23,.35);color:var(--ink-2)}
 .dbf-context{margin-top:24px}
 .dbf-note{margin:8px 0 0;font-size:13.5px;color:var(--ink-2)}
-.dbf .case-foot{margin-top:clamp(56px,7vw,96px)}
+.dbf .case-foot{margin-top:clamp(56px,7vw,96px);justify-content:flex-end}
+@media (max-width:760px){.dbf .case-foot{justify-content:flex-start}}
 .dbf-next span:first-child{font-family:var(--pixel);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 /* numbers use the text face, condensed and bold, so 5 and S or 8 and B never read alike */
-.stat-val,.dbf-chips b,.dbf-num,.dbf-tag span,.dbf-from b,.dbf-n,.dbf-step,.dbf-goal-k b,.dbf-inv-key b{font-family:var(--num);font-weight:700;letter-spacing:0;font-variant-numeric:lining-nums tabular-nums;font-variation-settings:"wdth" 82,"opsz" 24}
+.stat-val,.dbf-chips b,.dbf-num,.dbf-tag span,.dbf-n,.dbf-step,.dbf-goal-k b,.dbf-inv-key b{font-family:var(--num);font-weight:700;letter-spacing:0;font-variant-numeric:lining-nums tabular-nums;font-variation-settings:"wdth" 82,"opsz" 24}
 .stat-val{font-size:22px}
 .dbf-num{font-size:17px}
-.dbf-tag span,.dbf-from b{font-size:13px}
+.dbf-tag span{font-size:13px}
 .dbf-n{font-size:1.08em}
 /* hero: three straight screens rising from the bottom edge of the band; they slide up when the page opens */
 .dbf-hero:has(.dbf-hshots){overflow:hidden}
@@ -656,8 +655,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-move.has-scroll{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
 .dbf-move.has-stage.flip{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}
 .dbf-move.has-scroll.flip{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
-.dbf-from b{position:relative;cursor:help;outline-offset:2px}
-.dbf-from b[data-tip]:hover::after,.dbf-from b[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:220px;padding:6px 9px 7px;background:var(--ink);color:var(--cream);border-radius:3px;font:500 13px/1.35 var(--font);text-align:left;white-space:normal;z-index:2;pointer-events:none}
 /* screens: straight, the same size, in the page's ink-and-shadow style; they drift at slightly different speeds as you scroll */
 .dbf-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start;padding-bottom:48px}
 .dbf-screen{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0;translate:0 calc(var(--p,0) * var(--sp,0) * 1px)}
@@ -2357,8 +2354,7 @@ body.zoomed #scene{cursor:default}
   });
 
   /* ---------------- case studies ----------------
-     Drafts written from public sources (Yellow Slice case studies, MSC's Bihar Krishi report).
-     Replace the words here when the real details are ready; the layout follows automatically. */
+     Each case is data; the layout follows from it. */
   var CASE_ORDER = ["augmont", "realization-tech", "fedex-kyc", "bihar-krishi"];
   var CASES = {
     "augmont": {
@@ -2434,18 +2430,17 @@ body.zoomed #scene{cursor:default}
         kpi: ["10%", "more user registrations since launch"],
         p: "The redesigned app launched just before the Ganpati festival. Since then, user registrations are up 10%, and users report higher satisfaction.",
         modules: ["Onboarding", "Home", "SIPs", "Gold+", "Gold loans", "Shop", "Pay at a jeweller", "Design system"]
-      },
-      sources: [["Yellow Slice: Augmont", "https://www.yellowslice.in/project/augmont"]]
+      }
     },
     "realization-tech": {
-      // v2, built from blocks: one before and after slider; the rest is still screens, tabs, a task flow and states from the UX file
+      // v2, built from blocks: one before and after slider; the rest is still screens, tabs, a task flow and states
       v: 2,
       name: "Realization Tech", domain: "B2B SaaS · Desktop web app",
       lede: "Redesigning an enterprise project management portal so clients can find their way around it, see what needs them and act on it.",
       hero: { src: "img/rt-dash.jpg",
               wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
                      ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
-      chips: [["7", "desktop modules redesigned"], ["200+", "screens wireframed in the UX file"], ["4", "ways to read one project plan"]],
+      chips: [["7", "desktop modules redesigned"], ["200+", "desktop screens wireframed"], ["4", "ways to read one project plan"]],
       facts: [["Client", "Realization Technologies"], ["Role", "UX Designer"], ["Team", "Yellow Slice: UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
       tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
              ["My role", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
@@ -2462,9 +2457,9 @@ body.zoomed #scene{cursor:default}
                      cap: "Drag to compare the old and new dashboard",
                      label: "Compare the old and new dashboards: 0 shows the new one, 100 the old one" } },
         { type: "learned",
-          label: "Goals", ref: "goal",
+          label: "Goals",
           h: "Four goals, and every decision answers to one",
-          p: "The redesign was framed by four goals and KPIs. Each decision below names the goals it serves.",
+          p: "The redesign was framed by four goals and KPIs.",
           items: [["Simplify complicated processes", "Take the roadblocks out of everyday project work."],
                   ["Raise engagement and usage", "More clients managing their projects in the portal, more often."],
                   ["Bring UX and UI up to industry standard", "An interface on par with modern enterprise tools."],
@@ -2481,27 +2476,27 @@ body.zoomed #scene{cursor:default}
         { type: "moves",
           h: "Five decisions, from wireframe to final",
           items: [
-            { t: "Every module in one named sidebar", from: [1, 4],
+            { t: "Every module in one named sidebar",
               p: "The old portal's menu listed a dozen pages under Dashboard alone. The new sidebar gives each module one named row, from Home and the Dashboard to Pipeline, Files and Work Flow. Sub-pages open under their module only when needed, and pinned projects, feedback and help stay in the same place on every screen.",
               pip: { wf: ["img/rt-config-wf.jpg", 1440, 1025, "Configuration wireframe: a narrow rail with three modules, and a list of settings areas."],
                      now: ["img/rt-config.jpg", 1440, 1024, "Final Configuration screen: a named sidebar with every module and pinned projects, and the settings list with System Settings open."],
                      cap: "Configuration: early wireframe and final" } },
-            { t: "A home that says what needs you", from: [1, 2],
+            { t: "A home that says what needs you",
               p: "Home opens on totals and velocity across projects, then six cards: Project Planning, Tasks and DPRs, Full-Kits, Issues, Action Items and Processes. Each card lists what needs attention, like projects nearing their due date or issues that have escalated, with a button that goes straight to that part of the tool.",
               pip: { wf: ["img/rt-home-wf.jpg", 1440, 969, "Home wireframe: totals and velocity, then cards for planning, tasks, full-kits and issues, each with a yellow button."],
                      now: ["img/rt-home.jpg", 1331, 935, "Final Home: a welcome and an announcement banner, totals and velocity charts, and cards with icons and a dark button into each module."],
                      cap: "Home: wireframe and final" } },
-            { t: "Project health at a glance", from: [2, 3],
+            { t: "Project health at a glance",
               p: "The dashboard pulls the key numbers into one panel: health status with a fever chart, criticality, velocity, delay, task completion, and resource and finance reports. Below it, the Project Control Room lays every department out on a Gantt view, with a Today marker and how many days each one is running late.",
               pip: { wf: ["img/rt-dash-wf.jpg", 1440, 969, "Dashboard wireframe: summary cards along the top and a Project Control Room with a Gantt chart below."],
                      now: ["img/rt-dash.jpg", 1440, 1025, "Final Dashboard: project data widgets in one panel, and the Project Control Room with department bars, a Today marker and days of delay."],
                      cap: "Dashboard: wireframe and final" } },
-            { t: "Every project's plan in one list", from: [1, 3],
+            { t: "Every project's plan in one list",
               p: "Project Planning lists each project with its manager, labels, dates and state, which can be changed in place. A check-in tag shows whether a plan is free to edit, and a flag says who is editing it and since when, so two people don't change the same plan.",
               pip: { wf: ["img/rt-plan-wf.jpg", 1440, 1024, "Project Planning wireframe: an icon rail and a list of project rows with dates, a state menu and actions."],
                      now: ["img/rt-plan.jpg", 1440, 1025, "Final Project Planning: colour-coded project rows with dates, a state menu, check-in tags and an edit-mode flag."],
                      cap: "Project Planning: wireframe and final" } },
-            { t: "Try a timeline before you commit to it", from: [1, 2],
+            { t: "Try a timeline before you commit to it",
               p: "The Pipeline lets planners try out timelines across projects, by phase or by resource, within constraints and capacity. They can switch between a Gantt and a table, ask for feasible dates, see where each project would run late, and only then commit the scenario.",
               pip: { wf: ["img/rt-pipe-wf.jpg", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
                      now: ["img/rt-pipe.jpg", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
@@ -2509,7 +2504,7 @@ body.zoomed #scene{cursor:default}
           ] },
         { type: "views", label: "Planning views",
           h: "One project plan, four ways to read it",
-          p: "Inside a project, planners switch views without losing their place, and each view answers a different question about the same plan. These are wireframes from the UX file.",
+          p: "Inside a project, planners switch views without losing their place, and each view answers a different question about the same plan.",
           aria: "Views of a project plan",
           items: [
             { t: "Table", img: ["img/rt-v-table.jpg", 1680, 1195, "Tabular view wireframe: tasks and subtasks in rows with duration, phase, scope, predecessors and successors, and two row menus open."],
@@ -2523,7 +2518,7 @@ body.zoomed #scene{cursor:default}
           ] },
         { type: "flow", label: "Task flow",
           h: "Setting up a workflow, step by step",
-          p: "A task's progress report (DPR) can follow a workflow: a tree of stages, such as files, checklists and reviews, that each activity passes through. The UX file maps the planner's setup in six steps.",
+          p: "A task's progress report (DPR) can follow a workflow: a tree of stages, such as files, checklists and reviews, that each activity passes through. Setting one up takes the planner six steps.",
           who: { u: "" },
           steps: [["u", "Choose Workflow DPR", "Pick it as the DPR type when creating one."],
                   ["u", "Add activities", "Add the task's activities by hand."],
@@ -2636,8 +2631,7 @@ body.zoomed #scene{cursor:default}
         kpi: ["22%", "faster KYC turnaround"],
         p: "With a clearer interface and registration paths, the microsite became easier to use, people completed identity verification with confidence, and KYC turnaround got 22% faster.",
         modules: ["Microsite home", "Submit KYC", "Update KYC", "Submit AD code", "Consignee details", "Documents", "Review and submit", "FAQ", "Design system"]
-      },
-      sources: [["Yellow Slice: FedEx", "https://www.yellowslice.in/project/fedex"]]
+      }
     },
     "bihar-krishi": {
       // v2: the "mission debrief" layout
@@ -2686,20 +2680,20 @@ body.zoomed #scene{cursor:default}
         goals: [["Make decisions simple", "Fewer menus and fewer dead ends: find it, check it, act on it."],
                 ["Help them farm better", "Turn weather, prices and advice into something a farmer can act on today."]],
         items: [
-          { g: 0, t: "Search and voice come first", from: [2],
+          { g: 0, t: "Search and voice come first",
             p: "A search bar with a mic sits at the top of the home screen and every module, in Hindi or English. Below it, the home is a set of shortcuts for the farmer's own district: weather, schemes they qualify for, applications in progress and open grievances.",
             scroll: ["img/bk-home-long.jpg", 600, 3754, "The full home screen: search with a mic, district weather, a scheme banner, categories, tiles for eligible and applied schemes, passbook and grievances, fertiliser stock nearby, mandi prices, knowledge videos, news and Bihar Krishi Radio.", "Home, scrolls as you read"] },
-          { g: 0, t: "Know if you qualify before you start", from: [3, 4],
+          { g: 0, t: "Know if you qualify before you start",
             p: "Every scheme opens with what it pays, who qualifies and which documents to keep ready, with a Listen button that reads it out. If a DBT ID is needed, the app says so up front and helps link it, instead of failing at the last step. Applications save as you go and are tracked through the Farmer Passbook.",
             shots: [["img/bk-s-detail.jpg", 600, 1298, "Scheme details", "A scheme's details: what it is, a Listen button, guidelines, and Apply Now."],
                     ["img/bk-s-dbt.jpg", 600, 1298, "DBT check", "A sheet saying a DBT number is needed to apply, with a button to enter it."],
                     ["img/bk-s-search.jpg", 600, 1298, "Scheme search", "Scheme search with recent searches, and a scheme card with View Details and Apply."]] },
-          { g: 1, t: "Advice for your crop, with the weather", from: [4],
+          { g: 1, t: "Advice for your crop, with the weather",
             p: "The weather screen gives the forecast for the farmer's own location and a weekly advisory for each crop they grow: what to do, and until when it holds. Severe weather sends an alert, and every advisory can be heard in Hindi.",
             shots: [["img/bk-w-today.jpg", 600, 1298, "Weather", "Today's weather for the farmer's district, with rain, humidity and wind, a heavy-rain alert and a three-day forecast."],
                     ["img/bk-w-advisory.jpg", 600, 1298, "Crop advisory", "This week's crop advisories for wheat, ragi and turmeric, each with a priority and a validity date."],
                     ["img/bk-w-wheat.jpg", 600, 1298, "Wheat advisory", "A wheat advisory with its dates and district, a photo, and a summary that can be played aloud."]] },
-          { g: 1, t: "Prices for your crops, at mandis near you", from: [1, 4],
+          { g: 1, t: "Prices for your crops, at mandis near you",
             p: "Farmers pin the crops they grow and see today's prices at the nearest mandis, with the trend over a week or a year. A price alert tells them when their target is reached, and nearby traders and farmer groups are one tap away.",
             shots: [["img/bk-m-mandi.jpg", 600, 1298, "Mandis near you", "Favourite crops, and the three mandis nearest the farmer, one opened to show today's crop prices."],
                     ["img/bk-m-location.jpg", 600, 1298, "Set a location", "Choosing a district and block by hand, or using the current location."],
@@ -2752,7 +2746,7 @@ body.zoomed #scene{cursor:default}
   }
   function caseBodyHtml(id) {
     var c = CASES[id], nextId = CASE_ORDER[(CASE_ORDER.indexOf(id) + 1) % CASE_ORDER.length];
-    return '<div class="lap-content"><div class="case-top"><a class="back" href="#work">← All work</a><p class="draft-note">Drafted from public sources. Details still to be confirmed. ' + esc(c.stat[2]) + '.</p></div>' +
+    return '<div class="lap-content"><div class="case-top"><a class="back" href="#work">← All work</a></div>' +
       '<dl class="tblock" style="margin-top:0">' + c.block.map(function (b) { return "<div><dt>" + esc(b[0]) + "</dt><dd>" + esc(b[1]) + "</dd></div>"; }).join("") + "</dl>" +
       '<figure class="case-fig">' + diagramSvg(c) + "<figcaption>" + esc(c.caption) + "</figcaption></figure>" +
       section("The brief", paras(c.brief)) +
@@ -2835,7 +2829,7 @@ body.zoomed #scene{cursor:default}
           return '<li class="rv"' + d(i) + '><span class="dbf-step">' + (i + 1) + "</span><b>" + esc(st[0]) + "</b><p>" + esc(st[1]) + "</p></li>"; }).join("") + "</ol>" +
         invHtml + (pr.note ? '<p class="dbf-p dbf-proc-note rv">' + esc(pr.note) + "</p>" : ""));
     }
-    var count = 0, SP = [-26, 22, -12], L = c.learned || (c.blocks || []).filter(function (b) { return b.type === "learned"; })[0];
+    var count = 0, SP = [-26, 22, -12];
     function moveHtml(m) {
       var i = count++, stage;
       if (m.ba) {
@@ -2848,8 +2842,7 @@ body.zoomed #scene{cursor:default}
       } else {
         stage = stageHtml(m.shots);
       }
-      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.pip ? "has-pip" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">' + esc(m.k || "Move") + ' <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" +
-        (m.from && L ? '<p class="dbf-from">From ' + (L.ref || "insight") + " " + m.from.map(function (k) { return '<b tabindex="0" data-tip="' + esc(L.items[k - 1][0]) + '">' + k + "</b>"; }).join(" + ") + "</p>" : "") + "</div>" + stage + "</li>";
+      return '<li class="dbf-move ' + (m.ba ? "has-ba" : m.pip ? "has-pip" : m.scroll ? "has-scroll" : "has-stage") + (i % 2 ? " flip" : "") + '"><div class="dbf-move-text rv"><p class="dbf-card-tag">' + esc(m.k || "Move") + ' <span class="dbf-n">' + (i + 1) + "</span></p><h3>" + esc(m.t) + "</h3><p>" + esc(m.p) + "</p>" + "</div>" + stage + "</li>";
     }
     // on phones a list of moves is a row of cards you swipe through; the dots under it say which card is in view
     function moveList(list) {
@@ -2924,7 +2917,7 @@ body.zoomed #scene{cursor:default}
     var out = sec("Outcome", o.h, (o.kpi ? '<p class="dbf-kpi rv"><b>' + esc(o.kpi[0]) + "</b><span>" + esc(o.kpi[1]) + "</span></p>" : "") +
       '<p class="dbf-p rv">' + esc(o.p) + '</p><ul class="dbf-tags dbf-mods rv">' + li(o.modules) + "</ul>" +
       (o.context ? '<p class="dbf-p dbf-context rv">' + esc(o.context) + "</p>" : "") + (o.note ? '<p class="dbf-note">' + esc(o.note) + "</p>" : ""));
-    var foot = '<div class="case-foot">' + (c.sources ? '<div class="sources"><span>Sources</span>' + c.sources.map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + " ↗</a>"; }).join("") + "</div>" : "") +
+    var foot = '<div class="case-foot">' +
       '<a class="next-case dbf-next" href="#' + nextId + '"><span>Next</span><span>' + esc(CASES[nextId].name) + "</span></a></div>";
     return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
       '<div class="lap-content dbf" style="--pc:' + p.color + ";--pt:" + p.text + '"><div class="case-top"><a class="back" href="#work">← All work</a>' + (c.draft ? '<p class="draft-note">' + esc(c.draft) + "</p>" : "") + "</div>" +
@@ -2932,7 +2925,7 @@ body.zoomed #scene{cursor:default}
   }
   function caseHtml(id) {
     var c = CASES[id], nextId = CASE_ORDER[(CASE_ORDER.indexOf(id) + 1) % CASE_ORDER.length];
-    return '<div class="case-top"><a class="back" href="#work">← All work</a><p class="draft-note">Drafted from public sources. Details still to be confirmed.</p></div>' +
+    return '<div class="case-top"><a class="back" href="#work">← All work</a></div>' +
       '<header class="case-head"><div class="case-intro"><p class="muted" style="margin:0">' + esc(c.domain) + "</p>" +
       '<h1 class="case-title" id="sheetTitle" tabindex="-1">' + esc(c.name) + '</h1><p class="case-lede">' + esc(c.lede) + "</p></div>" +
       '<div class="case-stat"><span class="case-stat-n">' + esc(c.stat[0]) + "</span><span>" + esc(c.stat[1]) + '</span><span class="case-stat-s">' + esc(c.stat[2]) + "</span></div></header>" +
