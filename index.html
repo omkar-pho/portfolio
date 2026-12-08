@@ -41,6 +41,8 @@ html,body{height:100%;margin:0;overflow:hidden}
 body{background:#E7DDCB;color:var(--cream);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:2px}
+/* headings and panels that only take focus so screen readers announce them (tabindex -1) get no ring: they aren't controls */
+[tabindex="-1"]:focus{outline:none}
 button{font:inherit}
 .pix{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 
