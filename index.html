@@ -2504,6 +2504,13 @@ body.zoomed #scene{cursor:default}
       face: function (near) { faceMode = true; pickRig(); buildPath(); startFly(1, null, near); },
       swap: function (id) { setScreen(id); },
       unfocus: function (cb) { startFly(0, function () { setScreen(null); if (faceMode) { faceMode = false; pickRig(); buildPath(); } if (cb) cb(); }); },
+      // straight back to the room with no flight, for when a panel (the résumé, Get in Touch) opens over a project
+      home: function () {
+        flyK = flyFrom = flyTarget = 0; flyCb = null; nearCb = null;
+        setScreen(null); if (faceMode) { faceMode = false; pickRig(); buildPath(); }
+        set.rotation.y = rotY; lounge.rotation.y = LOUNGE_YAW + rotY;
+        applyCamera(0); renderer.render(scene, camera);
+      },
       rect: screenRect,
       pause: function () { running = false; },
       play: function () { running = true; resume(); }
@@ -3819,8 +3826,15 @@ body.zoomed #scene{cursor:default}
     var name = decodeURIComponent(location.hash.slice(1));
     if (!busy && (CASES[name] || name === "about") && name !== current) route();
   }
-  function closeProject(after) {
+  function closeProject(after, instant) {
     if (!current) { if (after) after(); return; }
+    if (instant) { // no fade and no flight back: the room snaps home behind whatever opens next
+      lap.hidden = true; lapScreen.innerHTML = ""; current = null; busy = false;
+      document.body.classList.remove("zoomed"); setCurrent(""); document.title = "Omkar Phopale";
+      if (lobby) lobby.home();
+      if (after) after();
+      return;
+    }
     busy = true;
     function back() {
       lap.hidden = true; lapScreen.innerHTML = ""; current = null;
@@ -3963,7 +3977,8 @@ body.zoomed #scene{cursor:default}
       if (current) closeProject(function () { comingSoon(name); }); else comingSoon(name);
       return;
     }
-    if (current) { closeProject(function () { if (PANELS[name]) openSheet(name); }); return; }
+    // from inside a project (or About), the résumé and Get in Touch open straight away, without flying back out first
+    if (current) { closeProject(function () { if (PANELS[name]) openSheet(name); }, !!PANELS[name]); return; }
     if (!name || name === "lobby") closeSheet(); else openSheet(name);
   }
   window.addEventListener("hashchange", route);
