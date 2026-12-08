@@ -908,6 +908,28 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-tile.s5,.dbf-tile.s7{grid-column:auto}
   .dbf-pip-now{margin-top:44px}
 }
+/* About me page: opens after the camera reaches his face */
+.ab-hero .dbf-hero-main{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.ab-hero .case-lede{max-width:32em}
+.ab-card{justify-self:end;width:min(100%,300px);margin:0;padding:12px 18px 4px;background:#FBF8F2;color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(28,26,23,.35);transform:rotate(1.5deg)}
+.ab-card-h{margin:0 0 4px;display:flex;justify-content:space-between;font-family:var(--pixel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ab-card div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
+.ab-card dt{font-family:var(--pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ab-card dd{margin:0;font-size:15px;font-weight:600;text-align:right}
+.ab-duo{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ab-duo .dbf-card{padding:20px 22px 22px;box-shadow:4px 4px 0 rgba(28,26,23,.14)}
+.ab-duo .dbf-card p:last-child{font-size:17px;line-height:1.55}
+.ab-off{display:grid;grid-template-columns:minmax(0,40em) auto;justify-content:start;gap:24px clamp(40px,6vw,96px);align-items:center}
+.ab-kit{display:block;width:clamp(104px,11vw,140px);height:auto;shape-rendering:crispEdges;transform:rotate(-5deg);filter:drop-shadow(5px 5px 0 rgba(28,26,23,.18))}
+.ab-belief{position:relative;overflow:hidden;margin:clamp(56px,7vw,96px) 0 0;padding:clamp(28px,4vw,56px);background-color:var(--pc);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 3px,transparent 3px 6px);color:var(--pt);border-radius:6px;box-shadow:6px 6px 0 rgba(28,26,23,.2)}
+.ab-belief .dbf-tag{color:inherit}
+.ab-belief .dbf-tag span{background:var(--pt);color:var(--pc)}
+.ab-belief blockquote{position:relative;margin:0}
+.ab-belief::after{content:"\201D";position:absolute;right:clamp(16px,4vw,64px);top:clamp(4px,1vw,16px);font-family:var(--pixel);font-size:clamp(220px,28vw,420px);line-height:.9;opacity:.18;pointer-events:none}
+.ab-q{margin:0;max-width:26em;font-size:clamp(24px,2.7vw,40px);font-weight:600;line-height:1.18;letter-spacing:-.01em;font-variation-settings:"wdth" 80,"opsz" 48;text-wrap:balance}
+.dbf .ab-foot{justify-content:space-between;align-items:center}
+@media (max-width:900px){.ab-hero .dbf-hero-main{grid-template-columns:minmax(0,1fr)}.ab-card{justify-self:start;transform:none}}
+@media (max-width:760px){.ab-duo,.ab-off{grid-template-columns:minmax(0,1fr)}.ab-belief::after{display:none}.ab-kit{width:96px}.dbf .ab-foot{flex-direction:column-reverse;align-items:flex-start}}
 .cards,.rail,.plate{transition:opacity .45s var(--ease)}
 body.zoomed .cards,body.zoomed .rail,body.zoomed .plate{opacity:0;pointer-events:none}
 body.zoomed #scene{cursor:default}
@@ -1645,7 +1667,7 @@ body.zoomed #scene{cursor:default}
       g.fillStyle = "#1C1A17"; g.fillRect(-17, -20, 34, 36);
       g.fillStyle = "#FFFFFF"; g.fillRect(-16, -19, 32, 34);
       var im = shotImgs[id];
-      if (!im) { im = shotImgs[id] = new Image(); im.onload = function () { if (screenNow === id) drawScreen(id); }; im.src = c.hero.src; }
+      if (!im) { im = shotImgs[id] = new Image(); im.onload = function () { if (screenNow === id) drawScreen(id); }; im.src = c.hero.src || (c.hero.shots || c.hero.wins)[0][0]; }
       if (im.complete && im.naturalWidth) { var sh = Math.min(im.naturalHeight, im.naturalWidth * 34 / 32); g.drawImage(im, 0, 0, im.naturalWidth, sh, -16, -19, 32, 34 * sh / (im.naturalWidth * 34 / 32)); }
       g.restore();
       g.fillStyle = "#F2EDE3"; g.fillRect(0, band, W2, H2 - band);
@@ -1883,19 +1905,43 @@ body.zoomed #scene{cursor:default}
       // level with the gap between his face and the phone, off to his right, so the camera never sees the back of the phone
       beside: eyeW.clone().lerp(phoneC, 0.5).addScaledVector(rightW, 0.4).add(V3(0, 0.02, 0)),
       a0: V3(-2.2, 0, -0.2), a1: rightW.clone().multiplyScalar(0.7), b1: rightW.clone().multiplyScalar(-0.12), h2: 0.04, pace: 0.15 };
+    // About me: the same kind of move, but it ends on his face instead of a screen, and he looks up to meet you.
+    // At the desk the camera comes straight in over the laptop lid; on the sofa he turns his head toward his right,
+    // and the camera comes in from that side, clear of the phone and the arm that holds it.
+    var faceC = head.localToWorld(V3(0, -1, 9)), faceNd = V3(0, 0, 1).transformDirection(head.matrixWorld);
+    faceNd.y += 0.05; faceNd.normalize();
+    // sizes are in head voxels (his head is 18 x 22), so the framing holds whatever scale the figure is drawn at
+    var hv = head.getWorldScale(V3(0, 0, 0)).x;
+    var FACE_DESK = { c: faceC, n: faceNd, w: 32 * hv, h: 36 * hv, povD: 100 * hv, diveD: 50 * hv, direct: true, a0: V3(0.35, 0.06, 0), pace: 0.3 };
+    var FACE_TURN = -0.45, NOD2 = head2.rotation.x; // on the sofa he turns his head toward the camera and lifts his chin off his chest
+    head2.rotation.y = FACE_TURN; head2.rotation.x = 0; lounge.updateMatrixWorld(true);
+    var hv2 = head2.getWorldScale(V3(0, 0, 0)).x;
+    // he's lying down, so the camera also rolls to his head's own "up" on the way in, and his face lands upright
+    var FACE_SOFA = { c: head2.localToWorld(V3(0, -1, 9)), n: V3(0, 0, 1).transformDirection(head2.matrixWorld), up: V3(0, 1, 0).transformDirection(head2.matrixWorld), w: 26 * hv2, h: 31 * hv2,
+      povD: 80 * hv2, diveD: 42 * hv2, direct: true, a0: rightW.clone().multiplyScalar(0.3), pace: 0.15 };
+    head2.rotation.y = 0; head2.rotation.x = NOD2; lounge.updateMatrixWorld(true);
+    var faceMode = false;
+    function pickRig() { var sofa = upright.matches; rig = faceMode ? (sofa ? FACE_SOFA : FACE_DESK) : (sofa ? SOFA_RIG : DESK_RIG); }
     var rig = DESK_RIG, diveFov = 45;
     var path = null, table = [], TN = 480;
     function buildPath() {
-      var R = rig, a = W / H, t = Math.min(0.94 * R.h / (2 * R.diveD), 0.94 * R.w / (2 * R.diveD * a));
+      // a screen just overfills the view; a face (direct rigs) sits whole inside it, with room round it
+      var R = rig, a = W / H, t = (R.direct ? Math.max : Math.min)(0.94 * R.h / (2 * R.diveD), 0.94 * R.w / (2 * R.diveD * a));
       diveFov = 2 * Math.atan(t) * 180 / Math.PI;
       var p0 = home.pos.clone();
       var pov = R.c.clone().addScaledVector(R.n, R.povD);
       var fin = R.c.clone().addScaledVector(R.n, R.diveD);
       path = new THREE.CurvePath();
-      // the sweep: leaves the lobby sideways, arrives beside him moving across, never doubling back
-      path.add(new THREE.CubicBezierCurve3(p0, p0.clone().add(R.a0), R.beside.clone().add(R.a1), R.beside.clone()));
-      // the turn onto his line of sight, arriving already pointed at the screen
-      path.add(new THREE.CubicBezierCurve3(R.beside.clone(), R.beside.clone().add(R.b1), pov.clone().addScaledVector(R.n, R.h2), pov.clone()));
+      if (R.direct) {
+        // to his face: one gentle curve that lands on the line straight out from it
+        var reachD = p0.distanceTo(pov);
+        path.add(new THREE.CubicBezierCurve3(p0, p0.clone().lerp(pov, 0.35).add(R.a0), pov.clone().addScaledVector(R.n, reachD * 0.35), pov.clone()));
+      } else {
+        // the sweep: leaves the lobby sideways, arrives beside him moving across, never doubling back
+        path.add(new THREE.CubicBezierCurve3(p0, p0.clone().add(R.a0), R.beside.clone().add(R.a1), R.beside.clone()));
+        // the turn onto his line of sight, arriving already pointed at the screen
+        path.add(new THREE.CubicBezierCurve3(R.beside.clone(), R.beside.clone().add(R.b1), pov.clone().addScaledVector(R.n, R.h2), pov.clone()));
+      }
       // the push: a straight line into the screen
       path.add(new THREE.LineCurve3(pov.clone(), fin));
       // Pace the move by how fast the view changes, not by distance: quick across the room, unhurried up close.
@@ -1923,6 +1969,8 @@ body.zoomed #scene{cursor:default}
         look.lerpVectors(home.look, rig.c, sstep(0, 0.5, e));
         camera.fov = lerp(home.fov, diveFov, sstep(0.05, 0.75, e)); off = home.off * (1 - sstep(0, 0.6, e));
       }
+      camera.up.set(0, 1, 0);
+      if (rig.up && e > 0) camera.up.lerp(rig.up, sstep(0.35, 0.95, e)).normalize();
       camera.lookAt(look);
       if (Math.abs(off) > 0.5) camera.setViewOffset(W, H, -off, 0, W, H); else camera.clearViewOffset();
       camera.updateProjectionMatrix();
@@ -1934,7 +1982,7 @@ body.zoomed #scene{cursor:default}
       camera.aspect = a;
       // upright phones get the sofa; everything else keeps the desk
       var sofa = upright.matches;
-      set.visible = !sofa; lounge.visible = sofa; rig = sofa ? SOFA_RIG : DESK_RIG;
+      set.visible = !sofa; lounge.visible = sofa; pickRig();
       if (sofa) { home.fov = 44; home.pos.set(0.8, 2.2, 4.9); home.look.set(-0.15, 0.2, 0); } // pulled back so the whole sofa sits in frame
       else if (a < 0.85) { home.fov = 34; home.pos.set(0, 1.4, 6.4); home.look.set(0, 0.5, 0); }
       else if (H < 520) { home.fov = 28; home.pos.set(0, 1.25, 5.0); home.look.set(0, 0.86, 0); }
@@ -2253,15 +2301,18 @@ body.zoomed #scene{cursor:default}
         s[0].visible = s[1] && dizzy > 0.05; s[0].rotation.y += dt * 5; s[0].scale.setScalar(Math.max(0.001, dizzy));
       });
       applyCamera(flyK);
+      var meet = faceMode ? sstep(0.2, 0.8, flyK) : 0; // on the way to his face he looks up (or round) to meet you
+      if (lounge.visible) head2.rotation.x = NOD2 * (1 - meet);
+      if (reduce && lounge.visible) head2.rotation.y = FACE_TURN * meet;
       if (!reduce && lounge.visible) {
-        head2.rotation.y = Math.sin(t * 0.00045) * 0.04;
+        head2.rotation.y = lerp(Math.sin(t * 0.00045) * 0.04, FACE_TURN, meet);
         head2.rotation.z = wob * Math.sin(t * 0.01) * 0.22;
         phoneLight.intensity = lerp(phoneLight.userData.base, 1.3, 1 - lit) + Math.sin(t * 0.003) * 0.03;
       }
       if (!reduce && set.visible) {
         upper.position.y = -16 + Math.sin(t * 0.0016) * 0.35;
-        head.rotation.x = 0.14 - surprise * 0.24 - sal * 0.12 + Math.sin(t * 0.0007) * 0.02 + wob * Math.sin(t * 0.013) * 0.1; // looks up at you while you hold the laptop or he salutes
-        head.rotation.y = Math.sin(t * 0.00045) * 0.06 * (1 - surprise);
+        head.rotation.x = (0.14 - surprise * 0.24 - sal * 0.12 + Math.sin(t * 0.0007) * 0.02 + wob * Math.sin(t * 0.013) * 0.1) * (1 - meet); // looks up at you while you hold the laptop or he salutes
+        head.rotation.y = Math.sin(t * 0.00045) * 0.06 * (1 - surprise) * (1 - meet);
         head.rotation.z = wob * Math.sin(t * 0.01) * 0.22;
         var still = Math.max(surprise, dizzy, sal);
         arms.forEach(function (a, i) { a.elbow.rotation.x = -1.2 + surprise * 0.35 + Math.max(0, Math.sin(t * 0.018 + i * 1.9)) * 0.05 * (1 - still); });
@@ -2271,7 +2322,7 @@ body.zoomed #scene{cursor:default}
       // frowns when the phone lands on it, and goes wide-eyed when he's dizzy
       if (!reduce && t > nextBlink) { blinkUntil = t + 130; nextBlink = t + 2600 + Math.random() * 2600; }
       if (blinkUntil && t > blinkUntil) blinkUntil = 0;
-      var faceNow = dizzy > 0.5 ? faceDizzy : (nowMs < frownUntil || drop.phase === "slide" || drop.phase === "down") ? faceFrown : surprise > 0.5 ? faceGrin : blinkUntil ? faceShut : faceOpen;
+      var faceNow = dizzy > 0.5 ? faceDizzy : (nowMs < frownUntil || drop.phase === "slide" || drop.phase === "down") ? faceFrown : (surprise > 0.5 || meet > 0.6) ? faceGrin : blinkUntil ? faceShut : faceOpen;
       if (faceMat.map !== faceNow) faceMat.map = faceNow;
       renderer.render(scene, camera);
       if (running && !document.hidden) raf = requestAnimationFrame(tick);
@@ -2292,8 +2343,9 @@ body.zoomed #scene{cursor:default}
       salute: salute,
       onArcade: function (fn) { arcadeHandler = fn; },
       focus: function (id, near) { setScreen(id); startFly(1, null, near); },
+      face: function (near) { faceMode = true; pickRig(); buildPath(); startFly(1, null, near); },
       swap: function (id) { setScreen(id); },
-      unfocus: function (cb) { startFly(0, function () { setScreen(null); if (cb) cb(); }); },
+      unfocus: function (cb) { startFly(0, function () { setScreen(null); if (faceMode) { faceMode = false; pickRig(); buildPath(); } if (cb) cb(); }); },
       rect: screenRect,
       pause: function () { running = false; },
       play: function () { running = true; resume(); }
@@ -2942,16 +2994,6 @@ body.zoomed #scene{cursor:default}
   }
 
   /* ---------------- dossier panels ---------------- */
-  var CAPS = [["User research", "Interviews, UX audits and usability tests that turn into clear product decisions."],
-              ["Structure for complex products", "Information architecture, task flows and sitemaps for products with many users and many steps."],
-              ["Simpler onboarding and flows", "Multi-step journeys like KYC and onboarding, cut down to what people actually need to do."],
-              ["Interface design", "Web and mobile interfaces that stay on brand and stay usable as the product grows."],
-              ["Writing for interfaces", "Plain words in place of jargon, so first-time users finish what they start."],
-              ["Leading clients and teams", "Running the process and the client conversations, from kickoff to handoff."]];
-  var PHASES = [["Discover", "Interviews, audits and a look at the competition."], ["Define", "The real problem, the users and what success looks like."],
-                ["Develop", "Flows, structure and interface, tested early and often."], ["Deliver", "Final design, handoff, and a loop back to learn."]];
-  function listHtml(items) { return '<ul class="list">' + items.map(function (c) { return "<li><h3>" + esc(c[0]) + "</h3><p>" + esc(c[1]) + "</p></li>"; }).join("") + "</ul>"; }
-  var DD_SVG = '<svg class="dd" viewBox="0 0 560 260" role="img" aria-label="Double diamond: discover and define the right problem, then develop and deliver the right solution"><path d="M40 130 L160 30 L280 130 L160 230 Z M280 130 L400 30 L520 130 L400 230 Z"></path><circle cx="40" cy="130" r="5"></circle><circle cx="280" cy="130" r="5"></circle><circle cx="520" cy="130" r="5"></circle></svg>';
   var linksHtml = '<ul class="links"><li><a href="https://www.linkedin.com/in/omkar-phopale-op/">LinkedIn ↗</a></li><li><a href="https://www.behance.net/omkarphopale">Behance ↗</a></li></ul>';
   var emailHtml = '<div class="email-row"><span class="email">' + EMAIL + '</span><button class="copy" type="button" data-copy>Copy email</button></div>';
 
@@ -3086,13 +3128,7 @@ body.zoomed #scene{cursor:default}
         }).join("") + '<li class="work-more">More work being written up: Realization Tech (enterprise project management), Neowaa (rentals for owners, tenants and agents), Feltive (content localisation) and The Actor\'s Truth (an acting school app).</li></ol>';
     } },
     resume: { kicker: "My Resume", html: cvHtml },
-    about: { kicker: "About Me", html: function () {
-      return '<h1 class="big" id="sheetTitle" tabindex="-1">Hi, I\'m Omkar.</h1>' +
-        '<p class="lead">I\'m a Senior UX Designer in Nashik with 5+ years of designing digital products, mostly for fintech and B2B SaaS teams.</p>' +
-        '<div class="blk"><h2>How I think</h2><div class="blk-body"><p>I run projects end to end, from research and structure to interface, testing and the conversations with clients. What I care about most is making complex products feel simple to the people who use them every day.</p></div></div>' +
-        '<div class="blk"><h2>How I work</h2><div class="blk-body">' + DD_SVG + listHtml(PHASES) + "</div></div>" +
-        '<div class="blk"><h2>Off the clock</h2><div class="blk-body"><p>Mostly gaming, which is probably why this homepage looks like a lobby.</p></div></div>';
-    } },
+    about: { kicker: "About Me" }, // opens as its own page after the camera reaches his face; see openAbout
     contact: { kicker: "Get in Touch", html: function () {
       return '<h1 class="big" id="sheetTitle" tabindex="-1">Let\'s talk.</h1><p class="lead">Hiring for fintech or B2B SaaS? Email is the quickest way to reach me.</p>' +
         '<div class="blk"><h2>Email</h2><div class="blk-body">' + emailHtml + "</div></div>" +
@@ -3123,6 +3159,48 @@ body.zoomed #scene{cursor:default}
     if (returnFocus && returnFocus.focus) returnFocus.focus();
   }
 
+  /* ---------------- About me: the camera flies to his face, then this page opens over it. The words are Omkar's own. ---------------- */
+  var ABOUT = {
+    lede: "I'm Omkar, a Product Lead with a background in UX and a curiosity for solving problems beyond the obvious. My journey hasn't always been linear, but every experience has taught me something valuable about design, people, and building better products.",
+    card: [["Role", "Product Lead"], ["Background", "UX design"], ["Strengths", "Structure, people, AI"], ["Club", "Real Madrid"]],
+    work: [["Problems and people", "I enjoy bringing structure to complex problems, working closely with people, and finding practical ways to turn ideas into meaningful experiences."],
+           ["AI, with a human core", "I also enjoy experimenting with AI to simplify everyday tasks and uncover better insights, while keeping human thinking and empathy at the heart of every design decision."]],
+    value: "Over time, I've come to value collaboration, knowledge sharing, and becoming the kind of leader who helps people do their best work. There's always something new to learn, a better approach to discover, or a methodology worth challenging.",
+    values: ["Collaboration", "Knowledge sharing", "Leadership", "Curiosity"],
+    off: "Outside work, you'll probably find me following Real Madrid, cheering for Ronaldo, or exploring something new.",
+    offTags: ["Real Madrid", "Ronaldo", "Something new"],
+    belief: "I believe growth isn't always about having the perfect plan. It's about staying curious, trusting the process, and moving towards one goal at a time."
+  };
+  // a white home shirt with a 7 on it, drawn in pixels
+  var KIT_SVG = '<svg class="ab-kit" viewBox="-1 -1 16 16" role="img" aria-label="A white football shirt with the number 7">' +
+    '<path d="M4 0H6V1H8V0H10V1H12V2H13V3H14V6H11V14H3V6H0V3H1V2H2V1H4Z" fill="#FBF8F2" stroke="#1C1A17" stroke-width=".5" stroke-linejoin="miter"/>' +
+    '<path d="M6 1H8V2H6Z M0 5H3V6H0Z M11 5H14V6H11Z" fill="#4B2A86"/>' +
+    '<path d="M5 5H9V6H8V8H7V10H6V12H5V10H6V8H7V6H5Z" fill="#4B2A86"/></svg>';
+  function aboutHtml() {
+    var n = 0;
+    function sec(label, h, body, cls) {
+      n++;
+      return '<section class="dbf-sec' + (cls ? " " + cls : "") + '"><p class="dbf-tag rv"><span>0' + n + "</span>" + esc(label) + '</p><h2 class="rv">' + esc(h) + "</h2>" + body + "</section>";
+    }
+    function tags(list) { return '<ul class="dbf-tags rv">' + list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
+    var hero = '<header class="lap-hero dbf-hero ab-hero" style="--pc:#4B2A86;--pt:#F2EDE3">' +
+      '<div class="lap-hero-top"><span class="lap-kicker">About me</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>' +
+      '<div class="dbf-hero-main"><div class="dbf-hero-text">' +
+      '<h1 class="case-title" id="sheetTitle" tabindex="-1">A little about me.</h1><p class="case-lede">' + esc(ABOUT.lede) + "</p></div>" +
+      '<dl class="ab-card" aria-label="In short"><p class="ab-card-h" aria-hidden="true"><span>Player card</span><span>P1</span></p>' +
+      ABOUT.card.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl></div></header>";
+    var body =
+      sec("How I work", "Bringing structure to complex problems.",
+        '<div class="ab-duo">' + ABOUT.work.map(function (w, i) { return '<div class="dbf-card rv" style="--d:' + (i * 0.07).toFixed(2) + 's"><p class="dbf-card-tag">' + esc(w[0]) + "</p><p>" + esc(w[1]) + "</p></div>"; }).join("") + "</div>") +
+      sec("What I value", "Helping people do their best work.", '<p class="dbf-p rv">' + esc(ABOUT.value) + "</p>" + tags(ABOUT.values)) +
+      sec("Outside work", "Off the clock.", '<div class="ab-off"><div><p class="dbf-p rv">' + esc(ABOUT.off) + "</p>" + tags(ABOUT.offTags) + '</div><div class="rv">' + KIT_SVG + "</div></div>");
+    var belief = '<figure class="ab-belief rv"><p class="dbf-tag"><span>0' + (n + 1) + '</span>What I believe</p><blockquote><p class="ab-q">' + esc(ABOUT.belief) + "</p></blockquote></figure>";
+    var foot = '<div class="case-foot ab-foot"><ul class="links"><li><a href="https://www.linkedin.com/in/omkar-phopale-op/">LinkedIn ↗</a></li><li><a href="https://www.behance.net/omkarphopale">Behance ↗</a></li></ul>' +
+      '<a class="next-case dbf-next" href="#resume"><span>Next</span><span>My résumé</span></a></div>';
+    return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
+      '<div class="lap-content dbf" style="--pc:#4B2A86;--pt:#F2EDE3">' + body + belief + foot + "</div>";
+  }
+
   /* ---------------- the laptop view: the camera dives into Omkar's screen, then the project opens ---------------- */
   var lap = document.getElementById("lapview"), lapScreen = document.getElementById("lapScreen");
   var current = null, busy = false;
@@ -3136,6 +3214,13 @@ body.zoomed #scene{cursor:default}
     if (fig) requestAnimationFrame(function () { requestAnimationFrame(function () { fig.classList.add("on"); }); });
     lapEffects();
     countChips();
+  }
+  function fillAbout() {
+    lapScreen.innerHTML = aboutHtml();
+    lap.style.setProperty("--pc", "#4B2A86");
+    lapScreen.scrollTop = 0;
+    document.title = "About me, Omkar Phopale";
+    lapEffects();
   }
   // the debrief page's progress bar fills in steps as you read, like an XP bar
   function lapProgress() {
@@ -3245,27 +3330,38 @@ body.zoomed #scene{cursor:default}
   function openProject(id) {
     if (!wrap.hidden) { wrap.hidden = true; sheetBody.innerHTML = ""; }
     setCurrent("work");
+    if (current === "about") { if (!busy) closeProject(function () { openProject(id); }); return; } // from his face back out, then into the screen
     if (current && !lap.hidden) { current = id; fillLaptop(id); if (lobby) lobby.swap(id); return; }
     if (busy) return;
-    current = id; busy = true;
+    zoomIn(id, function () { fillLaptop(id); }, function (arrive) { lobby.focus(id, arrive); });
+  }
+  // About me: the camera flies to his face instead of his screen, and the page opens from there
+  function openAbout() {
+    if (!wrap.hidden) { wrap.hidden = true; sheetBody.innerHTML = ""; }
+    setCurrent("about");
+    if (current === "about" || busy) return;
+    zoomIn("about", fillAbout, function (arrive) { lobby.face(arrive); });
+  }
+  function zoomIn(name, fill, fly) {
+    current = name; busy = true;
     document.body.classList.add("zoomed");
     function arrive() {
-      fillLaptop(id);
+      fill();
       lap.hidden = false;
       lapScreen.classList.remove("in");
       void lapScreen.offsetWidth;
       requestAnimationFrame(function () { lapScreen.classList.add("in"); });
-      setTimeout(function () { busy = false; if (lobby && current === id) lobby.pause(); caughtUp(); }, reduce ? 0 : 700);
+      setTimeout(function () { busy = false; if (lobby && current === name) lobby.pause(); caughtUp(); }, reduce ? 0 : 700);
       var t = document.getElementById("sheetTitle"); if (t) t.focus({ preventScroll: true });
     }
     if (!lobby) { arrive(); return; }
     lobby.play();
-    lobby.focus(id, arrive);
+    fly(arrive);
   }
   // A project picked while the camera was still moving is not dropped: once it settles, open what the address now asks for.
   function caughtUp() {
     var name = decodeURIComponent(location.hash.slice(1));
-    if (!busy && CASES[name] && name !== current) route();
+    if (!busy && (CASES[name] || name === "about") && name !== current) route();
   }
   function closeProject(after) {
     if (!current) { if (after) after(); return; }
@@ -3286,7 +3382,7 @@ body.zoomed #scene{cursor:default}
   // The shared version: projects open as usual (the camera dives into his screen), but the other sections
   // (work, resume, about, contact) are still being written, so they get a "Coming soon" and a salute.
   // Set to false to open those panels again. Panels listed in READY open even while COMING_SOON is on.
-  var COMING_SOON = true, READY = { resume: true }, bubbleTimer = 0;
+  var COMING_SOON = true, READY = { resume: true, about: true }, bubbleTimer = 0;
   function comingSoon(name) {
     document.getElementById("bubbleSub").textContent = PANELS[name] ? PANELS[name].kicker : "";
     if (lobby) { lobby.salute(); return; }
@@ -3356,6 +3452,7 @@ body.zoomed #scene{cursor:default}
       return;
     }
     if (CASES[name]) { openProject(name); return; }
+    if (name === "about") { closeSheet(); if (current && current !== "about") closeProject(openAbout); else openAbout(); return; }
     if (COMING_SOON && name && name !== "lobby" && !READY[name]) {
       try { history.replaceState(null, "", "#lobby"); } catch (e) {}
       closeSheet(); // the résumé may be open; the salute happens in the lobby
