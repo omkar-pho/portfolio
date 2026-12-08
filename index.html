@@ -3159,10 +3159,11 @@ body.zoomed #scene{cursor:default}
   });
 
   /* ---------------- Get in Touch: name, email (so Omkar can reply) and the requirement.
-     FORM_KEY empty: Send opens the visitor's own email app with the note written out and addressed to EMAIL.
-     FORM_KEY set to a Web3Forms access key made for EMAIL: Send delivers it straight to that inbox from the page,
-     and falls back to the email app only if that fails. ---------------- */
-  var FORM_KEY = "";
+     FORM_KEY is the Web3Forms access key for EMAIL (free plan). Send delivers the note straight to that inbox
+     from the page; only if that fails does it offer the visitor's own email app instead.
+     The key is meant to be public: it can only send to this inbox, not read anything.
+     Empty it and Send opens the visitor's email app with the note written out and addressed to EMAIL. ---------------- */
+  var FORM_KEY = "142d7c89-af78-44e6-8045-57ba0cc35a78";
   var ctDraft = { name: "", email: "", message: "" };
   function ctField(id, name, label, hint, control) {
     var desc = (hint ? id + "Hint " : "") + id + "Err";
