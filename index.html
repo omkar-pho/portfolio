@@ -2529,9 +2529,60 @@ body.zoomed #scene{cursor:default}
   }
   function stopIcon(card) { if (!card._anim) return; clearInterval(card._anim); card._anim = 0; paintIconStatic(card.querySelector(".card-art canvas")); }
 
-  // Hovering a project card shows it on the laptop screen and plays its icon.
+  // Menu sounds for the project cards, in the spirit of an old arena-shooter menu: a short metallic tick on hover
+  // and a heavier clunk on tap or select. They're synthesised with Web Audio, so there are no audio files.
+  // Browsers only allow sound after the visitor's first click, tap or key press, so hovers before that stay silent.
+  var sfx = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, out = null, noise = null, lastHover = 0;
+    function unlock() {
+      if (!AC) return;
+      if (!ctx) {
+        try { ctx = new AC(); } catch (e) { AC = null; return; }
+        out = ctx.createDynamicsCompressor(); out.connect(ctx.destination);
+        noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.2), ctx.sampleRate);
+        var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === "suspended") ctx.resume();
+    }
+    ["pointerdown", "touchend", "keydown", "click"].forEach(function (t) { window.addEventListener(t, unlock, { capture: true, passive: true }); });
+    // One voice: an oscillator sliding from f0 to f1, through a filter, with a fast attack and an exponential tail.
+    function tone(t, type, f0, f1, dur, vol, filt) {
+      var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      f.type = "lowpass"; f.frequency.value = filt;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+    }
+    function hiss(t, freq, q, dur, vol) {
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noise; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 0.02);
+    }
+    return {
+      hover: function () {
+        if (!ctx || ctx.state !== "running") return;
+        var t = ctx.currentTime; if (t - lastHover < 0.06) return; lastHover = t;
+        tone(t, "square", 1480, 990, 0.045, 0.035, 3800);
+        hiss(t, 5200, 6, 0.025, 0.05);
+      },
+      tap: function () {
+        unlock(); if (!ctx) return;
+        var t = ctx.currentTime + 0.01;
+        tone(t, "square", 330, 82, 0.16, 0.09, 1400);
+        tone(t, "triangle", 165, 55, 0.2, 0.12, 900);
+        hiss(t, 2200, 3, 0.07, 0.12);
+        tone(t + 0.045, "square", 880, 660, 0.06, 0.03, 3200);
+      }
+    };
+  })();
+
+  // Hovering a project card shows it on the laptop screen and plays its icon and a tick; picking one plays a clunk.
   Array.prototype.forEach.call(document.querySelectorAll(".card[data-project]"), function (card) {
     var id = card.getAttribute("data-project");
+    card.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") sfx.hover(); });
+    card.addEventListener("focus", function () { try { if (card.matches(":focus-visible")) sfx.hover(); } catch (e) {} });
+    card.addEventListener("click", sfx.tap);
     card.addEventListener("mouseenter", function () { if (lobby) lobby.screen(id); animateIcon(card); });
     card.addEventListener("focus", function () { if (lobby) lobby.screen(id); animateIcon(card); });
     card.addEventListener("mouseleave", function () { if (lobby) lobby.screen(null); stopIcon(card); });
