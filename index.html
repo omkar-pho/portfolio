@@ -312,10 +312,9 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .sheet-dl{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none}
 .sheet-dl[hidden]{display:none}
 .sheet a.sheet-dl:hover{color:var(--paper);background:var(--accent);border-color:var(--accent)}
-.sheet-dl svg,.cv-btn svg,.cv-facts svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet-dl svg,.cv-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .cv-facts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
-.cv-facts li{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px 0 12px;border:1.5px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.45);font-size:15px;font-weight:500;line-height:1.3}
-.cv-facts svg{width:16px;height:16px;stroke-width:2}
+.cv-facts li{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px;border:1.5px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.45);font-size:15px;font-weight:500;line-height:1.3}
 .cv-facts b{font-family:var(--num);font-weight:600}
 .cv-get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px}
 .cv-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none;transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .15s}
@@ -660,7 +659,7 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .hl-ticker-run{display:flex;width:max-content;animation:hlTick 30s linear infinite}
 .hl-ticker ul{display:flex;list-style:none;margin:0;padding:0}
 .hl-ticker li{display:flex;align-items:center;gap:22px;padding-right:22px;font-family:var(--pixel);font-size:clamp(18px,2vw,26px);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.hl-ticker li::after{content:"✦";font-size:.7em;opacity:.7}
+.hl-ticker li::after{content:"";width:8px;height:8px;background:currentColor;opacity:.6}
 .hl-ticker:hover .hl-ticker-run{animation-play-state:paused}
 @keyframes hlTick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.hl-ticker-run{width:auto;flex-wrap:wrap;animation:none;padding-inline:20px}.hl-ticker-run ul{flex-wrap:wrap;row-gap:6px}.hl-ticker-run ul+ul{display:none}}
@@ -849,8 +848,8 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-before{margin-top:22px;padding:16px 18px 18px;border:1.5px dashed rgba(28,26,23,.45);border-radius:4px}
 .dbf-before ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
 .dbf-ctx.has-ba .dbf-before ul{grid-template-columns:minmax(0,1fr)}
-.dbf-before li{position:relative;padding-left:30px;font-size:15px;line-height:1.45;color:var(--ink-2)}
-.dbf-before li::before{content:"×";position:absolute;left:0;top:1px;width:20px;height:20px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:2px;font:700 15px/1 var(--num);color:var(--ink)}
+.dbf-before li{position:relative;padding-left:18px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.dbf-before li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--ink-2);border-radius:1px}
 .dbf-ba-wrap{margin:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:12px}
 .dbf-ba{position:relative;width:min(290px,76vw);aspect-ratio:600/1333;border:2px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 rgba(28,26,23,.16);touch-action:pan-y}
 .dbf-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
@@ -986,9 +985,9 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-chips li:nth-child(odd){padding-left:0;border-left:0}
   .dbf-chips li:last-child:nth-child(odd){grid-column:1/-1}
 }
-/* context: the aims, ticked; a still before and after beside it */
+/* context: the aims; a still before and after beside it */
 .dbf-before.is-goals{border-style:solid;border-color:rgba(28,26,23,.28);background:#FBF8F2}
-.dbf-before.is-goals li::before{content:"✓";background:var(--pc);border-color:var(--pc);color:var(--pt);font-size:12px}
+.dbf-before.is-goals li::before{background:var(--pc)}
 .dbf-pair{margin:6px 0 0;display:flex;flex-direction:column;gap:12px;min-width:0}
 .dbf-pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:start}
 .dbf-pair:not(.wide) .dbf-pair-row{width:min(400px,86vw)}
@@ -1332,7 +1331,7 @@ body.zoomed #scene{cursor:default}
     <span class="card-text"><span class="card-tag">B2B SaaS</span><span class="card-title">Realization Tech</span><span class="card-line">Enterprise project tool, simplified for clients.</span></span>
   </a>
   <a class="card" href="#fedex-kyc" data-project="fedex-kyc" style="--c:#5E3FB0;--t:#BCA6F2">
-    <span class="card-art"><canvas class="pix" data-icon="check" aria-hidden="true"></canvas></span>
+    <span class="card-art"><canvas class="pix" data-icon="idcard" aria-hidden="true"></canvas></span>
     <span class="card-text"><span class="card-tag">Onboarding</span><span class="card-title">FedEx KYC</span><span class="card-line">eKYC as one guided route. 22% faster.</span></span>
   </a>
   <a class="card" href="#bihar-krishi" data-project="bihar-krishi" style="--c:#3B8452;--t:#9ED6AE">
@@ -1553,7 +1552,7 @@ body.zoomed #scene{cursor:default}
   var ICONS = {
     gold:   ["...........", "...........", "...aaaaa...", "..abbbbba..", "..aaaaaaa..", "...........", "aaaaa.aaaaa", "abbba.abbba", "aaaaa.aaaaa", "...........", "..........."],
     gantt:  ["...........", "a.bbbb.....", "a.bbbb.....", "a..........", "a...bbbbb..", "a...bbbbb..", "a..........", "a......bbbb", "a......bbbb", "a..........", "aaaaaaaaaaa"],
-    check:  ["...........", "..........b", ".........bb", "........bb.", "b......bb..", "bb....bb...", ".bb..bb....", "..bbbb.....", "...bb......", "...........", "..........."],
+    idcard: ["...........", "...........", ".bbbbbbbbb.", "bbbbbbbbbbb", "baaabaaaaab", "baaabbbbbbb", "baaabaaabbb", "bbbbbbbbbbb", ".bbbbbbbbb.", "...........", "..........."],
     sprout: [".......bb..", "......bbbb.", "..bb..bbbb.", ".bbbb..bb..", ".bbbbb.b...", "..bbbbbb...", ".....a.....", ".....a.....", "..aaaaaaa..", "...aaaaa...", "....aaa...."],
     flag:   ["aa.........", "abbbbbb....", "abbbbbbbb..", "abbbbbbb...", "abbbbb.....", "a..........", "a..........", "a..........", "a..........", "a..........", "aaa........"],
     spade:  [".....b.....", "....bbb....", "...bbbbb...", "..bbbbbbb..", ".bbbbbbbbb.", ".bbbbbbbbb.", "..bbb.bbb..", ".....b.....", "....bbb....", "...........", "..........."],
@@ -1594,7 +1593,7 @@ body.zoomed #scene{cursor:default}
   var PROJECTS = {
     "augmont": { color: "#B8892A", icon: "gold", text: "#1C1A17", peek: "img/aug-home-long.jpg" },
     "realization-tech": { color: "#DA6F3A", icon: "gantt", text: "#1C1A17", peek: "img/rt-home.jpg", wide: true },
-    "fedex-kyc": { color: "#5E3FB0", icon: "check", text: "#F2EDE3", peek: "img/fdx-home.jpg" },
+    "fedex-kyc": { color: "#5E3FB0", icon: "idcard", text: "#F2EDE3", peek: "img/fdx-home.jpg" },
     "bihar-krishi": { color: "#3B8452", icon: "sprout", text: "#F2EDE3", peek: "img/bk-home-long.jpg" }
   };
 
@@ -2719,7 +2718,7 @@ body.zoomed #scene{cursor:default}
   if (!lobby) { document.getElementById("no3d").classList.add("on"); }
 
   // Each project's pixel icon plays a little loop while its card is hovered: the gold bars stack and shine,
-  // the Gantt bars fill in one after another, the check mark draws itself, the sprout grows.
+  // the Gantt bars fill in one after another, the ID card's details fill in, the sprout grows.
   var INK = "#1C1A17", CREAM = "#F2EDE3", SHINE = "#FFF6D6";
   function px(g, x, y, c) { g.fillStyle = c; g.fillRect(x, y, 1, 1); }
   function rowsAt(g, rows, dy, skip) {
@@ -2728,7 +2727,6 @@ body.zoomed #scene{cursor:default}
       if (j + dy >= 0 && j + dy < 11) px(g, i, j + dy, ch === "a" ? INK : CREAM);
     }
   }
-  var CHECK_PATH = [[0,4],[0,5],[1,5],[1,6],[2,6],[2,7],[3,7],[3,8],[4,8],[4,7],[5,7],[5,6],[6,6],[6,5],[7,5],[7,4],[8,4],[8,3],[9,3],[9,2],[10,2],[10,1]];
   var ICON_ANIM = {
     gold: { frames: 13, draw: function (g, f) {
       var R = ICONS.gold, drop = f < 3 ? f - 3 : 0;
@@ -2743,9 +2741,12 @@ body.zoomed #scene{cursor:default}
         for (var x = 0; x < n; x++) { px(g, b[1] + x, b[0], CREAM); px(g, b[1] + x, b[0] + 1, CREAM); }
       });
     } },
-    check: { frames: 14, draw: function (g, f) {
-      var n = Math.min(CHECK_PATH.length, f * 3);
-      for (var i = 0; i < n; i++) px(g, CHECK_PATH[i][0], CHECK_PATH[i][1], CREAM);
+    idcard: { frames: 16, draw: function (g, f) {
+      var R = ICONS.idcard;
+      rowsAt(g, R, 0, function (i, j) { return R[j].charAt(i) === "a"; });                // the blank card
+      if (f >= 2) for (var y = 4; y < 7; y++) for (var x = 1; x < 4; x++) px(g, x, y, INK);  // the photo
+      for (var a = 0; a < Math.min(5, f - 3); a++) px(g, 5 + a, 4, INK);                  // the name
+      for (var b = 0; b < Math.min(3, f - 8); b++) px(g, 5 + b, 6, INK);                  // the number
     } },
     sprout: { frames: 11, draw: function (g, f) {
       var R = ICONS.sprout, show = [8, 7, 6, 4, 2, 0][Math.min(f, 5)]; // rows from this one down are drawn: pot, stem, leaves
@@ -3511,10 +3512,7 @@ body.zoomed #scene{cursor:default}
   function cvDur(n) { var y = Math.floor(n / 12), m = n % 12; return (y ? y + (y > 1 ? " yrs" : " yr") : "") + (y && m ? " " : "") + (m ? m + (m > 1 ? " mos" : " mo") : ""); }
   function cvSpan(r) { var a = r[1][0], b = r[2] ? r[2][0] : "now"; return a === b ? String(a) : a + "–" + b; }
   var DL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-      OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>',
-      PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-      BAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>',
-      CLOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>';
   function cvGet() {
     return '<div class="cv-get"><a class="cv-btn pri" href="' + CV_PDF + '" download="' + CV_FILE + '">' + DL_SVG + "Download PDF</a>" +
       '<a class="cv-btn" href="' + CV_PDF + '" target="_blank" rel="noopener">' + OPEN_SVG + "Open in a new tab</a>" +
@@ -3560,7 +3558,7 @@ body.zoomed #scene{cursor:default}
       }).join("") + "</ul>") +
       sec("Off the clock", tags(CV.traits, "soft"));
     return '<header class="cv-head"><h1 class="big" id="sheetTitle" tabindex="-1">Résumé</h1>' +
-      '<ul class="cv-facts"><li>' + PIN_SVG + esc(CV.where) + "</li><li>" + BAG_SVG + esc(CV.role) + ", " + esc(CV.at) + "</li><li>" + CLOCK_SVG + "<span><b>" + Math.floor(total / 12) + "+</b> years in UX</span></li></ul>" +
+      '<ul class="cv-facts"><li>' + esc(CV.where) + "</li><li>" + esc(CV.role) + ", " + esc(CV.at) + "</li><li><span><b>" + Math.floor(total / 12) + "+</b> years in UX</span></li></ul>" +
       '<p class="lead">' + esc(CV.summary) + "</p>" + cvGet() + "</header>" +
       sec("Career path", '<div class="cv-bar" aria-hidden="true">' + bar + '</div><div class="cv-ticks" aria-hidden="true">' + ticks + '</div><ol class="cv-key">' + key + "</ol>", CV.start[0] + "–now") +
       '<div class="cv-grid">' + sec("Experience", '<div class="cv-cos">' + cos + "</div>", roles.length + " roles · " + CV.cos.length + " companies") +
