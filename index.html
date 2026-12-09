@@ -1746,10 +1746,10 @@ body.zoomed #scene{cursor:default}
   });
 
   var PROJECTS = {
-    "augmont": { color: "#B8892A", icon: "gold", text: "#1C1A17", peek: "img/aug-home-long.jpg" },
-    "realization-tech": { color: "#DA6F3A", icon: "gantt", text: "#1C1A17", peek: "img/rt-home.jpg", wide: true },
-    "fedex-kyc": { color: "#5E3FB0", icon: "idcard", text: "#F2EDE3", peek: "img/fdx-home.jpg" },
-    "bihar-krishi": { color: "#3B8452", icon: "sprout", text: "#F2EDE3", peek: "img/bk-home-long.jpg" }
+    "augmont": { color: "#B8892A", icon: "gold", text: "#1C1A17", peek: "img/aug-home-long.webp" },
+    "realization-tech": { color: "#DA6F3A", icon: "gantt", text: "#1C1A17", peek: "img/rt-home.webp", wide: true },
+    "fedex-kyc": { color: "#5E3FB0", icon: "idcard", text: "#F2EDE3", peek: "img/fdx-home.webp" },
+    "bihar-krishi": { color: "#3B8452", icon: "sprout", text: "#F2EDE3", peek: "img/bk-home-long.webp" }
   };
 
   /* ---------------- copy email ---------------- */
@@ -2852,9 +2852,11 @@ body.zoomed #scene{cursor:default}
       swap: function (id) { setScreen(id); },
       // straight to his screen with no flight, for a project opened from a panel or the drawer
       snap: function (id) {
+        var face = id === "about"; // "about" lands on his face, anything else on his screen
+        if (faceMode !== face) { faceMode = face; pickRig(); buildPath(); }
         homeLaptop(); homePhone(); canvas.classList.remove("dragging"); vel = 0; dragging = false;
         rotY = Math.round(rotY / TAU) * TAU; flyK = flyFrom = flyTarget = 1; flyCb = null; nearCb = null;
-        setScreen(id); set.rotation.y = rotY; lounge.rotation.y = LOUNGE_YAW + rotY;
+        setScreen(face ? null : id); set.rotation.y = rotY; lounge.rotation.y = LOUNGE_YAW + rotY;
         applyCamera(1); renderer.render(scene, camera);
       },
       unfocus: function (cb) { startFly(0, function () { setScreen(null); if (faceMode) { faceMode = false; pickRig(); buildPath(); } if (cb) cb(); }); },
@@ -2936,9 +2938,9 @@ body.zoomed #scene{cursor:default}
       v: 2,
       name: "Augmont", domain: "Fintech · Mobile app and responsive web",
       lede: "Turning Augmont's app into one place for digital gold: quicker to join, easier to find your way around, and with more reasons to keep saving.",
-      hero: { shots: [["img/aug-home-long.jpg", 600, 3159, "The new home: the portfolio in grams, a lowest-price nudge and an SIP step-up."],
-                      ["img/aug-invest.jpg", 600, 3451, "Digital investment: the gold portfolio, a price chart, the vault, every SIP and savings targets."],
-                      ["img/aug-journey.jpg", 600, 1298, "Gold Journey: start an SIP to earn a Ram Mandir coin, with milestones and scratch-card rewards."]] },
+      hero: { shots: [["img/aug-home-long.webp", 600, 3159, "The new home: the portfolio in grams, a lowest-price nudge and an SIP step-up."],
+                      ["img/aug-invest.webp", 600, 3451, "Digital investment: the gold portfolio, a price chart, the vault, every SIP and savings targets."],
+                      ["img/aug-journey.webp", 600, 1298, "Gold Journey: start an SIP to earn a Ram Mandir coin, with milestones and scratch-card rewards."]] },
       chips: [["10%", "more registrations after launch"], ["6 months", "from research to final UI"], ["5", "objectives agreed with Augmont"]],
       facts: [["Client", "Augmont"], ["Role", "Senior UX Designer"], ["Team", "Yellow Slice: UX research, UX and UI design"], ["Platform", "Mobile app, responsive web"], ["Duration", "6 months"]],
       tldr: [["Problem", "Gold+, Gold Loans and asset management weren't drawing the right users, and long, multi-step flows in a dated app were pulling conversion down."],
@@ -2949,8 +2951,8 @@ body.zoomed #scene{cursor:default}
           p: "Augmont is India's leading integrated gold company, from refining to retail. Its app sells digital gold, SIPs, gold loans and Gold+, but business from it was low: the interface was dated and the experience got in people's way.",
           tags: ["B2C", "Digital gold", "SIPs", "Gold loans", "Gold+"],
           goals: { t: "What Augmont asked for", items: ["More of the right users for Gold+, Gold Loans and asset management", "Higher conversion in the app", "A simpler onboarding", "An app and website that are easy to find your way around", "One place for everything to do with digital gold"] },
-          pair: { old: ["img/aug-old.jpg", 315, 430, "The old app: gold and silver rates, a grams-or-amount converter and a Quick Buy button."],
-                  now: ["img/aug-new.jpg", 315, 430, "The new SIP summary: gold and silver tabs, the price per gram with a price alert, and a trend chart."],
+          pair: { old: ["img/aug-old.webp", 315, 430, "The old app: gold and silver rates, a grams-or-amount converter and a Quick Buy button."],
+                  now: ["img/aug-new.webp", 315, 430, "The new SIP summary: gold and silver tabs, the price per gram with a price alert, and a trend chart."],
                   cap: "The old app and the new SIP summary" } },
         { type: "persona", label: "Research", h: "Designing for a careful first-time investor",
           p: "A competitive analysis showed what Augmont lacked next to other gold apps, and the UX research gave us personas to design for.",
@@ -2978,41 +2980,41 @@ body.zoomed #scene{cursor:default}
                   ["u", "Adds name and email", "A referral code is optional, and checked before moving on"],
                   ["s", "Asks three or four quick questions", "To personalise the app; they can be skipped"],
                   ["s", "Opens Home with a short tour", "A referral reward pops up here"]],
-          shots: [["img/aug-onb.jpg", 600, 1298, "Walkthrough", "A walkthrough screen: Invest in 100% pure gold, with Next and Skip."],
-                  ["img/aug-pin.jpg", 600, 1298, "PIN and fingerprint", "After setting a security PIN, a sheet offers to unlock with a fingerprint, or not now."],
-                  ["img/aug-done.jpg", 600, 1298, "Account ready", "Congratulations, your account is ready: the OTP is verified and the account is set to invest."]] },
+          shots: [["img/aug-onb.webp", 600, 1298, "Walkthrough", "A walkthrough screen: Invest in 100% pure gold, with Next and Skip."],
+                  ["img/aug-pin.webp", 600, 1298, "PIN and fingerprint", "After setting a security PIN, a sheet offers to unlock with a fingerprint, or not now."],
+                  ["img/aug-done.webp", 600, 1298, "Account ready", "Congratulations, your account is ready: the OTP is verified and the account is set to invest."]] },
         { type: "moves", label: "Key screens", h: "Your gold in one place, and reasons to come back",
           items: [
             { k: "Screen", t: "A home that shows your gold and what to do next",
               p: "Home opens on today's gold price and the portfolio in grams of gold, silver and Gold+ earned. Below that: a nudge when gold is at a three-month low, an SIP step-up calculator, savings levels, gifting and referrals, gold coins to buy and a way into silver.",
-              scroll: ["img/aug-home-long.jpg", 600, 3159, "The full home screen: gold price, portfolio, a lowest-price nudge, SIP step-up, savings levels, gift and refer cards, gold coins to buy, and silver.", "Home, scrolls as you read"] },
+              scroll: ["img/aug-home-long.webp", 600, 3159, "The full home screen: gold price, portfolio, a lowest-price nudge, SIP step-up, savings levels, gift and refer cards, gold coins to buy, and silver.", "Home, scrolls as you read"] },
             { k: "Screen", t: "Everything you hold, on one screen",
               p: "Digital investment opens on the gold portfolio in rupees and grams. Below it: the price chart, the vault, each SIP with what's gone in and what it's worth now, and targets like a gold coin with the grams left to go.",
-              scroll: ["img/aug-invest.jpg", 600, 3451, "The digital investment screen: gold portfolio, a price chart with ranges, My Vault, three SIPs and two gold coin targets.", "Digital investment, scrolls as you read"] },
+              scroll: ["img/aug-invest.webp", 600, 3451, "The digital investment screen: gold portfolio, a price chart with ranges, My Vault, three SIPs and two gold coin targets.", "Digital investment, scrolls as you read"] },
             { k: "Feature", t: "New ways to save, and reasons to keep going",
               p: "An SIP can have a goal, like earning a Ram Mandir coin, with milestones and scratch-card rewards on the way. Round-offs save a little on every spend, and Gold+ pays more for gold that's leased to jewellers.",
-              shots: [["img/aug-journey.jpg", 600, 1298, "Gold Journey", "Gold Journey: start an SIP to earn a Ram Mandir coin, with milestones from ₹1,000 to ₹15,000 and scratch-card rewards."],
-                      ["img/aug-round.jpg", 600, 1298, "Round-off", "Round-off: round each spend to the nearest ₹10 and multiply it by 1x, 3x or 5x, and see what that saves."],
-                      ["img/aug-rate.jpg", 600, 1298, "Gold+", "Choose a growth rate: 11% returns, or 16% with Gold+, which leases your gold to jewellers for an extra 5% a year."]] },
+              shots: [["img/aug-journey.webp", 600, 1298, "Gold Journey", "Gold Journey: start an SIP to earn a Ram Mandir coin, with milestones from ₹1,000 to ₹15,000 and scratch-card rewards."],
+                      ["img/aug-round.webp", 600, 1298, "Round-off", "Round-off: round each spend to the nearest ₹10 and multiply it by 1x, 3x or 5x, and see what that saves."],
+                      ["img/aug-rate.webp", 600, 1298, "Gold+", "Choose a growth rate: 11% returns, or 16% with Gold+, which leases your gold to jewellers for an extra 5% a year."]] },
             { k: "Feature", t: "Small nudges that bring people back",
               p: "Coming back to the app shows what others bought while you were away. Gold can be sent as a gift card, and an SIP can be paused for one to three months rather than stopped.",
-              shots: [["img/aug-away.jpg", 600, 1298, "While you were away", "While you were away: 3,40,000+ people bought 1,200 kg of gold, worth almost ₹12 crore, with Invest Now or Do it later."],
-                      ["img/aug-gift.jpg", 600, 1298, "Gift gold", "Gold gift cards: valid for 365 days with no fees, used online, and redeemed by scratching the card."],
-                      ["img/aug-pause.jpg", 600, 1298, "Pause an SIP", "A sheet to pause an SIP for one, two or three months, or until it's restarted."]] }
+              shots: [["img/aug-away.webp", 600, 1298, "While you were away", "While you were away: 3,40,000+ people bought 1,200 kg of gold, worth almost ₹12 crore, with Invest Now or Do it later."],
+                      ["img/aug-gift.webp", 600, 1298, "Gift gold", "Gold gift cards: valid for 365 days with no fees, used online, and redeemed by scratching the card."],
+                      ["img/aug-pause.webp", 600, 1298, "Pause an SIP", "A sheet to pause an SIP for one, two or three months, or until it's restarted."]] }
           ] },
         { type: "data", label: "Data", h: "Numbers people can read at a glance",
           p: "Digital gold is a money product, so nearly every screen carries numbers: prices, grams, returns and progress. Each one leads with a single figure, gives it something to compare against, and ends on what to do next.",
-          items: [["img/aug-d-price.jpg", 700, 906, "Price, trend and a nudge", "Today's rate and this month's change come first. The chart runs from a day to ten years, and a line under it says whether now is a good time to buy."],
-                  ["img/aug-d-port.jpg", 700, 496, "Rupees and grams together", "The portfolio's value and gain sit on top, with what you own in grams of gold and Gold+ underneath."],
-                  ["img/aug-d-calc.jpg", 700, 1116, "Returns you can compare", "Three bars put what you invest next to other platforms' returns and Augmont's. Change the amount, how often or for how long, and the bars follow."],
-                  ["img/aug-d-step.jpg", 700, 494, "The case for a step-up", "Two bars set an SIP's earnings after 40 years against what a 5% step-up would earn, with the step-up one tap away."],
-                  ["img/aug-d-level.jpg", 700, 464, "Progress you can see", "Savings levels turn grams into a goal: a bar shows how far you've come and how many grams are left to the next level."],
-                  ["img/aug-d-sips.jpg", 700, 1154, "Every SIP on one card", "Each SIP shows its goal, amount and frequency, whether it's active, and what's gone in next to what it's worth now."]] },
+          items: [["img/aug-d-price.webp", 700, 906, "Price, trend and a nudge", "Today's rate and this month's change come first. The chart runs from a day to ten years, and a line under it says whether now is a good time to buy."],
+                  ["img/aug-d-port.webp", 700, 496, "Rupees and grams together", "The portfolio's value and gain sit on top, with what you own in grams of gold and Gold+ underneath."],
+                  ["img/aug-d-calc.webp", 700, 1116, "Returns you can compare", "Three bars put what you invest next to other platforms' returns and Augmont's. Change the amount, how often or for how long, and the bars follow."],
+                  ["img/aug-d-step.webp", 700, 494, "The case for a step-up", "Two bars set an SIP's earnings after 40 years against what a 5% step-up would earn, with the step-up one tap away."],
+                  ["img/aug-d-level.webp", 700, 464, "Progress you can see", "Savings levels turn grams into a goal: a bar shows how far you've come and how many grams are left to the next level."],
+                  ["img/aug-d-sips.webp", 700, 1154, "Every SIP on one card", "Each SIP shows its goal, amount and frequency, whether it's active, and what's gone in next to what it's worth now."]] },
         { type: "system", label: "Visual design", h: "A design system in deep teal and gold",
           p: "Once Augmont approved a UI direction, we built a design system and drew every screen from it: two typefaces, a teal-and-gold palette, a set of line icons and reusable components.",
           fonts: [["Cabinet Grotesk", "Bold, Semibold, Medium, Regular, Light"], ["Gilroy", "Bold, Semibold, Medium, Regular, Light"]],
           colors: [["Primary", ["#013443", "#D69A2D"]], ["Secondary", ["#CAFFFD", "#F5ECCC", "#E4E8E9"]], ["Others", ["#0D576C", "#633620", "#393E40"]]],
-          img: ["img/aug-comps.jpg", 1140, 835, "UI components: a Gold+ card, a loan instalment card, order status, a gold price chart, a growth calculator and a returns gauge."],
+          img: ["img/aug-comps.webp", 1140, 835, "UI components: a Gold+ card, a loan instalment card, order status, a gold price chart, a growth calculator and a returns gauge."],
           cap: "UI components" }
       ],
       outcome: {
@@ -3027,9 +3029,9 @@ body.zoomed #scene{cursor:default}
       v: 2,
       name: "Realization Tech", domain: "B2B SaaS · Desktop web app",
       lede: "Redesigning an enterprise project management portal so clients can find their way around it, see what needs them and act on it.",
-      hero: { src: "img/rt-dash.jpg",
-              wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
-                     ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
+      hero: { src: "img/rt-dash.webp",
+              wins: [["img/rt-home.webp", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
+                     ["img/rt-dash.webp", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
       chips: [["7", "desktop modules redesigned"], ["200+", "desktop screens wireframed"], ["4", "goals and KPIs behind every decision"]],
       facts: [["Client", "Realization Technologies"], ["Role", "UX Designer"], ["Team", "Yellow Slice: UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
       tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
@@ -3042,8 +3044,8 @@ body.zoomed #scene{cursor:default}
           tags: ["Enterprise clients", "Desktop web", "Dense, data-heavy screens", "Full-kits, buffers and fever charts"],
           before: { t: "What was wrong with the old portal", items: ["Cluttered screens that lacked clarity", "Hard to navigate", "Confusion and low engagement", "Clients relied on support to get things done"] },
           compare: { wide: true,
-                     old: ["img/rt-old.jpg", 1440, 769, "The old portal's dashboard: a long nested menu on the left and stacked panels of stuck tasks, tasks and issues with their trends."],
-                     now: ["img/rt-dash-top.jpg", 1440, 769, "The new dashboard: a grouped sidebar, project data widgets in one panel, and a Gantt view of departments with a Today marker."],
+                     old: ["img/rt-old.webp", 1440, 769, "The old portal's dashboard: a long nested menu on the left and stacked panels of stuck tasks, tasks and issues with their trends."],
+                     now: ["img/rt-dash-top.webp", 1440, 769, "The new dashboard: a grouped sidebar, project data widgets in one panel, and a Gantt view of departments with a Today marker."],
                      cap: "Drag to compare the old and new dashboard",
                      label: "Compare the old and new dashboards: 0 shows the new one, 100 the old one" } },
         { type: "learned",
@@ -3068,28 +3070,28 @@ body.zoomed #scene{cursor:default}
           items: [
             { t: "Every module in one named sidebar",
               p: "The old portal's menu listed a dozen pages under Dashboard alone. The new sidebar gives each module one named row, from Home and the Dashboard to Pipeline, Files and Work Flow. Sub-pages open under their module only when needed, and pinned projects, feedback and help stay in the same place on every screen.",
-              pip: { wf: ["img/rt-config-wf.jpg", 1440, 1025, "Configuration wireframe: a narrow rail with three modules, and a list of settings areas."],
-                     now: ["img/rt-config.jpg", 1440, 1024, "Final Configuration screen: a named sidebar with every module and pinned projects, and the settings list with System Settings open."],
+              pip: { wf: ["img/rt-config-wf.webp", 1440, 1025, "Configuration wireframe: a narrow rail with three modules, and a list of settings areas."],
+                     now: ["img/rt-config.webp", 1440, 1024, "Final Configuration screen: a named sidebar with every module and pinned projects, and the settings list with System Settings open."],
                      cap: "Configuration: early wireframe and final" } },
             { t: "A home that says what needs you",
               p: "Home opens on totals and velocity across projects, then six cards: Project Planning, Tasks and DPRs, Full-Kits, Issues, Action Items and Processes. Each card lists what needs attention, like projects nearing their due date or issues that have escalated, with a button that goes straight to that part of the tool.",
-              pip: { wf: ["img/rt-home-wf.jpg", 1440, 969, "Home wireframe: totals and velocity, then cards for planning, tasks, full-kits and issues, each with a yellow button."],
-                     now: ["img/rt-home.jpg", 1331, 935, "Final Home: a welcome and an announcement banner, totals and velocity charts, and cards with icons and a dark button into each module."],
+              pip: { wf: ["img/rt-home-wf.webp", 1440, 969, "Home wireframe: totals and velocity, then cards for planning, tasks, full-kits and issues, each with a yellow button."],
+                     now: ["img/rt-home.webp", 1331, 935, "Final Home: a welcome and an announcement banner, totals and velocity charts, and cards with icons and a dark button into each module."],
                      cap: "Home: wireframe and final" } },
             { t: "Project health at a glance",
               p: "The dashboard pulls the key numbers into one panel: health status with a fever chart, criticality, velocity, delay, task completion, and resource and finance reports. Below it, the Project Control Room lays every department out on a Gantt view, with a Today marker and how many days each one is running late.",
-              pip: { wf: ["img/rt-dash-wf.jpg", 1440, 969, "Dashboard wireframe: summary cards along the top and a Project Control Room with a Gantt chart below."],
-                     now: ["img/rt-dash.jpg", 1440, 1025, "Final Dashboard: project data widgets in one panel, and the Project Control Room with department bars, a Today marker and days of delay."],
+              pip: { wf: ["img/rt-dash-wf.webp", 1440, 969, "Dashboard wireframe: summary cards along the top and a Project Control Room with a Gantt chart below."],
+                     now: ["img/rt-dash.webp", 1440, 1025, "Final Dashboard: project data widgets in one panel, and the Project Control Room with department bars, a Today marker and days of delay."],
                      cap: "Dashboard: wireframe and final" } },
             { t: "Every project's plan in one list",
               p: "Project Planning lists each project with its manager, labels, dates and state, which can be changed in place. A check-in tag shows whether a plan is free to edit, and a flag says who is editing it and since when, so two people don't change the same plan.",
-              pip: { wf: ["img/rt-plan-wf.jpg", 1440, 1024, "Project Planning wireframe: an icon rail and a list of project rows with dates, a state menu and actions."],
-                     now: ["img/rt-plan.jpg", 1440, 1025, "Final Project Planning: colour-coded project rows with dates, a state menu, check-in tags and an edit-mode flag."],
+              pip: { wf: ["img/rt-plan-wf.webp", 1440, 1024, "Project Planning wireframe: an icon rail and a list of project rows with dates, a state menu and actions."],
+                     now: ["img/rt-plan.webp", 1440, 1025, "Final Project Planning: colour-coded project rows with dates, a state menu, check-in tags and an edit-mode flag."],
                      cap: "Project Planning: wireframe and final" } },
             { t: "Try a timeline before you commit to it",
               p: "The Pipeline lets planners try out timelines across projects, by phase or by resource, within constraints and capacity. They can switch between a Gantt and a table, ask for feasible dates, see where each project would run late, and only then commit the scenario.",
-              pip: { wf: ["img/rt-pipe-wf.jpg", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
-                     now: ["img/rt-pipe.jpg", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
+              pip: { wf: ["img/rt-pipe-wf.webp", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
+                     now: ["img/rt-pipe.webp", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
                      cap: "Pipeline: wireframe and final" } }
           ] }
       ],
@@ -3105,9 +3107,9 @@ body.zoomed #scene{cursor:default}
       v: 2,
       name: "FedEx KYC", domain: "Logistics · Responsive web",
       lede: "Redesigning FedEx's KYC microsite in India so individuals and businesses can get through KYC, and get their shipments cleared, without getting lost.",
-      hero: { shots: [["img/fdx-req.jpg", 600, 1211, "Required documents: tabs for individual, company and others, with answers to common questions."],
-                      ["img/fdx-home.jpg", 600, 1301, "The KYC microsite home: Submit KYC, Update KYC and Submit AD Code, with Ask FedEx."],
-                      ["img/fdx-faq.jpg", 600, 1298, "Frequently asked questions: search, topics like the KYC process and OTP, and top questions."]] },
+      hero: { shots: [["img/fdx-req.webp", 600, 1211, "Required documents: tabs for individual, company and others, with answers to common questions."],
+                      ["img/fdx-home.webp", 600, 1301, "The KYC microsite home: Submit KYC, Update KYC and Submit AD Code, with Ask FedEx."],
+                      ["img/fdx-faq.webp", 600, 1298, "Frequently asked questions: search, topics like the KYC process and OTP, and top questions."]] },
       chips: [["22%", "faster KYC turnaround"], ["3", "kinds of applicant, one route"], ["8–10", "weeks from research to final UI"]],
       facts: [["Client", "FedEx"], ["Role", "Senior UX Designer"], ["Team", "Yellow Slice: UX research, UX and UI design"], ["Platform", "Responsive website"], ["Duration", "8–10 weeks"]],
       tldr: [["Problem", "The old microsite sent people back and forth, used jargon, and suffered OTP delays and downtime. First-timers got lost and support requests went up."],
@@ -3119,8 +3121,8 @@ body.zoomed #scene{cursor:default}
           tags: ["Individuals", "Businesses", "Import clearance", "Responsive web"],
           goals: { t: "What we set out to do", items: ["Study the past screens and find what to improve", "Improve the user journey so the process runs faster", "Create an engaging interface that brings more people to the site"] },
           pair: { wide: true,
-                  old: ["img/fdx-old.jpg", 1400, 652, "The old welcome page: three orange buttons in a box over a photo, each under a long instruction."],
-                  now: ["img/fdx-new.jpg", 1440, 1024, "The new microsite home: Submit KYC, Update KYC and Submit AD Code as clear banners, with call-back and Ask FedEx at hand."],
+                  old: ["img/fdx-old.webp", 1400, 652, "The old welcome page: three orange buttons in a box over a photo, each under a long instruction."],
+                  now: ["img/fdx-new.webp", 1440, 1024, "The new microsite home: Submit KYC, Update KYC and Submit AD Code as clear banners, with call-back and Ask FedEx at hand."],
                   cap: "The old welcome page and the new microsite home" } },
         { type: "persona", label: "Research", h: "Starting from the old screens, and the people stuck on them",
           p: "We went through the past screens to find where people struggled, and wrote personas for the users most likely to come to the site.",
@@ -3128,9 +3130,9 @@ body.zoomed #scene{cursor:default}
                      bio: "A software engineer at a small firm in Mumbai. His cousin is shipping him a PlayStation 5 that's out of stock in India, and it's stuck in transit because his KYC isn't complete.",
                      rows: [["Pains", ["Doesn't know how to fill in the KYC documents"]], ["Goals", ["Get his parcel as quickly as possible"]], ["Values", ["Eager, excited"]]] },
           past: { t: "Past screens we reviewed",
-                  items: [["img/fdx-past-steps.jpg", 1000, 422, "The old instructions page: a long list of numbered steps for using the microsite."],
-                          ["img/fdx-past-faq.jpg", 1000, 468, "The old FAQ: dense paragraphs about regulations."],
-                          ["img/fdx-past-form.jpg", 1000, 477, "The old form: grey fields with capitalised labels and a captcha."]],
+                  items: [["img/fdx-past-steps.webp", 1000, 422, "The old instructions page: a long list of numbered steps for using the microsite."],
+                          ["img/fdx-past-faq.webp", 1000, 468, "The old FAQ: dense paragraphs about regulations."],
+                          ["img/fdx-past-form.webp", 1000, 477, "The old form: grey fields with capitalised labels and a captcha."]],
                   note: "We also looked at how DHL, UPS and Blue Dart handle onboarding: clear steps, key requirements early, and support at every touchpoint." } },
         { type: "pairs", label: "Problems and fixes", h: "Four problems, and what we did about each",
           items: [["Back and forth", "The older flow kept sending people back a step.", "One way through", "A new task flow gives all three kinds of applicant, personal, business and others, one smooth, one-way route."],
@@ -3152,29 +3154,29 @@ body.zoomed #scene{cursor:default}
                   ["s", "Confirms it's gone to audit", "An email confirms the documents were received"]] },
         { type: "strip", label: "Wireframes", h: "Wireframes first, for every step",
           p: "With what we learned from the old screens and the new task flows, we made high-fidelity wireframes before any visual design. Explainers like ‘What is IEC?’ were part of them from the start.",
-          imgs: [["img/fdx-wf-importer.jpg", 480, 1039, "Type of importer", "Wireframe: choose the type of importer and of consignee."],
-                 ["img/fdx-wf-iec.jpg", 480, 1039, "IEC selection", "Wireframe: enter or choose an Importer Exporter Code."],
-                 ["img/fdx-wf-what.jpg", 480, 1039, "What is IEC?", "Wireframe: a sheet explaining what an IEC is, in plain words."],
-                 ["img/fdx-wf-upload.jpg", 480, 1039, "Upload documents", "Wireframe: upload a mandatory document, with an image-quality check."],
-                 ["img/fdx-wf-review.jpg", 480, 1039, "Review summary", "Wireframe: every detail grouped by step, each with an edit button, and Submit."]] },
+          imgs: [["img/fdx-wf-importer.webp", 480, 1039, "Type of importer", "Wireframe: choose the type of importer and of consignee."],
+                 ["img/fdx-wf-iec.webp", 480, 1039, "IEC selection", "Wireframe: enter or choose an Importer Exporter Code."],
+                 ["img/fdx-wf-what.webp", 480, 1039, "What is IEC?", "Wireframe: a sheet explaining what an IEC is, in plain words."],
+                 ["img/fdx-wf-upload.webp", 480, 1039, "Upload documents", "Wireframe: upload a mandatory document, with an image-quality check."],
+                 ["img/fdx-wf-review.webp", 480, 1039, "Review summary", "Wireframe: every detail grouped by step, each with an edit button, and Submit."]] },
         { type: "moves", label: "Key screens", h: "Clear routes, clear requirements, help at hand",
           items: [
             { k: "Screen", t: "Three routes from the first screen",
               p: "The microsite opens on one question, what are you looking for today, with three routes: submit KYC, update an incomplete one, or submit an AD code. Applicants then say whether they're an individual, a company or something else, and see only the documents that apply to them.",
-              shots: [["img/fdx-home.jpg", 600, 1301, "Three routes", "The microsite home: Submit KYC, Update KYC and Submit AD Code."],
-                      ["img/fdx-consignee.jpg", 390, 844, "Who's applying", "Consignee details: individual, company or others, then GST registration and company details."],
-                      ["img/fdx-req.jpg", 600, 1211, "What you'll need", "Required documents by type of applicant, with answers to common questions."]] },
+              shots: [["img/fdx-home.webp", 600, 1301, "Three routes", "The microsite home: Submit KYC, Update KYC and Submit AD Code."],
+                      ["img/fdx-consignee.webp", 390, 844, "Who's applying", "Consignee details: individual, company or others, then GST registration and company details."],
+                      ["img/fdx-req.webp", 600, 1211, "What you'll need", "Required documents by type of applicant, with answers to common questions."]] },
             { k: "Screen", t: "Progress and help on every step",
               p: "Every step shows how far along you are and roughly how long it takes. Document lists say which one is preferred, Ask FedEx is always a tap away, and declining the terms explains what happens before anything is reset.",
-              shots: [["img/fdx-docs.jpg", 600, 1298, "Progress", "Documentation: 80% done and about four minutes left, with Add additional documents."],
-                      ["img/fdx-docsel.jpg", 600, 1298, "Preferred document", "Choosing documents: Aadhar card is marked as preferred for identity and address."],
-                      ["img/fdx-decline.jpg", 600, 1298, "Before you decline", "A sheet explaining that declining the terms resets the form, with Proceed anyway and Back to T&C."]] }
+              shots: [["img/fdx-docs.webp", 600, 1298, "Progress", "Documentation: 80% done and about four minutes left, with Add additional documents."],
+                      ["img/fdx-docsel.webp", 600, 1298, "Preferred document", "Choosing documents: Aadhar card is marked as preferred for identity and address."],
+                      ["img/fdx-decline.webp", 600, 1298, "Before you decline", "A sheet explaining that declining the terms resets the form, with Proceed anyway and Back to T&C."]] }
           ] },
         { type: "system", label: "Visual design", h: "On brand: FedEx Sans, purple and orange",
           p: "UI samples went to the stakeholders first, and the final screens followed the approved one. We kept to FedEx's own type and colours, added gradients and colourful icons, and kept text in neutral greys and black.",
           fonts: [["FedEx Sans", "Bold, Semibold, Medium, Regular, Light"]],
           colors: [["Primary", ["#4D1C8C", "#FF6200"]], ["Gradient", ["#4D1C8C,#FF6200"]], ["Semantic", ["#ED4554", "#45ED7E", "#F2F2F2"]], ["Text", ["#FAFBFC", "#A1A1A1", "#666666", "#282C32", "#4D1C8C"]]],
-          img: ["img/fdx-comps.jpg", 1480, 587, "UI components: a selectable card, Ask FedEx, a Submit KYC banner, an upload box with an image-quality check, an IEC option and a video card."],
+          img: ["img/fdx-comps.webp", 1480, 587, "UI components: a selectable card, Ask FedEx, a Submit KYC banner, an upload box with an image-quality check, an IEC option and a video card."],
           cap: "UI components" }
       ],
       outcome: {
@@ -3189,10 +3191,10 @@ body.zoomed #scene{cursor:default}
       v: 2,
       name: "Bihar Krishi", domain: "GovTech · Mobile app",
       lede: "Redesigning Bihar's farmer app to make decisions simpler and help farmers farm better, for people who are new to smartphones.",
-      hero: { src: "img/bk-home-long.jpg",
-              shots: [["img/bk-w-today.jpg", 600, 1298, "The weather screen: today's weather for the farmer's district, a heavy-rain alert and a three-day forecast."],
-                      ["img/bk-home-long.jpg", 600, 3754, "The redesigned home screen: search with a mic, district weather, a scheme banner and categories."],
-                      ["img/bk-m-price.jpg", 600, 1298, "A mandi price screen: rice prices with a trend chart and a price alert."]] },
+      hero: { src: "img/bk-home-long.webp",
+              shots: [["img/bk-w-today.webp", 600, 1298, "The weather screen: today's weather for the farmer's district, a heavy-rain alert and a three-day forecast."],
+                      ["img/bk-home-long.webp", 600, 3754, "The redesigned home screen: search with a mic, district weather, a scheme banner and categories."],
+                      ["img/bk-m-price.webp", 600, 1298, "A mandi price screen: rice prices with a trend chart and a price alert."]] },
       chips: [["25", "farmers interviewed"], ["30", "features mapped"], ["15", "modules designed"], ["850K+", "farmers on the platform"]],
       facts: [["Client", "Government of Bihar, with MSC"], ["Role", "Lead Product Designer"], ["Team", "Yellow Slice: research, UX, UI and graphic design"], ["Timeline", "Dec 2025\u00a0– Jul 2026"], ["Status", "Design delivered"]],
       tldr: [["Problem", "Farmers came for schemes, advice and prices but couldn't find them in a crowded menu, and applying for anything stalled people new to forms."],
@@ -3203,8 +3205,8 @@ body.zoomed #scene{cursor:default}
         p: "Bihar Krishi is the Government of Bihar's app for farmers, run with MSC. It covers schemes, advisories, weather, mandi prices and support. Most of its users farm small plots, and many are new to smartphones.",
         tags: ["New to smartphones", "Hindi first", "Low literacy", "DBT ID needed for schemes", "Government design guidelines"],
         before: { t: "What was broken in the old app", items: ["Crowded menus and an unclear hierarchy hid the services", "Complex language with little explanation", "Key features with no guidance or context", "Inconsistent screens that cost trust", "Friction in onboarding, profile and applying"] },
-        compare: { old: ["img/bk-old-home.jpg", 600, 1333, "The old home screen: a green header, a banner, and rows of scheme, radio, advisory and asset tiles."],
-                   now: ["img/bk-home-long.jpg", 600, 3754, "The new home screen: search with a mic, district weather, a scheme banner, categories and quick actions."],
+        compare: { old: ["img/bk-old-home.webp", 600, 1333, "The old home screen: a green header, a banner, and rows of scheme, radio, advisory and asset tiles."],
+                   now: ["img/bk-home-long.webp", 600, 3754, "The new home screen: search with a mic, district weather, a scheme banner, categories and quick actions."],
                    cap: "Drag to compare the old and new home" }
       },
       learned: {
@@ -3233,22 +3235,22 @@ body.zoomed #scene{cursor:default}
         items: [
           { g: 0, t: "Search and voice come first",
             p: "A search bar with a mic sits at the top of the home screen and every module, in Hindi or English. Below it, the home is a set of shortcuts for the farmer's own district: weather, schemes they qualify for, applications in progress and open grievances.",
-            scroll: ["img/bk-home-long.jpg", 600, 3754, "The full home screen: search with a mic, district weather, a scheme banner, categories, tiles for eligible and applied schemes, passbook and grievances, fertiliser stock nearby, mandi prices, knowledge videos, news and Bihar Krishi Radio.", "Home, scrolls as you read"] },
+            scroll: ["img/bk-home-long.webp", 600, 3754, "The full home screen: search with a mic, district weather, a scheme banner, categories, tiles for eligible and applied schemes, passbook and grievances, fertiliser stock nearby, mandi prices, knowledge videos, news and Bihar Krishi Radio.", "Home, scrolls as you read"] },
           { g: 0, t: "Know if you qualify before you start",
             p: "Every scheme opens with what it pays, who qualifies and which documents to keep ready, with a Listen button that reads it out. If a DBT ID is needed, the app says so up front and helps link it, instead of failing at the last step. Applications save as you go and are tracked through the Farmer Passbook.",
-            shots: [["img/bk-s-detail.jpg", 600, 1298, "Scheme details", "A scheme's details: what it is, a Listen button, guidelines, and Apply Now."],
-                    ["img/bk-s-dbt.jpg", 600, 1298, "DBT check", "A sheet saying a DBT number is needed to apply, with a button to enter it."],
-                    ["img/bk-s-search.jpg", 600, 1298, "Scheme search", "Scheme search with recent searches, and a scheme card with View Details and Apply."]] },
+            shots: [["img/bk-s-detail.webp", 600, 1298, "Scheme details", "A scheme's details: what it is, a Listen button, guidelines, and Apply Now."],
+                    ["img/bk-s-dbt.webp", 600, 1298, "DBT check", "A sheet saying a DBT number is needed to apply, with a button to enter it."],
+                    ["img/bk-s-search.webp", 600, 1298, "Scheme search", "Scheme search with recent searches, and a scheme card with View Details and Apply."]] },
           { g: 1, t: "Advice for your crop, with the weather",
             p: "The weather screen gives the forecast for the farmer's own location and a weekly advisory for each crop they grow: what to do, and until when it holds. Severe weather sends an alert, and every advisory can be heard in Hindi.",
-            shots: [["img/bk-w-today.jpg", 600, 1298, "Weather", "Today's weather for the farmer's district, with rain, humidity and wind, a heavy-rain alert and a three-day forecast."],
-                    ["img/bk-w-advisory.jpg", 600, 1298, "Crop advisory", "This week's crop advisories for wheat, ragi and turmeric, each with a priority and a validity date."],
-                    ["img/bk-w-wheat.jpg", 600, 1298, "Wheat advisory", "A wheat advisory with its dates and district, a photo, and a summary that can be played aloud."]] },
+            shots: [["img/bk-w-today.webp", 600, 1298, "Weather", "Today's weather for the farmer's district, with rain, humidity and wind, a heavy-rain alert and a three-day forecast."],
+                    ["img/bk-w-advisory.webp", 600, 1298, "Crop advisory", "This week's crop advisories for wheat, ragi and turmeric, each with a priority and a validity date."],
+                    ["img/bk-w-wheat.webp", 600, 1298, "Wheat advisory", "A wheat advisory with its dates and district, a photo, and a summary that can be played aloud."]] },
           { g: 1, t: "Prices for your crops, at mandis near you",
             p: "Farmers pin the crops they grow and see today's prices at the nearest mandis, with the trend over a week or a year. A price alert tells them when their target is reached, and nearby traders and farmer groups are one tap away.",
-            shots: [["img/bk-m-mandi.jpg", 600, 1298, "Mandis near you", "Favourite crops, and the three mandis nearest the farmer, one opened to show today's crop prices."],
-                    ["img/bk-m-location.jpg", 600, 1298, "Set a location", "Choosing a district and block by hand, or using the current location."],
-                    ["img/bk-m-price.jpg", 600, 1298, "Price trend", "Rice prices at a mandi with a trend chart over days, weeks or a year, and a price alert."]] }
+            shots: [["img/bk-m-mandi.webp", 600, 1298, "Mandis near you", "Favourite crops, and the three mandis nearest the farmer, one opened to show today's crop prices."],
+                    ["img/bk-m-location.webp", 600, 1298, "Set a location", "Choosing a district and block by hand, or using the current location."],
+                    ["img/bk-m-price.webp", 600, 1298, "Price trend", "Rice prices at a mandi with a trend chart over days, weeks or a year, and a price alert."]] }
         ]
       },
       outcome: {
@@ -3306,30 +3308,30 @@ body.zoomed #scene{cursor:default}
      then numbered sections whose headings tell the story on their own; decisions carry the screens. */
   // Highlights: which screens each project shows, in order, plus a few wireframes and the visual system where there are any
   var QUICK = {
-    "augmont": { screens: ["img/aug-home-long.jpg", "img/aug-invest.jpg", "img/aug-journey.jpg", "img/aug-round.jpg", "img/aug-rate.jpg", "img/aug-away.jpg", "img/aug-gift.jpg", "img/aug-pause.jpg"],
-                 tour: { src: "img/aug-invest.jpg", stops: [
+    "augmont": { screens: ["img/aug-home-long.webp", "img/aug-invest.webp", "img/aug-journey.webp", "img/aug-round.webp", "img/aug-rate.webp", "img/aug-away.webp", "img/aug-gift.webp", "img/aug-pause.webp"],
+                 tour: { src: "img/aug-invest.webp", stops: [
                    [0.051, 0.080, 0.949, 0.190, "Rupees and grams, side by side", "The portfolio leads with its value and gain, then what you own in grams of gold and Gold+."],
                    [0.051, 0.208, 0.949, 0.410, "A price you can act on", "Today's rate and this month's change, a chart from a day to ten years, a price alert, and a plain nudge about whether to buy."],
                    [0.051, 0.428, 0.949, 0.482, "The gold you've bought", "My Vault keeps track of the physical gold you've bought, with what it's worth."],
                    [0.051, 0.500, 0.949, 0.757, "Every SIP at a glance", "Each SIP shows its goal, amount and frequency, whether it's active, and what's gone in next to what it's worth now."],
                    [0.051, 0.775, 0.949, 0.941, "Targets that count down", "Saving towards a gold coin shows the savings so far, an estimated completion date and the grams still to go."]] },
-                 data: true, sys: "img/aug-comps.jpg" },
-    "realization-tech": { screens: ["img/rt-home.jpg", "img/rt-dash.jpg", "img/rt-plan.jpg", "img/rt-pipe.jpg", "img/rt-config.jpg"], wf: ["img/rt-home-wf.jpg", "img/rt-dash-wf.jpg"],
-                 tour: { src: "img/rt-dash.jpg", stops: [
+                 data: true, sys: "img/aug-comps.webp" },
+    "realization-tech": { screens: ["img/rt-home.webp", "img/rt-dash.webp", "img/rt-plan.webp", "img/rt-pipe.webp", "img/rt-config.webp"], wf: ["img/rt-home-wf.webp", "img/rt-dash-wf.webp"],
+                 tour: { src: "img/rt-dash.webp", stops: [
                    [0.006, 0.073, 0.167, 0.663, "One sidebar for every module", "Home, Dashboard, Planning, Pipeline, tasks, issues and settings sit in one list, with pinned projects below."],
                    [0.194, 0.234, 0.972, 0.500, "The key numbers in one panel", "Health, criticality, velocity, delay, users, task completion, and resource and finance reports, each opening its detail."],
                    [0.210, 0.287, 0.460, 0.470, "Health and criticality first", "Project health with a link to its fever chart, and criticality split into red, orange and yellow."],
                    [0.194, 0.527, 0.972, 0.922, "Every department on one timeline", "The Project Control Room lays departments out on a Gantt view, with a Today marker and how many days each is running late."]] } },
-    "fedex-kyc": { screens: ["img/fdx-home.jpg", "img/fdx-consignee.jpg", "img/fdx-docsel.jpg", "img/fdx-docs.jpg", "img/fdx-decline.jpg", "img/fdx-req.jpg", "img/fdx-faq.jpg"],
-                   wf: ["img/fdx-wf-importer.jpg", "img/fdx-wf-iec.jpg", "img/fdx-wf-upload.jpg"], sys: "img/fdx-comps.jpg",
-                 tour: { src: "img/fdx-home.jpg", stops: [
+    "fedex-kyc": { screens: ["img/fdx-home.webp", "img/fdx-consignee.webp", "img/fdx-docsel.webp", "img/fdx-docs.webp", "img/fdx-decline.webp", "img/fdx-req.webp", "img/fdx-faq.webp"],
+                   wf: ["img/fdx-wf-importer.webp", "img/fdx-wf-iec.webp", "img/fdx-wf-upload.webp"], sys: "img/fdx-comps.webp",
+                 tour: { src: "img/fdx-home.webp", stops: [
                    [0.025, 0.060, 0.620, 0.128, "One question to start", "The microsite asks what you're looking for, then offers three clear routes."],
                    [0.025, 0.171, 0.975, 0.357, "Submit KYC", "New customers start here, to send their KYC documents for the first time."],
                    [0.025, 0.377, 0.975, 0.563, "Update KYC", "Registered customers come back here to finish a submission they started."],
                    [0.025, 0.582, 0.975, 0.769, "Submit AD Code", "Registered customers add their Authorized Dealer code here."],
                    [0.667, 0.884, 0.975, 0.945, "Ask FedEx", "Help stays a tap away."]] } },
-    "bihar-krishi": { screens: ["img/bk-home-long.jpg", "img/bk-w-today.jpg", "img/bk-w-advisory.jpg", "img/bk-w-wheat.jpg", "img/bk-s-search.jpg", "img/bk-s-detail.jpg", "img/bk-s-dbt.jpg", "img/bk-m-mandi.jpg", "img/bk-m-price.jpg", "img/bk-m-location.jpg"],
-                 tour: { src: "img/bk-home-long.jpg", stops: [
+    "bihar-krishi": { screens: ["img/bk-home-long.webp", "img/bk-w-today.webp", "img/bk-w-advisory.webp", "img/bk-w-wheat.webp", "img/bk-s-search.webp", "img/bk-s-detail.webp", "img/bk-s-dbt.webp", "img/bk-m-mandi.webp", "img/bk-m-price.webp", "img/bk-m-location.webp"],
+                 tour: { src: "img/bk-home-long.webp", stops: [
                    [0.025, 0.043, 0.975, 0.095, "Search by voice, in your language", "Type or speak to search schemes and fertilisers, switch the language, and see your district's weather."],
                    [0.025, 0.182, 0.975, 0.372, "Schemes up front", "Categories run along the top. Under Schemes, tiles show how many there are, which you've applied for, which you're eligible for, and open grievances."],
                    [0.025, 0.382, 0.975, 0.460, "Fertiliser stock nearby", "How much DAP, potash and urea is available nearby, in metric tonnes."],
@@ -4081,9 +4083,44 @@ body.zoomed #scene{cursor:default}
     if (!d) return;
     e.preventDefault(); abGo(abI + d);
   });
+  /* ---------------- the mock-ups are fetched ahead of the reader. Native lazy loading inside the page's own scroll box
+     only starts a picture once it scrolls into view, so it popped in late. Now every picture of an open case starts
+     loading at once (the first few first), the first few of each case are fetched while the visitor is in the room,
+     and the rest of a case as soon as they point at (or tap) its card. ---------------- */
+  var warmed = {};
+  function caseImgs(id) {
+    var out = [];
+    (function walk(v) {
+      if (typeof v === "string") { if (/^img\/[\w.-]+\.(webp|jpg)$/.test(v) && out.indexOf(v) < 0) out.push(v); }
+      else if (v && typeof v === "object") for (var k in v) walk(v[k]);
+    })(CASES[id]);
+    return out;
+  }
+  function warmCase(id, n) {
+    if (!CASES[id]) return;
+    caseImgs(id).slice(0, n || 99).forEach(function (src) {
+      if (warmed[src]) return;
+      warmed[src] = new Image(); warmed[src].decoding = "async"; warmed[src].src = src;
+    });
+  }
+  function eagerImgs(root) {
+    var all = Array.prototype.slice.call(root.querySelectorAll('img[loading="lazy"]'));
+    all.slice(0, 6).forEach(function (im) { im.loading = "eager"; });
+    setTimeout(function () { all.slice(6).forEach(function (im) { if (im.isConnected) im.loading = "eager"; }); }, 300);
+  }
+  function warmFrom(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) warmCase(decodeURIComponent(a.getAttribute("href").slice(1)));
+  }
+  ["pointerover", "focusin", "touchstart"].forEach(function (t) { document.addEventListener(t, warmFrom, { passive: true }); });
+  (function () {
+    var save = navigator.connection && navigator.connection.saveData;
+    if (!save) setTimeout(function () { Object.keys(CASES).forEach(function (id) { warmCase(id, 3); }); }, 2500);
+  })();
   function fillLaptop(id) {
     if (typeof lbClose === "function") lbClose();
     lapScreen.innerHTML = CASES[id].v === 2 ? debriefHtml(id) : caseHeroHtml(id) + caseBodyHtml(id);
+    eagerImgs(lapScreen);
     lap.classList.remove("is-about"); abEl = null;
     lap.style.setProperty("--pc", PROJECTS[id].color);
     iconCanvases(lapScreen);
@@ -4346,21 +4383,28 @@ body.zoomed #scene{cursor:default}
     var direct = !wrap.hidden;
     if (direct) { wrap.hidden = true; sheetBody.innerHTML = ""; openPanel = null; }
     setCurrent("work");
-    if (current === "about") { if (!busy) closeProject(function () { openProject(id); }); return; } // from his face back out, then into the screen
-    if (current && !lap.hidden) { // page to page: a straight swap, landing on the new page's title
-      current = id; fillLaptop(id); if (lobby) lobby.swap(id);
+    if (current && !lap.hidden) { // page to page (About included): a straight swap, landing on the new page's title
+      var fromFace = current === "about";
+      current = id; fillLaptop(id); if (lobby) { if (fromFace) lobby.snap(id); else lobby.swap(id); }
       var t = document.getElementById("sheetTitle"); if (t) t.focus({ preventScroll: true });
       return;
     }
     if (busy) return;
     zoomIn(id, function () { fillLaptop(id); }, function (arrive) { if (direct) { lobby.snap(id); arrive(); } else lobby.focus(id, arrive); });
   }
-  // About me: the camera flies to his face instead of his screen, and the page opens from there
+  // About me: from the room, the camera flies to his face and the page opens from there. From a project or a panel
+  // (the résumé, Get in Touch) it opens straight away with no flight: the flight to his face is for the room only.
   function openAbout() {
-    if (!wrap.hidden) { wrap.hidden = true; sheetBody.innerHTML = ""; openPanel = null; }
+    var direct = !wrap.hidden;
+    if (direct) { wrap.hidden = true; sheetBody.innerHTML = ""; openPanel = null; }
     setCurrent("about");
-    if (current === "about" || busy) return;
-    zoomIn("about", fillAbout, function (arrive) { lobby.face(arrive); });
+    if (current === "about") return;
+    if (current && !lap.hidden) { // from a project: a straight swap, like project to project
+      current = "about"; fillAbout(); if (lobby) lobby.snap("about");
+      return;
+    }
+    if (busy) return;
+    zoomIn("about", fillAbout, function (arrive) { if (direct) { lobby.snap("about"); arrive(); } else lobby.face(arrive); });
   }
   function zoomIn(name, fill, fly) {
     current = name; busy = true;
@@ -4606,7 +4650,7 @@ body.zoomed #scene{cursor:default}
       return;
     }
     if (CASES[name]) { openProject(name); return; }
-    if (name === "about" && READY.about) { closeSheet(); if (current && current !== "about") closeProject(openAbout); else openAbout(); return; }
+    if (name === "about" && READY.about) { openAbout(); return; }
     if (name === "work") {
       // on a page: the drawer opens (or closes) over it and the address stays the page's
       if (current || openPanel) {
