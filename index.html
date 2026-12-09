@@ -1303,6 +1303,159 @@ body.zoomed #scene{cursor:default}
   .dbf-progress i{transition:none}
   .stat-art canvas{animation:none!important}
 }
+
+/* ---------------- About me: six short chapters. On a computer they change as you scroll (the stage stays put and
+   each chapter gets most of a screen of scrolling); on a phone you tap through them like stories. ---------------- */
+.lapview.is-about #lapTop{display:none}
+.ab-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ab{position:relative}
+.ab-track{position:relative}
+.ab-stage{--c:#4B2A86;position:sticky;top:0;height:var(--vh,calc(100vh - var(--top)));overflow:hidden;display:flex;flex-direction:column;
+  background-color:rgba(28,26,23,0);color:var(--ink);transition:background-color .6s var(--ease),color .6s var(--ease)}
+.ab-stage.dark{background-color:#1C1A17;color:#F2EDE3}
+.ab-bar{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:14px clamp(20px,5vw,64px)}
+.ab-bar .lap-kicker{white-space:nowrap}
+.ab-segs{flex:1;display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.ab-segs li{flex:1;min-width:0}
+.ab-seg{display:block;width:100%;padding:12px 0;border:0;background:none;color:inherit;cursor:pointer}
+.ab-seg i{position:relative;display:block;height:4px;border-radius:1px;overflow:hidden}
+.ab-seg i::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.16}
+.ab-seg i::after{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(var(--f,0));transform-origin:0 50%;transition:transform .25s var(--ease),background-color .6s var(--ease)}
+.ab-stage.dark .ab-seg i::after{background:#F2EDE3}
+.ab-seg:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ab .lap-close:hover{background:var(--ink);color:var(--paper)}
+.ab-stage.dark .lap-close:hover{background:#F2EDE3;color:#1C1A17}
+
+.ab-chs{position:relative;flex:1;min-height:0}
+.ab-ch{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);
+  padding:0 clamp(20px,5vw,64px) clamp(76px,10vh,104px);opacity:0;visibility:hidden;transform:translateY(22px);
+  transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.ab-ch.past{transform:translateY(-22px)}
+.ab-ch.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease) .1s,transform .6s var(--ease) .1s,visibility 0s}
+.ab-text{display:flex;flex-direction:column;gap:18px;max-width:34em;min-width:0}
+.ab-k{margin:0;font-family:var(--pixel);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ab-stage.dark .ab-k{color:#D9B45A}
+.ab-h{margin:0;font-size:clamp(32px,4vw,62px);line-height:1.04;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.ab-p{margin:0;max-width:30em;font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:var(--ink-2)}
+.ab-p.small{font-size:clamp(15px,1.05vw,17px)}
+.ab-ch[data-x="seven"] .ab-h{font-size:clamp(30px,3.2vw,50px)}
+.ab-stage.dark .ab-p{color:rgba(242,237,227,.74)}
+.ab-x{position:relative;display:grid;place-items:center;min-width:0;height:calc(var(--vh,600px) * .56)}
+
+/* 01, Me: the time in Mumbai right now, under the same sky as the window in the room */
+.ab-clock{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.ab-win{position:relative;width:min(400px,86%);aspect-ratio:2/1;border:3px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:8px 8px 0 rgba(28,26,23,.16);
+  background:linear-gradient(#3A8BD9,#A9D5F3)}
+.ab-win[data-phase="night"]{background:linear-gradient(#0A0F24,#27325F)}
+.ab-win[data-phase="dawn"]{background:linear-gradient(#2B3A6E,#FBD99B)}
+.ab-win[data-phase="evening"]{background:linear-gradient(#4E6FB3,#FAD789)}
+.ab-win[data-phase="dusk"]{background:linear-gradient(#2F3A6B,#F2B184)}
+.ab-win canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.ab-win::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ink),var(--ink)) 50% 0/3px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 0 50%/100% 3px no-repeat}
+.ab-clock figcaption{font-size:clamp(15px,1.1vw,17px);color:var(--ink-2);text-align:center}
+.ab-clock figcaption b{font:700 1.15em/1 var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 02, the journey: a winding line that draws itself, with stops for the moments along it */
+.ab-path{width:min(460px,100%);height:auto;overflow:visible}
+.ab-path path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ab-path-bg{stroke:currentColor;stroke-opacity:.16;stroke-width:3;stroke-dasharray:1 9}
+.ab-path-ln{stroke:var(--c);stroke-width:5}
+.ab-dot{opacity:0;transition:opacity .3s var(--ease)}
+.ab-dot.on{opacity:1}
+.ab-dot rect{fill:#FBF8F2;stroke:var(--ink);stroke-width:2}
+.ab-dot text{font:700 12px var(--num);text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.ab-end{font:400 12px var(--pixel);letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-2)}
+.ab-draft{margin:0;padding:12px 14px;border:1.5px dashed var(--c);border-radius:6px;background:rgba(255,255,255,.45);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.ab-draft b{color:var(--ink)}
+
+/* 03, how I work: scattered notes that settle into a tidy grid */
+.ab-notes{position:relative;width:min(440px,100%);aspect-ratio:1/1}
+.ab-note{position:absolute;left:0;top:0;width:31%;padding:10px 6px;border:1.5px solid var(--ink);border-radius:4px;background:#FBF8F2;box-shadow:3px 3px 0 rgba(28,26,23,.14);
+  font-size:clamp(12px,1vw,14px);font-weight:600;line-height:1.2;text-align:center;will-change:transform;transition:background-color .4s var(--ease),box-shadow .4s var(--ease)}
+.ab-notes.done .ab-note{background:#fff;box-shadow:inset 0 3px 0 var(--c)}
+
+/* 04, values: the heading finishes with one value at a time */
+.ab-slot{position:relative;display:inline-grid;vertical-align:top;color:var(--c)}
+.ab-slot span{grid-area:1/1;opacity:0;transform:translateY(.35em);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.ab-slot span.on{opacity:1;transform:none}
+.ab-vlist{display:flex;flex-direction:column;gap:10px;width:min(380px,100%);margin:0;padding:0;list-style:none}
+.ab-vlist button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 18px;border:1.5px solid rgba(28,26,23,.25);border-radius:6px;background:transparent;color:var(--ink-2);
+  font-size:clamp(17px,1.4vw,21px);font-weight:600;text-align:left;cursor:pointer;transition:border-color .3s,color .3s,background-color .3s}
+.ab-vlist button b{font:700 13px var(--num);opacity:.6;font-variant-numeric:tabular-nums}
+.ab-vlist button.on{border-color:var(--ink);background:#FBF8F2;color:var(--ink);box-shadow:inset 4px 0 0 var(--c)}
+
+/* 05, off the clock: tap the 7 */
+.ab-seven{position:relative;display:grid;place-items:center;perspective:900px}
+.ab-7{padding:0 .08em;border:0;background:none;color:#F2EDE3;font:800 clamp(150px,19vw,270px)/.9 var(--num);text-shadow:.05em .05em 0 #B8892A;cursor:pointer;transform-origin:50% 100%}
+.ab-7:focus-visible{outline:3px solid #D9B45A;outline-offset:6px}
+.ab-7.go{animation:abSiu 1.1s var(--ease)}
+@keyframes abSiu{0%{transform:none}14%{transform:scaleY(.9)}46%{transform:translateY(-22%) rotateY(180deg)}72%{transform:translateY(-4%) rotateY(360deg)}84%{transform:scaleY(.9) rotateY(360deg)}100%{transform:rotateY(360deg)}}
+.ab-siu{position:absolute;left:50%;bottom:-8%;font:400 clamp(20px,2.2vw,30px)/1 var(--pixel);letter-spacing:.14em;text-transform:uppercase;color:#D9B45A;opacity:0;transform:translateX(-50%)}
+.ab-seven.siu .ab-siu{animation:abSiuT 1.7s var(--ease)}
+@keyframes abSiuT{0%,50%{opacity:0;transform:translateX(-50%) scale(.6)}66%{opacity:1;transform:translateX(-50%) scale(1.06)}88%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+.ab-tap{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);white-space:nowrap;font:400 12px var(--pixel);letter-spacing:.08em;text-transform:uppercase;opacity:.55;transition:opacity .3s}
+.ab-seven.siu .ab-tap,.ab-seven.tapped .ab-tap{opacity:0}
+.ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ab-tags li{padding:6px 14px;border:1.5px solid currentColor;border-radius:999px;font-size:14px;font-weight:600}
+
+/* 06, what's next: steps up, one at a time; the next one is still dashed */
+.ab-steps{position:relative;display:flex;align-items:flex-end;gap:8px;width:min(400px,100%);height:calc(var(--vh,600px) * .42)}
+.ab-steps i{flex:1;height:var(--h);border:2px solid var(--ink);border-radius:3px;background:var(--c);transform-origin:50% 100%;transform:scaleY(var(--s,0))}
+.ab-steps i:last-of-type{background:none;border-style:dashed;transform:none}
+.ab-steps span{position:absolute;right:0;width:calc((100% - 32px) / 5);top:calc(16% - 28px);font:400 12px var(--pixel);letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--ink-2)}
+.ab-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.ab-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.lap-screen .ab-cta:hover{color:var(--ink);text-decoration:none;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.ab-cta.pri{background:var(--c);color:#F2EDE3;box-shadow:4px 4px 0 var(--ink)}
+.lap-screen .ab-cta.pri:hover{color:#F2EDE3;box-shadow:6px 6px 0 var(--ink)}
+.ab-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none;align-self:flex-start}
+.lap-screen .ab-stage.dark a.ab-link{color:#F2EDE3}
+.lap-screen .ab-stage.dark a.ab-link:hover{background:#F2EDE3;color:#1C1A17;text-decoration:none}
+
+.ab-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,5vw,64px) clamp(16px,3vh,28px);pointer-events:none}
+.ab-foot > *{pointer-events:auto}
+.ab-count{margin:0;display:flex;align-items:baseline;gap:8px}
+.ab-count b{font:700 26px/1 var(--num);font-variant-numeric:tabular-nums}
+.ab-count i{font:600 14px/1 var(--num);font-style:normal;opacity:.55}
+.ab-count span{margin-left:8px;font:400 13px var(--pixel);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ab-hint{margin-left:auto;font:400 12px var(--pixel);letter-spacing:.08em;text-transform:uppercase;opacity:.6;transition:opacity .4s}
+.ab-hint:empty{display:none}
+.ab-nav{display:flex;gap:8px}
+.ab-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font-weight:600;cursor:pointer}
+.ab-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ab-stage.dark .ab-btn:hover{background:#F2EDE3;color:#1C1A17;border-color:#F2EDE3}
+.ab-btn:disabled{opacity:.3;cursor:default;background:transparent;color:inherit;border-color:currentColor}
+.ab-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+@media (max-width:760px){
+  .ab-bar{padding:8px 16px 4px;gap:12px}
+  .ab-bar .lap-kicker{display:none}
+  .ab .lap-close{min-height:36px;padding:0 14px;font-size:14px}
+  .ab .lap-close kbd{display:none}
+  .ab-ch{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;align-items:start;gap:16px;padding:16px 20px 60px;overflow:auto}
+  .ab-text{gap:12px}
+  .ab-h,.ab-ch[data-x="seven"] .ab-h{font-size:clamp(26px,7.4vw,34px)}
+  .ab-p{font-size:16px}
+  .ab-p.small{font-size:14.5px}
+  .ab-x{height:100%;min-height:150px}
+  .ab-win{width:min(280px,76vw)}
+  .ab-path{width:min(330px,88vw)}
+  .ab-notes{width:min(310px,82vw);aspect-ratio:5/4}
+  .ab-note{padding:9px 2px;font-size:11.5px;white-space:nowrap}
+  .ab-vlist{display:none}
+  .ab-7{font-size:clamp(110px,34vw,150px)}
+  .ab-steps{width:min(280px,80vw);height:min(150px,22vh)}
+  .ab-nav{display:none}
+  .ab-foot{padding:0 20px 14px}
+  .ab-count b{font-size:22px}
+  .ab-ctas{gap:10px}
+  .ab-cta{min-height:46px;padding:0 18px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ab-ch,.ab-ch.on,.ab-stage,.ab-slot span,.ab-seg i::after{transition:none}
+  .ab-ch,.ab-ch.past{transform:none}
+  .ab-7.go,.ab-seven.siu .ab-siu{animation:none}
+}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 </head>
@@ -1731,6 +1884,7 @@ body.zoomed #scene{cursor:default}
       }
     }
     var skyNow = skyPhase(istHour());
+    paintSky = function (g) { drawSky(g, skyPhase(istHour())); };
     var skyTex = tex(64, 32, function (g) { drawSky(g, skyNow); });
     var winX = 0, winY = 1.98, winW = 3.1, winH = 1.5;
     box(winW, winH, 0.02, new THREE.MeshBasicMaterial({ map: skyTex }), winX, winY, -3.12, room).castShadow = false;
@@ -3722,24 +3876,215 @@ body.zoomed #scene{cursor:default}
     if (returnFocus && returnFocus.focus) returnFocus.focus();
   }
 
-  /* ---------------- About me: coming soon, until the new page is ready. These are Omkar's own words, kept for it. ---------------- */
-  var ABOUT = {
-    lede: "I'm Omkar, a Product Lead with a background in UX and a curiosity for solving problems beyond the obvious. My journey hasn't always been linear, but every experience has taught me something valuable about design, people, and building better products.",
-    card: [["Role", "Product Lead"], ["Background", "UX design"], ["Strengths", "Structure, people, AI"], ["Club", "Real Madrid"]],
-    work: [["Problems and people", "I enjoy bringing structure to complex problems, working closely with people, and finding practical ways to turn ideas into meaningful experiences."],
-           ["AI, with a human core", "I also enjoy experimenting with AI to simplify everyday tasks and uncover better insights, while keeping human thinking and empathy at the heart of every design decision."]],
-    value: "Over time, I've come to value collaboration, knowledge sharing, and becoming the kind of leader who helps people do their best work. There's always something new to learn, a better approach to discover, or a methodology worth challenging.",
-    values: ["Collaboration", "Knowledge sharing", "Leadership", "Curiosity"],
-    off: "Outside work, you'll probably find me following Real Madrid, cheering for Ronaldo, or exploring something new.",
-    offTags: ["Real Madrid", "Ronaldo", "Something new"],
-    belief: "I believe growth isn't always about having the perfect plan. It's about staying curious, trusting the process, and moving towards one goal at a time."
-  };
   /* ---------------- the laptop view: the camera dives into Omkar's screen, then the project opens ---------------- */
   var lap = document.getElementById("lapview"), lapScreen = document.getElementById("lapScreen");
   var current = null, busy = false;
+  /* ---------------- About me: six short chapters, in Omkar's own words: who he is, the journey, how he works,
+     what he values, what he does off the clock, and what's next. The strategic detail (roles, dates, skills) is in
+     the résumé, so none of that is repeated here. His name is in the top bar only, so the page doesn't say it again. */
+  // The journey chapter still waits for two or three of his own moments; while this is true it shows the empty slot for them.
+  var ABOUT_DRAFT = false;
+  var AB_VALUES = ["Collaboration", "Knowledge sharing", "Leadership", "Curiosity"];
+  var AB_CH = [
+    { k: "Me", c: "#4B2A86", x: "clock",
+      h: "A Product Lead with a background in UX,",
+      p: ["and a curiosity for solving problems beyond the obvious."] },
+    { k: "Journey", c: "#DA6F3A", x: "path",
+      h: "My journey hasn't always been linear.",
+      p: ["But every experience has taught me something valuable about design, people, and building better products."],
+      draft: "Two or three moments from your path into UX, and where it went from there. They'll sit on this line." },
+    { k: "How I work", c: "#3B8452", x: "notes",
+      h: "I enjoy bringing structure to complex problems,",
+      p: ["working closely with people, and finding practical ways to turn ideas into meaningful experiences."],
+      small: "I also enjoy experimenting with AI to simplify everyday tasks and uncover better insights, while keeping human thinking and empathy at the heart of every design decision." },
+    { k: "What I value", c: "#B8892A", x: "values",
+      h: "Over time, I've come to value",
+      p: ["There's always something new to learn, a better approach to discover, or a methodology worth challenging."] },
+    { k: "Off the clock", c: "#D9B45A", x: "seven", dark: true,
+      h: "Outside work, you'll probably find me following Real Madrid, cheering for Ronaldo, or exploring something new.",
+      p: [] },
+    { k: "What's next", c: "#5E3FB0", x: "next",
+      h: "Becoming the kind of leader who helps people do their best work.",
+      p: ["I believe growth isn't always about having the perfect plan. It's about staying curious, trusting the process, and moving towards one goal at a time."] }
+  ];
+  var AB_NOTES = ["Users", "Goals", "Constraints", "Data", "Feedback", "Edge cases", "Ideas", "Flows", "Stakeholders"];
+  var AB_SCATTER = [[4, 6, -9], [60, 0, 7], [30, 30, -4], [66, 34, 12], [0, 52, 6], [38, 60, -11], [68, 70, 5], [12, 82, -6], [44, 10, 10]];
+  var AB_PATH = "M24 262C92 262 96 196 150 204C214 214 232 268 268 236C300 208 250 160 206 150C150 138 160 88 214 84C268 80 300 120 336 92C362 72 360 40 396 34";
+  var paintSky; // set by the 3D room (it draws the window's sky over Mumbai); left unset if the room can't run
+  var abEl = null, abI = -1, abPhone = false, abRaf = 0, abVT = 0, abCT = 0, abTouch = null, abSwiped = false;
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function abX(c) {
+    if (c.x === "clock") return '<figure class="ab-clock"><div class="ab-win"><canvas width="64" height="32" aria-hidden="true"></canvas></div>' +
+      "<figcaption>It's <b class=\"ab-time\">now</b> in Mumbai, where I'm based.</figcaption></figure>";
+    if (c.x === "path") return '<svg class="ab-path" viewBox="0 0 420 300" aria-hidden="true"><path class="ab-path-bg" d="' + AB_PATH + '"/><path class="ab-path-ln" d="' + AB_PATH + '"/>' +
+      [1, 2, 3].map(function (n) { return '<g class="ab-dot"><rect x="-11" y="-11" width="22" height="22" rx="2"/><text>' + n + "</text></g>"; }).join("") +
+      '<text class="ab-end" x="396" y="16" text-anchor="end">Today</text></svg>';
+    if (c.x === "notes") return '<div class="ab-notes" aria-hidden="true">' + AB_NOTES.map(function (w) { return '<span class="ab-note">' + esc(w) + "</span>"; }).join("") + "</div>";
+    if (c.x === "values") return '<ol class="ab-vlist">' + AB_VALUES.map(function (v, i) { return '<li><button type="button" data-v="' + i + '"><b>' + two(i + 1) + "</b>" + esc(v) + "</button></li>"; }).join("") + "</ol>";
+    if (c.x === "seven") return '<div class="ab-seven"><button class="ab-7" type="button" aria-label="Celebrate like Ronaldo">7</button><span class="ab-siu" aria-hidden="true">Siuuu</span><span class="ab-tap" aria-hidden="true">Tap the 7</span></div>';
+    if (c.x === "next") return '<div class="ab-steps" aria-hidden="true">' + [20, 36, 52, 68, 84].map(function (h) { return '<i style="--h:' + h + '%"></i>'; }).join("") + "<span>Next</span></div>";
+    return "";
+  }
+  function abText(c, i) {
+    var h = c.x === "values"
+      ? '<h2 class="ab-h">' + esc(c.h) + ' <span class="ab-slot" aria-hidden="true">' + AB_VALUES.map(function (v, j) { return "<span" + (j ? "" : ' class="on"') + ">" + esc(v.toLowerCase()) + ".</span>"; }).join("") + "</span>" +
+        '<span class="ab-sr"> collaboration, knowledge sharing, leadership and curiosity.</span></h2>'
+      : '<h2 class="ab-h">' + esc(c.h) + "</h2>";
+    var out = '<p class="ab-k">' + two(i + 1) + " · " + esc(c.k) + "</p>" + h + c.p.map(function (t) { return '<p class="ab-p">' + esc(t) + "</p>"; }).join("");
+    if (c.small) out += '<p class="ab-p small">' + esc(c.small) + "</p>";
+    if (c.draft && ABOUT_DRAFT) out += '<p class="ab-draft"><b>To fill in:</b> ' + esc(c.draft) + "</p>";
+    if (c.x === "seven") out += '<ul class="ab-tags"><li>Real Madrid</li><li>Ronaldo</li><li>Something new</li></ul>' +
+      '<a class="ab-link" href="https://youtu.be/mmeLCAP74KA" target="_blank" rel="noopener noreferrer">Watch the celebration<span class="ab-sr"> (opens YouTube in a new tab)</span></a>';
+    if (c.x === "next") out += '<div class="ab-ctas"><a class="ab-cta pri" href="#contact">Get in touch</a><a class="ab-cta" href="#resume">See my résumé</a></div>';
+    return out;
+  }
+  function aboutHtml() {
+    var n = AB_CH.length;
+    return '<div class="ab"><h1 class="ab-sr" id="sheetTitle" tabindex="-1">A little about me</h1><div class="ab-track"><div class="ab-stage">' +
+      '<div class="ab-bar"><span class="lap-kicker">About me</span><ol class="ab-segs">' +
+        AB_CH.map(function (c, i) { return '<li><button class="ab-seg" type="button" data-i="' + i + '" aria-label="Chapter ' + (i + 1) + ", " + esc(c.k) + '"><i></i></button></li>'; }).join("") +
+      '</ol><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>' +
+      '<div class="ab-chs">' + AB_CH.map(function (c, i) {
+        return '<section class="ab-ch" data-x="' + c.x + '" style="--c:' + c.c + '" aria-label="Chapter ' + (i + 1) + " of " + n + ", " + esc(c.k) + '">' +
+          '<div class="ab-text">' + abText(c, i) + '</div><div class="ab-x">' + abX(c) + "</div></section>";
+      }).join("") + "</div>" +
+      '<div class="ab-foot"><p class="ab-count" aria-live="polite"><b>01</b><i>/ ' + two(n) + "</i><span>" + esc(AB_CH[0].k) + "</span></p>" +
+        '<span class="ab-hint"></span><div class="ab-nav"><button class="ab-btn" type="button" data-ab="-1">Back</button><button class="ab-btn" type="button" data-ab="1">Next</button></div></div>' +
+      "</div></div></div>";
+  }
+  function abSetup() {
+    abEl = lapScreen.querySelector(".ab"); abI = -1; abEl._vh = 0; abEl._ph = null; abEl._moved = false;
+    var ln = abEl.querySelector(".ab-path-ln");
+    if (ln && ln.getTotalLength) {
+      var len = ln.getTotalLength(); ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; abEl._len = len;
+      [].forEach.call(abEl.querySelectorAll(".ab-dot"), function (d, j) { var pt = ln.getPointAtLength(len * [0.2, 0.5, 0.79][j]); d.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")"); });
+    }
+    abClock(); clearInterval(abCT); abCT = setInterval(abClock, 20000);
+    requestAnimationFrame(function () { abMove(); });
+  }
+  function abClock() {
+    if (!abEl || !abEl.isConnected) { clearInterval(abCT); return; }
+    var d = new Date(), m = (d.getUTCHours() * 60 + d.getUTCMinutes() + 330) % 1440, h = Math.floor(m / 60), mm = m % 60, hr = h + mm / 60;
+    var t = abEl.querySelector(".ab-time"); if (t) t.textContent = ((h % 12) || 12) + ":" + two(mm) + (h < 12 ? " am" : " pm");
+    var w = abEl.querySelector(".ab-win"); if (!w) return;
+    w.setAttribute("data-phase", hr < 5 || hr >= 20 ? "night" : hr < 7 ? "dawn" : hr < 16 ? "day" : hr < 18.5 ? "evening" : "dusk");
+    var cv = w.querySelector("canvas"); if (paintSky) paintSky(cv.getContext("2d")); else cv.hidden = true;
+  }
+  // how far a chapter's own little animation has got, 0 to 1: on a computer it follows the scroll, on a phone it plays on arrival
+  function abPaint(i, k) {
+    var ch = abEl.querySelectorAll(".ab-ch")[i], x = AB_CH[i].x, e;
+    if (x === "path" && abEl._len) {
+      e = Math.min(1, k / 0.7);
+      ch.querySelector(".ab-path-ln").style.strokeDashoffset = (abEl._len * (1 - e)).toFixed(1);
+      [].forEach.call(ch.querySelectorAll(".ab-dot"), function (d, j) { d.classList.toggle("on", e >= [0.2, 0.5, 0.79][j]); });
+    } else if (x === "notes") {
+      var box = ch.querySelector(".ab-notes"), W = box.clientWidth, H = box.clientHeight;
+      e = Math.max(0, Math.min(1, (k - 0.08) / 0.6)); e = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
+      [].forEach.call(box.children, function (n, j) {
+        var a = AB_SCATTER[j], gx = (j % 3) * 34.5, gy = 22 + Math.floor(j / 3) * 19;
+        var px = (a[0] + (gx - a[0]) * e) * W / 100, py = (a[1] + (gy - a[1]) * e) * H / 100, r = a[2] * (1 - e);
+        n.style.transform = "translate(" + px.toFixed(1) + "px," + py.toFixed(1) + "px) rotate(" + r.toFixed(2) + "deg)";
+      });
+      box.classList.toggle("done", e > 0.97);
+    } else if (x === "next") {
+      e = Math.min(1, k / 0.75);
+      [].forEach.call(ch.querySelectorAll(".ab-steps i"), function (b, j) { if (j < 4) b.style.setProperty("--s", Math.max(0, Math.min(1, e * 4 - j)).toFixed(3)); });
+    }
+  }
+  function abPlay(i) {
+    cancelAnimationFrame(abRaf);
+    if (reduce) { abPaint(i, 1); return; }
+    var t0 = 0;
+    (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1500); if (!abEl || !abEl.isConnected || abI !== i) return; abPaint(i, k); if (k < 1) abRaf = requestAnimationFrame(step); })(performance.now());
+  }
+  function abVal(v) {
+    abEl._v = v;
+    [].forEach.call(abEl.querySelectorAll(".ab-slot > span"), function (s, j) { s.classList.toggle("on", j === v); });
+    [].forEach.call(abEl.querySelectorAll(".ab-vlist button"), function (b, j) { b.classList.toggle("on", j === v); b.setAttribute("aria-pressed", j === v); });
+  }
+  function abValRun(on) {
+    clearInterval(abVT); if (!on) return;
+    abVal(abEl._v || 0); if (reduce) return;
+    abVT = setInterval(function () { if (!abEl || !abEl.isConnected || AB_CH[abI].x !== "values") { clearInterval(abVT); return; } abVal(((abEl._v || 0) + 1) % AB_VALUES.length); }, 1800);
+  }
+  function abShow(i, k) {
+    var n = AB_CH.length, chs = abEl.querySelectorAll(".ab-ch"), st = abEl.querySelector(".ab-stage");
+    if (i !== abI) {
+      if (abI >= 0) abEl._moved = true;
+      abI = i;
+      [].forEach.call(chs, function (c, j) { c.classList.toggle("on", j === i); c.classList.toggle("past", j < i); c.inert = j !== i; c.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+      st.classList.toggle("dark", !!AB_CH[i].dark);
+      st.style.setProperty("--c", AB_CH[i].c);
+      var cn = abEl.querySelector(".ab-count"); cn.firstChild.textContent = two(i + 1); cn.lastChild.textContent = AB_CH[i].k;
+      abEl.querySelector('[data-ab="-1"]').disabled = i === 0; abEl.querySelector('[data-ab="1"]').disabled = i === n - 1;
+      abEl.querySelector(".ab-hint").textContent = abEl._moved ? "" : abPhone ? "Tap to continue" : "Scroll to continue";
+      abValRun(AB_CH[i].x === "values");
+      if (abPhone || reduce) abPlay(i);
+    }
+    if (!abPhone && !reduce) abPaint(i, k);
+    [].forEach.call(abEl.querySelectorAll(".ab-seg i"), function (b, j) { b.style.setProperty("--f", j < i ? 1 : j > i ? 0 : abPhone || reduce ? 1 : Math.max(0.06, k).toFixed(3)); });
+  }
+  // the page is one screen tall per chapter on a computer, so scrolling moves through them; on a phone it is one screen in all
+  function abLayout() {
+    if (!abEl || !abEl.isConnected) { abEl = null; return false; }
+    var vh = lapScreen.clientHeight, ph = window.matchMedia("(max-width: 760px)").matches;
+    if (!vh) return false;
+    if (abEl._vh !== vh || abEl._ph !== ph) {
+      var was = abEl._ph; abEl._vh = vh; abEl._ph = ph; abPhone = ph;
+      abEl.style.setProperty("--vh", vh + "px");
+      abEl.querySelector(".ab-track").style.height = ph ? vh + "px" : Math.round(vh + AB_CH.length * vh * 0.8) + "px";
+      if (was !== null && was !== ph && abI >= 0) { var at = abI; abI = -1; if (ph) { lapScreen.scrollTop = 0; abShow(at, 1); } else { lapScreen.scrollTop = Math.round(at * vh * 0.8 + vh * 0.5); } }
+    }
+    return true;
+  }
+  function abMove() {
+    if (!abLayout()) return;
+    if (abPhone) { if (abI < 0) abShow(0, 1); return; }
+    var L = abEl._vh * 0.8, sc = lapScreen.scrollTop, i = Math.max(0, Math.min(AB_CH.length - 1, Math.floor(sc / L)));
+    abShow(i, Math.max(0, Math.min(1, (sc - i * L) / L)));
+  }
+  function abGo(j) {
+    if (!abEl) return;
+    j = Math.max(0, Math.min(AB_CH.length - 1, j));
+    if (abPhone) { abShow(j, 1); return; }
+    var L = abEl._vh * 0.8;
+    lapScreen.scrollTo({ top: Math.round(j * L + L * 0.6), behavior: reduce ? "auto" : "smooth" });
+  }
+  lapScreen.addEventListener("click", function (e) {
+    if (!abEl) return;
+    var b = e.target.closest("[data-ab],.ab-seg,.ab-vlist button,.ab-7");
+    if (b) {
+      if (b.hasAttribute("data-ab")) abGo(abI + +b.getAttribute("data-ab"));
+      else if (b.classList.contains("ab-seg")) abGo(+b.getAttribute("data-i"));
+      else if (b.classList.contains("ab-7")) { var sv = b.parentNode; b.classList.remove("go"); sv.classList.remove("siu"); void b.offsetWidth; b.classList.add("go"); sv.classList.add("siu", "tapped"); }
+      else { clearInterval(abVT); abVal(+b.getAttribute("data-v")); }
+      return;
+    }
+    // on a phone, a tap on the chapter moves on: the left third goes back, the rest goes forward
+    if (!abPhone || abSwiped || e.target.closest("a,button")) { abSwiped = false; return; }
+    var area = e.target.closest(".ab-chs"); if (!area) return;
+    var r = area.getBoundingClientRect(); abGo(abI + (e.clientX - r.left < r.width * 0.3 ? -1 : 1));
+  });
+  lapScreen.addEventListener("touchstart", function (e) { if (abEl && abPhone && e.touches.length === 1) abTouch = [e.touches[0].clientX, e.touches[0].clientY]; else abTouch = null; }, { passive: true });
+  lapScreen.addEventListener("touchend", function (e) {
+    if (!abTouch || !abEl || !abPhone) return;
+    var t = e.changedTouches[0], dx = t.clientX - abTouch[0], dy = t.clientY - abTouch[1]; abTouch = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) { abSwiped = true; abGo(abI + (dx < 0 ? 1 : -1)); }
+  }, { passive: true });
+  lapScreen.addEventListener("keydown", function (e) {
+    if (!abEl || e.altKey || e.ctrlKey || e.metaKey) return;
+    var onCtl = e.target.closest && e.target.closest("a,button,input,textarea");
+    var d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (e.key === " " && !onCtl) d = e.shiftKey ? -1 : 1;
+    if (e.key === "Home") { e.preventDefault(); abGo(0); return; }
+    if (e.key === "End") { e.preventDefault(); abGo(AB_CH.length - 1); return; }
+    if (!d) return;
+    e.preventDefault(); abGo(abI + d);
+  });
   function fillLaptop(id) {
     if (typeof lbClose === "function") lbClose();
     lapScreen.innerHTML = CASES[id].v === 2 ? debriefHtml(id) : caseHeroHtml(id) + caseBodyHtml(id);
+    lap.classList.remove("is-about"); abEl = null;
     lap.style.setProperty("--pc", PROJECTS[id].color);
     iconCanvases(lapScreen);
     lapScreen.scrollTop = 0;
@@ -3749,14 +4094,15 @@ body.zoomed #scene{cursor:default}
     lapEffects();
     countChips();
   }
-  // About me is "Coming soon" for now (READY.about is false), so this placeholder only shows if that's switched on
   function fillAbout() {
-    lapScreen.innerHTML = '<header class="lap-hero dbf-hero" style="--pc:#4B2A86;--pt:#F2EDE3">' +
-      '<div class="lap-hero-top"><span class="lap-kicker">About me</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>' +
-      '<h1 class="case-title" id="sheetTitle" tabindex="-1">A little about me.</h1><p class="case-lede">Coming soon.</p></header>';
+    if (typeof lbClose === "function") lbClose();
+    lapPar = []; lapWins = []; lapReels = []; lapTours = []; lapWipes = [];
+    lapScreen.innerHTML = aboutHtml();
     lap.style.setProperty("--pc", "#4B2A86");
+    lap.classList.add("is-about");
     lapScreen.scrollTop = 0;
     document.title = "About me, Omkar Phopale";
+    abSetup();
   }
   // the debrief page's progress bar fills in steps as you read, like an XP bar
   function lapProgress() {
@@ -3794,6 +4140,7 @@ body.zoomed #scene{cursor:default}
   }
   function lapMove() {
     lapTick = false; lapProgress();
+    if (abEl) abMove();
     if (!lapPar.length && !lapWins.length && !lapReels.length && !lapTours.length && !lapWipes.length) return;
     var vh = lapScreen.clientHeight, top = lapScreen.getBoundingClientRect().top, still = reduce || innerWidth <= 640;
     lapReels.forEach(function (rl) { reelMove(rl, vh, top); });
@@ -4180,7 +4527,7 @@ body.zoomed #scene{cursor:default}
 
   // The shared version: projects open as usual (the camera dives into his screen). A section not listed in READY
   // gets a "Coming soon" and a salute instead. Set COMING_SOON to false to open every panel.
-  var COMING_SOON = true, READY = { resume: true, about: false, contact: true }, bubbleTimer = 0;
+  var COMING_SOON = true, READY = { resume: true, about: true, contact: true }, bubbleTimer = 0;
   function comingSoon(name) {
     document.getElementById("bubbleSub").textContent = PANELS[name] ? PANELS[name].kicker : "";
     if (lobby) { lobby.salute(); return; }
