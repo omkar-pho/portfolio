@@ -263,6 +263,10 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .bubble b{font-family:var(--pixel);font-size:19px;font-weight:600;line-height:1.1}
 .bubble span{font-size:12.5px;line-height:1.3;color:var(--ink-2)}
 .bubble span:empty{display:none}
+.bubble.toast{z-index:40;top:auto;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px) scale(.96);transform-origin:50% 100%}
+.bubble.toast.on{transform:translate(-50%,0) scale(1)}
+.bubble.toast::after{display:none}
+@media (orientation:portrait) and (max-width:820px){.bubble.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--paper);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 
 /* Dossier panels */
@@ -467,9 +471,179 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .lap-screen :focus-visible{outline-color:var(--accent)}
 /* the band behind the top bar while a case is open, in the project's colour, so no edge of the 3D screen shows above the page */
 .lap-cap{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + env(safe-area-inset-top,0px));pointer-events:none;
-  background-color:var(--pc,#1C1A17);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 3px,transparent 3px 6px);opacity:0;transition:opacity .5s var(--ease)}
+  background-color:var(--pc,#1C1A17);opacity:0;transition:opacity .5s var(--ease)}
 .lap-screen.in + .lap-cap{opacity:1}
-.lap-hero{background-color:var(--pc);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 3px,transparent 3px 6px);color:var(--pt);
+/* My Work drawer: from a case study, every other one is a tap away. A floating panel on the right on wide screens,
+   a sheet from the bottom on upright phones, edged with a glow in the four project colours. */
+.drawer-wrap{position:fixed;left:0;right:0;bottom:0;top:calc(var(--top) + env(safe-area-inset-top,0px));z-index:22}
+.drawer-scrim{position:absolute;inset:0;background:rgba(14,11,9,.5);opacity:0;transition:opacity .35s var(--ease)}
+.drawer-wrap.on .drawer-scrim{opacity:1}
+.drawer{--glow:linear-gradient(180deg,#F0CD7A,#F4A877 34%,#BCA6F2 67%,#9ED6AE);
+  position:absolute;top:10px;right:max(12px, env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 24px));
+  display:flex;flex-direction:column;background:#17130F;border-radius:8px;color:var(--cream);
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.7);transform:translateX(calc(100% + 40px));transition:transform .5s var(--ease)}
+.drawer-wrap.on .drawer{transform:none}
+.drawer::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--glow);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.drawer::after{content:"";position:absolute;z-index:-1;top:6%;bottom:6%;left:-6px;width:26px;background:var(--glow);filter:blur(22px);opacity:0;transition:opacity .6s .25s var(--ease);pointer-events:none}
+.drawer-wrap.on .drawer::after{opacity:.75}
+.drawer-grip{display:none}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 20px 14px}
+.drawer-kicker{display:block;font-family:var(--pixel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F0CD7A}
+.drawer-title{margin:4px 0 0;font-size:22px;line-height:1.15;font-weight:600;font-variation-settings:"wdth" 80,"opsz" 36}
+.drawer-x{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px 0 12px;border:1px solid rgba(242,237,227,.18);border-radius:999px;background:none;color:var(--cream);font:inherit;font-size:13px;cursor:pointer}
+.drawer-x:hover{background:rgba(242,237,227,.08)}
+.drawer kbd{font-family:var(--pixel);font-size:11px;line-height:1;padding:3px 5px;border:1px solid rgba(242,237,227,.22);border-radius:3px;color:var(--cream-2)}
+.drawer-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:4px 20px 16px;scrollbar-width:thin}
+.dcard{--c:#4B2A86;--t:#C8B6F4;position:relative;flex:none;display:grid;grid-template-columns:76px minmax(0,1fr) auto;min-height:108px;border:1px solid rgba(242,237,227,.1);border-radius:6px;
+  background:rgba(242,237,227,.03);color:var(--cream);text-decoration:none;overflow:hidden;transition:border-color .2s,background-color .2s,transform .25s var(--ease)}
+.drawer-wrap.on .dcard{animation:dGlow 1.1s calc(.28s + var(--i) * .1s) var(--ease) both}
+@keyframes dGlow{0%{box-shadow:inset 0 0 0 0 transparent;opacity:0;transform:translateX(18px)}
+  35%{opacity:1;transform:none;box-shadow:inset 0 0 0 2px var(--t),inset 0 0 30px -8px var(--t),0 0 26px -10px var(--t)}
+  100%{opacity:1;transform:none;box-shadow:inset 0 0 0 0 transparent}}
+.dcard .card-art{width:auto;background:var(--c);display:grid;place-items:center}
+.dcard .card-art::after{display:none}
+.dcard .card-art canvas{width:40px;height:40px}
+.dcard-text{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 14px;min-width:0}
+.dcard-tag{font-family:var(--pixel);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t)}
+.dcard-title{font-size:19px;font-weight:600;line-height:1.1;font-variation-settings:"wdth" 80,"opsz" 36}
+.dcard-line{font-size:13px;line-height:1.35;color:var(--cream-2)}
+.dcard-peek{position:relative;width:84px;margin:8px 8px 8px 0;border-radius:4px;overflow:hidden;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.12)}
+.dcard-peek img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .5s var(--ease)}
+.dcard-peek.wide img{object-position:0 0}
+.dcard-state{position:absolute;top:8px;right:102px;font-family:var(--pixel);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--t);color:#17130F}
+.dcard.nopeek{grid-template-columns:76px minmax(0,1fr)}
+.drawer .dcard.nopeek .dcard-state{right:10px}
+.dcard.here{border-color:color-mix(in srgb,var(--t) 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 80%)}
+@media (hover:hover){
+  .dcard:not(.here):hover{border-color:color-mix(in srgb,var(--t) 50%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,transparent),transparent 80%);transform:translateX(-4px)}
+  .dcard:hover .dcard-peek img{transform:scale(1.06)}
+}
+.dcard:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.drawer-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 16px;border-top:1px solid rgba(242,237,227,.08);font-size:13px}
+.drawer-room{color:var(--cream);text-decoration:none;padding:6px 0}
+.drawer-room:hover{color:#F0CD7A}
+.drawer-keys{color:var(--cream-2);display:inline-flex;align-items:center;gap:4px}
+@media (orientation:portrait) and (max-width:820px){
+  .drawer-wrap{top:0}
+  .drawer{--glow:linear-gradient(90deg,#F0CD7A,#F4A877 34%,#BCA6F2 67%,#9ED6AE);top:auto;left:0;right:0;bottom:0;width:auto;max-height:min(84vh,640px);border-radius:20px 20px 0 0;
+    transform:translateY(calc(100% + 40px));padding-bottom:env(safe-area-inset-bottom,0px)}
+  .drawer::before{padding:1.5px 0 0}
+  .drawer::after{top:-22px;bottom:auto;left:4%;right:4%;width:auto;height:44px;filter:blur(20px)}
+  .drawer-wrap.on .drawer::after{opacity:.9}
+  .drawer.drag{transition:none}
+  .drawer-grip{display:grid;place-items:center;height:22px;touch-action:none;cursor:grab}
+  .drawer-grip i{width:44px;height:5px;border-radius:9px;background:rgba(242,237,227,.28)}
+  .drawer-head{padding:2px 18px 12px;touch-action:none}
+  .drawer-x kbd,.drawer-keys{display:none}
+  .drawer-list{padding:2px 16px 14px}
+  .dcard{grid-template-columns:62px minmax(0,1fr) auto;min-height:92px}
+  .dcard-peek{width:64px}
+  .dcard-state{right:80px}
+  .dcard.nopeek{grid-template-columns:62px minmax(0,1fr)}
+  .drawer-foot{padding:10px 18px 14px}
+  @keyframes dGlow{0%{box-shadow:inset 0 0 0 0 transparent;opacity:0;transform:translateY(16px)}
+    35%{opacity:1;transform:none;box-shadow:inset 0 0 0 2px var(--t),inset 0 0 30px -8px var(--t),0 0 26px -10px var(--t)}
+    100%{opacity:1;transform:none;box-shadow:inset 0 0 0 0 transparent}}
+}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}.drawer-wrap.on .dcard{animation:none}}
+
+/* Deep dive or Highlights: a two-way switch beside "All work", with a sliding thumb */
+.dbf-mode{--w:50%;position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1.5px solid var(--ink);border-radius:999px;background:#FBF8F2}
+.dbf-mode::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .35s var(--ease)}
+.dbf-mode[data-on="quick"]::before{transform:translateX(100%)}
+.dbf-mode button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer;transition:color .25s}
+.dbf-mode button b{font-size:15px;font-weight:600;line-height:1.15}
+.dbf-mode button span{font-family:var(--pixel);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);transition:color .25s}
+.dbf-mode button[aria-pressed="true"]{color:var(--paper)}
+.dbf-mode button[aria-pressed="true"] span{color:rgba(242,237,227,.72)}
+.dbf-mode button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.dbf .case-top{flex-direction:column;align-items:stretch}.dbf-mode{display:grid}}
+
+/* Highlights */
+.hl-sec{padding-top:clamp(48px,6vw,84px)}
+.hl-h{margin-bottom:22px}
+.hl-ba{max-width:1100px}
+.hl-item{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.hl-shot{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;border-radius:clamp(16px,1.6vw,24px)}
+.hl-shot:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.hl-frame{display:block;aspect-ratio:600/1298;overflow:hidden;background:#fff;border:2px solid var(--ink);border-radius:clamp(16px,1.6vw,24px);box-shadow:6px 6px 0 rgba(28,26,23,.16);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.hl-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hl-frame.tall img{transition:object-position 7s linear}
+.hl-frame.wf{border-style:dashed;background:#FBF8F2}
+.hl-scroll{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font-family:var(--pixel);font-size:11px;letter-spacing:.05em;text-transform:uppercase;transition:opacity .3s}
+@media (hover:hover){
+  .hl-shot:hover .hl-frame,.hl-shot:hover .dbf-win{transform:translate(-2px,-4px);box-shadow:8px 10px 0 rgba(28,26,23,.18)}
+  .hl-shot:hover .hl-frame.tall img{object-position:50% 100%}
+  .hl-shot:hover .hl-scroll{opacity:0}
+}
+.hl-shot .dbf-win{display:block;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.hl-item figcaption{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.hl-item figcaption b{font-size:16px;font-weight:600;color:var(--ink)}
+.hl-item figcaption span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hl-phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:36px 24px;align-items:start}
+.hl-phones .hl-item:nth-child(even){margin-top:40px}
+.hl-wins{display:grid;grid-template-columns:1fr 1fr;gap:40px 28px}
+.hl-wins .hl-item:first-child{grid-column:1/-1}
+.hl-wf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,40vw),1fr));gap:28px 22px;max-width:760px}
+.hl-wf.wide{grid-template-columns:1fr 1fr;max-width:none}
+.hl-sys .hl-item{max-width:1100px}
+.hl-more{margin-top:clamp(48px,6vw,80px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border:1.5px solid var(--ink);border-radius:6px;background:var(--pc);color:var(--pt);font:inherit;text-align:left;cursor:pointer;box-shadow:5px 5px 0 rgba(28,26,23,.18);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.hl-more > span{display:flex;flex-direction:column;gap:2px}
+.hl-more b{font-size:clamp(20px,1.8vw,26px);font-weight:600;line-height:1.15}
+.hl-more span span{font-size:14.5px;opacity:.85}
+.hl-more i{font-style:normal;font-size:28px;line-height:1}
+.hl-more:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(28,26,23,.2)}
+.hl-more:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:760px){
+  .hl-phones,.hl-wf:not(.wide){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:16px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hl-phones::-webkit-scrollbar,.hl-wf::-webkit-scrollbar{display:none}
+  .hl-phones .hl-item,.hl-wf:not(.wide) .hl-item{flex:0 0 64%;scroll-snap-align:start}
+  .hl-phones .hl-item:nth-child(even){margin-top:0}
+  /* in Highlights the three summary cards are a swipe row, so the screens come sooner */
+  .hl .dbf-tldr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:12px;margin:16px -20px 0;padding:2px 20px 8px;scrollbar-width:none}
+  .hl .dbf-tldr::-webkit-scrollbar{display:none}
+  .hl .dbf-tldr .dbf-card{flex:0 0 80%;scroll-snap-align:start}
+  .hl-wins,.hl-wf.wide{grid-template-columns:1fr;gap:28px}
+}
+
+/* the screen viewer */
+.lb{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:minmax(0,1fr) auto;background:rgba(14,11,9,.94);color:var(--cream);opacity:0;transition:opacity .25s var(--ease)}
+.lb.on{opacity:1}
+.lb-stage{overflow:auto;overscroll-behavior:contain;display:flex;justify-content:center;align-items:flex-start;padding:calc(64px + env(safe-area-inset-top,0px)) 72px 16px}
+.lb-stage img{display:block;width:min(430px,100%);height:auto;margin:auto;border-radius:18px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.lb.wide .lb-stage img{width:min(1400px,100%);border-radius:8px}
+.lb-bar{display:flex;align-items:baseline;justify-content:center;gap:18px;padding:12px 72px calc(18px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.4;text-align:center}
+.lb-cap{margin:0;max-width:60em;color:var(--cream-2)}
+.lb-cap b{display:inline;margin-right:8px;color:var(--cream);font-weight:600}
+.lb-cap span{display:inline}
+.lb-count{flex:none;font-family:var(--pixel);font-size:12px;letter-spacing:.06em;color:var(--cream-2)}
+.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 14px;border:1px solid rgba(242,237,227,.25);border-radius:999px;background:rgba(22,19,16,.7);color:var(--cream);font:inherit;font-size:14px;cursor:pointer}
+.lb-x kbd{font-family:var(--pixel);font-size:11px;padding:2px 5px;border:1px solid rgba(242,237,227,.25);border-radius:3px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(242,237,227,.25);border-radius:50%;background:rgba(22,19,16,.7);color:var(--cream);cursor:pointer}
+.lb-nav svg{width:18px;height:18px;shape-rendering:crispEdges}
+.lb-nav.prev{left:14px}.lb-nav.next{right:14px}
+.lb-x:hover,.lb-nav:hover{background:rgba(242,237,227,.14)}
+.lb button:focus-visible{outline:3px solid #F0CD7A;outline-offset:2px}
+@media (max-width:760px){
+  .lb-stage{padding:64px 12px 12px}
+  .lb-bar{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:center;gap:6px}
+  .lb-nav{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;width:44px;height:44px}
+  .lb-nav.prev{left:12px}.lb-nav.next{right:12px}
+  .lb-bar{padding-left:64px;padding-right:64px}
+}
+
+/* back to top: shows once you're about a screen and a half down a page or panel */
+.totop{position:absolute;z-index:8;right:max(20px, env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));pointer-events:auto;
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);
+  font-family:var(--pixel);font-size:15px;font-weight:600;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 26px -10px rgba(0,0,0,.55);
+  visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .25s var(--ease),transform .3s var(--ease),visibility 0s .3s,background-color .2s,color .2s}
+.totop.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.totop svg{width:14px;height:14px;shape-rendering:crispEdges}
+.totop:hover{background:var(--paper);color:var(--ink)}
+.totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.totop{transform:none}}
+.lap-hero{background-color:var(--pc);color:var(--pt);
   padding:clamp(16px,2.4vw,24px) max(20px, env(safe-area-inset-right,0px)) clamp(36px,5vw,64px) max(clamp(20px,5vw,64px), env(safe-area-inset-left,0px))}
 .lap-hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(28px,5vw,64px)}
 .lap-kicker{font-family:var(--pixel);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -900,121 +1074,6 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .dbf-tile.s5,.dbf-tile.s7{grid-column:auto}
   .dbf-pip-now{margin-top:44px}
 }
-/* About me page: opens after the camera reaches his face */
-.ab-hero .dbf-hero-main{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
-.ab-hero .case-lede{max-width:32em}
-.ab-card{justify-self:end;width:min(100%,300px);margin:0;padding:12px 18px 4px;background:#FBF8F2;color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(28,26,23,.35);transform:rotate(1.5deg)}
-.ab-card-h{margin:0 0 4px;display:flex;justify-content:space-between;font-family:var(--pixel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.ab-card div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
-.ab-card dt{font-family:var(--pixel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.ab-card dd{margin:0;font-size:15px;font-weight:600;text-align:right}
-.ab-duo{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ab-duo .dbf-card{padding:20px 22px 22px;box-shadow:4px 4px 0 rgba(28,26,23,.14)}
-.ab-duo .dbf-card p:last-child{font-size:17px;line-height:1.55}
-.ab-off{display:grid;grid-template-columns:minmax(0,40em) auto;justify-content:start;gap:24px clamp(40px,6vw,96px);align-items:center}
-.ab-kit{display:block;width:clamp(104px,11vw,140px);height:auto;shape-rendering:crispEdges;transform:rotate(-5deg);filter:drop-shadow(5px 5px 0 rgba(28,26,23,.18))}
-.ab-belief{position:relative;overflow:hidden;margin:clamp(56px,7vw,96px) 0 0;padding:clamp(28px,4vw,56px);background-color:var(--pc);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 3px,transparent 3px 6px);color:var(--pt);border-radius:6px;box-shadow:6px 6px 0 rgba(28,26,23,.2)}
-.ab-belief .dbf-tag{color:inherit}
-.ab-belief .dbf-tag span{background:var(--pt);color:var(--pc)}
-.ab-belief blockquote{position:relative;margin:0}
-.ab-belief::after{content:"\201D";position:absolute;right:clamp(16px,4vw,64px);top:clamp(4px,1vw,16px);font-family:var(--pixel);font-size:clamp(220px,28vw,420px);line-height:.9;opacity:.18;pointer-events:none}
-.ab-q{margin:0;max-width:26em;font-size:clamp(24px,2.7vw,40px);font-weight:600;line-height:1.18;letter-spacing:-.01em;font-variation-settings:"wdth" 80,"opsz" 48;text-wrap:balance}
-.dbf .ab-foot{justify-content:space-between;align-items:center}
-@media (max-width:900px){.ab-hero .dbf-hero-main{grid-template-columns:minmax(0,1fr)}.ab-card{justify-self:start;transform:none}}
-@media (max-width:760px){.ab-duo,.ab-off{grid-template-columns:minmax(0,1fr)}.ab-belief::after{display:none}.ab-kit{width:96px}.dbf .ab-foot{flex-direction:column-reverse;align-items:flex-start}}
-/* About as a penalty shoot-out */
-.ab-hero .dbf-hero-main{align-items:center}
-.ab-hero .ab-card{margin-top:0}
-/* the game on the left, the parts it unlocks on the right; "solo" is the page with no game (hidden, or a phone) */
-.ab-arena{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start}
-.ab-arena.solo{grid-template-columns:minmax(0,1fr)}
-.ab-arena:not(.solo){grid-template-columns:minmax(300px,.85fr) minmax(0,1fr)}
-.ab-arena:not(.solo) .ab-duo{grid-template-columns:minmax(0,1fr)}
-@media (min-width:1500px){.ab-arena:not(.solo){grid-template-columns:560px minmax(0,1fr)}}
-/* while the game is on, the hero is just the title and a small player card, so the game fits on the first screen */
-.ab-hero.game{padding-bottom:clamp(20px,2.4vw,32px)}
-.ab-hero.game .dbf-hero-main{grid-template-columns:minmax(0,1fr) auto;align-items:end}
-.ab-hero.game .ab-card{width:340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;padding:9px 14px 6px;transform:none;box-shadow:4px 4px 0 rgba(28,26,23,.3)}
-.ab-hero.game .ab-card-h{grid-column:1/-1;font-size:11px}
-.ab-hero.game .ab-card div{flex-direction:column;align-items:flex-start;gap:3px;padding:7px 0}
-.ab-hero.game .ab-card dt{font-size:10px}
-.ab-hero.game .ab-card dd{font-size:14px;text-align:left}
-.ab-play{position:sticky;top:20px}
-.ab-side{min-width:0}
-.ab-replay{margin:0 0 18px}
-.ab-replay-b{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);
-  font-family:var(--pixel);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 rgba(28,26,23,.18)}
-.ab-replay-b::before{content:"";width:8px;height:8px;background:#FFD23F;border:2px solid var(--ink)}
-.ab-replay-b:hover{background:#FFD23F}
-.ab-replay-b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(28,26,23,.18)}
-.ab-pitch{position:relative;container-type:inline-size}
-.ab-pitch-c{display:block;width:100%;height:auto;aspect-ratio:192/104;image-rendering:pixelated;border:2px solid var(--ink);border-radius:4px;box-shadow:5px 5px 0 rgba(28,26,23,.22);cursor:crosshair;touch-action:manipulation}
-.ab-pitch.shake .ab-pitch-c{animation:abShake .28s steps(4)}
-@keyframes abShake{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,-1px)}}
-.ab-board{position:absolute;left:10px;top:10px;margin:0;display:flex;align-items:baseline;gap:7px;padding:5px 10px 6px;background:rgba(20,17,15,.88);color:#F2EDE3;border-radius:3px;
-  font-family:var(--pixel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
-.ab-board b{font-size:20px;line-height:1;font-weight:600;color:#FFD23F}
-.ab-board i{font-style:normal;opacity:.75}
-.ab-flash{position:absolute;left:0;right:0;top:44%;margin:0;text-align:center;font-family:var(--pixel);font-weight:600;font-size:clamp(34px,7vw,68px);font-size:15cqi;line-height:1;color:#FFD23F;
-  text-shadow:3px 3px 0 #1C1A17,-2px -2px 0 #1C1A17,2px -2px 0 #1C1A17,-2px 2px 0 #1C1A17;opacity:0;transform:translateY(-50%);pointer-events:none}
-.ab-flash.on{animation:abFlash 1.1s steps(10) both}
-.ab-flash.big.on{animation-duration:2.2s;font-size:clamp(42px,9vw,88px);font-size:19cqi}
-.ab-flash.saved{color:#F2EDE3}
-@keyframes abFlash{0%{opacity:0;transform:translateY(-50%) scale(.5)}14%{opacity:1;transform:translateY(-50%) scale(1.18)}28%{transform:translateY(-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translateY(-50%)}}
-.ab-ctrl{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.ab-shoot{min-height:48px;padding:0 26px;border:2px solid #1C1A17;border-radius:4px;background:#FFD23F;color:#1C1A17;font-family:var(--pixel);font-size:18px;font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 #1C1A17}
-.ab-shoot:hover{background:#FFE27A}
-.ab-shoot:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #1C1A17}
-.ab-say{flex:1 1 170px;margin:0;font-size:15px;line-height:1.45}
-.ab-say b{font-weight:700}
-.ab-say button,.ab-hide{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em;cursor:pointer}
-.ab-hide{display:block;margin-top:14px;font-size:14px;font-weight:500;opacity:.85}
-.ab-hide:hover,.ab-say button:hover{opacity:1;text-decoration-style:wavy}
-.ab-chaps{display:flex;flex-direction:column;gap:clamp(16px,2.2vw,24px)}
-.ab-ch{scroll-margin-top:20px;padding:clamp(20px,2.6vw,32px);border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:6px}
-.ab-ch-tag{margin:0 0 10px;display:flex;align-items:center;gap:10px;font-family:var(--pixel);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.ab-ch-tag span{display:inline-grid;place-items:center;height:22px;padding:0 8px;background:var(--pc);color:var(--pt);border-radius:2px;font-size:12px}
-.ab-ch h2{margin:0;max-width:22em;font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.14;letter-spacing:-.01em;font-variation-settings:"wdth" 80,"opsz" 48;text-wrap:balance}
-/* a locked part is one slim row: its number, its name and the lock */
-.ab-ch:not(.open){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 18px}
-.ab-ch:not(.open) h2{display:none}
-.ab-ch:not(.open) .ab-ch-tag,.ab-ch:not(.open) .ab-ch-lock{margin:0}
-.ab-ch:not(.open) .ab-ch-tag span{background:color-mix(in srgb,var(--ink) 35%,transparent)}
-.ab-ch-lock{margin:12px 0 0;display:flex;align-items:center;gap:10px;font-family:var(--pixel);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.ab-ch-lock canvas{width:20px;height:20px;opacity:.7}
-.ab-ch.open{border:2px solid var(--ink);background:#FBF8F2;box-shadow:5px 5px 0 rgba(28,26,23,.14)}
-.ab-ch.open:not(.quiet) .ab-ch-body,.ab-ch.open:not(.quiet) h2{animation:abIn .7s var(--ease) both}
-/* the stack: each new card slides up over the last, which tucks under it with only its goal and title showing */
-.ab-ch-peek{display:none}
-.ab-chaps.stack{gap:0}
-.ab-chaps.stack .ab-ch{position:relative;margin-top:clamp(12px,1.6vw,18px)}
-.ab-chaps.stack .ab-ch:first-child{margin-top:0}
-.ab-chaps.stack .ab-ch.open+.ab-ch.open{margin-top:-14px}
-.ab-chaps.stack .ab-ch.open:not(.tuck){box-shadow:5px 5px 0 rgba(28,26,23,.14),0 -4px 0 rgba(28,26,23,.07)}
-.ab-chaps.stack .ab-ch.open:not(.quiet){animation:abDeal .6s var(--ease) both}
-.ab-chaps.stack .ab-ch.open:not(.quiet) .ab-ch-body,.ab-chaps.stack .ab-ch.open:not(.quiet) h2{animation:none}
-@keyframes abDeal{from{opacity:0;transform:translateY(56px)}}
-.ab-chaps.stack .ab-ch.tuck{padding:16px clamp(18px,2vw,24px) 30px;cursor:pointer}
-.ab-chaps.stack .ab-ch.tuck:not(.ab-belief){background:#EFE9DE}
-.ab-chaps.stack .ab-ch.tuck:not(.ab-belief):hover{background:#F7F3EB}
-.ab-chaps.stack .ab-ch.tuck .ab-ch-body{display:none}
-.ab-chaps.stack .ab-ch.tuck.ab-belief::after{display:none}
-.ab-chaps.stack .ab-ch.tuck .ab-ch-tag{margin-bottom:6px}
-.ab-chaps.stack .ab-ch.tuck .ab-ch-tag::after{content:"Show";margin-left:auto;font-size:11px;opacity:.7}
-.ab-chaps.stack .ab-ch.tuck h2{font-size:clamp(18px,1.6vw,22px)}
-.ab-chaps.stack .ab-ch.tuck .ab-ch-peek{display:block;position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
-@keyframes abIn{from{opacity:0;transform:translateY(14px)}}
-.ab-ch .ab-duo{margin-top:20px}
-.ab-ch.ab-belief{margin:0;border:0;background-color:var(--pc);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 3px,transparent 3px 6px);color:var(--pt);box-shadow:6px 6px 0 rgba(28,26,23,.2)}
-.ab-ch.ab-belief h2,.ab-ch.ab-belief .ab-ch-tag{color:inherit}
-.ab-ch.ab-belief .ab-ch-tag span{background:var(--pt);color:var(--pc)}
-.ab-ch.ab-belief blockquote{position:relative;margin:18px 0 0}
-@media (max-width:900px){.ab-hero .ab-card{margin-top:4px}.ab-arena,.ab-arena:not(.solo){grid-template-columns:minmax(0,1fr)}.ab-play{position:static;max-width:480px}
-  .ab-hero.game .dbf-hero-main{grid-template-columns:minmax(0,1fr);align-items:start}}
-@media (max-width:560px){.ab-ctrl{flex-direction:column;align-items:stretch}.ab-shoot{width:100%}.ab-say{flex:none}.ab-board{left:6px;top:6px;padding:3px 7px 4px;font-size:10px}.ab-board b{font-size:16px}}
-@media (prefers-reduced-motion: reduce){.ab-chaps.stack .ab-ch.open{animation:none!important}.ab-flash.on{animation:abFlashStill 1.1s steps(2) both}.ab-flash.big.on{animation-duration:2.2s}.ab-ch.open .ab-ch-body,.ab-ch.open h2{animation:none!important}}
-@keyframes abFlashStill{0%,90%{opacity:1}100%{opacity:0}}
 /* "My Work": the room dims and the four project cards light up one after another */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .spot-scrim{position:fixed;inset:0;z-index:3;background:rgba(14,11,9,.52);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
@@ -1132,7 +1191,9 @@ body.zoomed #scene{cursor:default}
   .card-tag{font-size:10.5px;line-height:1}
   .card-title{font-size:clamp(15px,4.4vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card-line{display:none}
-  .lap-screen{bottom:calc(52px + env(safe-area-inset-bottom,0px))} /* tucks under the bottom nav, so no strip of the 3D scene shows between */
+  .lap-screen{bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+  #lapTop{bottom:calc(52px + 16px + env(safe-area-inset-bottom,0px));right:16px}
+  #sheetTop{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))} /* tucks under the bottom nav, so no strip of the 3D scene shows between */
   .plate{display:none}
 }
 /* very narrow phones: a slightly smaller header */
@@ -1260,11 +1321,36 @@ body.zoomed #scene{cursor:default}
     <div class="sheet-bar"><span class="sheet-kicker" id="sheetKicker"></span><a class="sheet-dl" id="sheetDl" href="files/Omkar-Phopale-Resume.pdf" download="Omkar-Phopale-Resume.pdf" aria-label="Download résumé PDF" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download PDF</span></a><button class="sheet-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>
     <div class="sheet-body" id="sheetBody"></div>
   </section>
+  <button class="totop" id="sheetTop" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 2h2v2h2v2H7v4H5V6H3V4h2z" fill="currentColor"/></svg>Top</button>
 </div>
 
 <div class="lapview" id="lapview" hidden>
   <section class="lap-screen" id="lapScreen" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section>
   <div class="lap-cap" aria-hidden="true"></div>
+  <button class="totop" id="lapTop" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 2h2v2h2v2H7v4H5V6H3V4h2z" fill="currentColor"/></svg>Top</button>
+</div>
+
+<!-- the screen viewer for Highlights -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screen viewer" hidden>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-bar"><p class="lb-cap" id="lbCap"></p><span class="lb-count" id="lbCount"></span></div>
+  <button class="lb-x" type="button" data-lb="close">Close <kbd>Esc</kbd></button>
+  <button class="lb-nav prev" type="button" data-lb="prev" aria-label="Previous screen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1h2v2H7zM5 3h2v2H5zM3 5h2v2H3zM5 7h2v2H5zM7 9h2v2H7z" fill="currentColor"/></svg></button>
+  <button class="lb-nav next" type="button" data-lb="next" aria-label="Next screen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM5 7h2v2H5zM3 9h2v2H3z" fill="currentColor"/></svg></button>
+</div>
+
+<!-- My Work from a page: every case study one tap away, without going back to the room -->
+<div class="drawer-wrap" id="drawerWrap" hidden>
+  <div class="drawer-scrim" data-drawer-close></div>
+  <section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-grip" aria-hidden="true"><i></i></div>
+    <header class="drawer-head">
+      <div><span class="drawer-kicker">My Work</span><h2 class="drawer-title" id="drawerTitle" tabindex="-1">Jump to a case study</h2></div>
+      <button class="drawer-x" type="button" data-drawer-close>Close <kbd>Esc</kbd></button>
+    </header>
+    <nav class="drawer-list" id="drawerList" aria-label="Case studies"></nav>
+    <footer class="drawer-foot"><a class="drawer-room" href="#lobby">&larr; Back to the room</a><span class="drawer-keys" aria-hidden="true"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open</span></footer>
+  </section>
 </div>
 
 
@@ -1419,10 +1505,10 @@ body.zoomed #scene{cursor:default}
   });
 
   var PROJECTS = {
-    "augmont": { color: "#B8892A", icon: "gold", text: "#1C1A17" },
-    "realization-tech": { color: "#DA6F3A", icon: "gantt", text: "#1C1A17" },
-    "fedex-kyc": { color: "#5E3FB0", icon: "check", text: "#F2EDE3" },
-    "bihar-krishi": { color: "#3B8452", icon: "sprout", text: "#F2EDE3" }
+    "augmont": { color: "#B8892A", icon: "gold", text: "#1C1A17", peek: "img/aug-home-long.jpg" },
+    "realization-tech": { color: "#DA6F3A", icon: "gantt", text: "#1C1A17", peek: "img/rt-home.jpg", wide: true },
+    "fedex-kyc": { color: "#5E3FB0", icon: "check", text: "#F2EDE3", peek: "img/fdx-home.jpg" },
+    "bihar-krishi": { color: "#3B8452", icon: "sprout", text: "#F2EDE3", peek: "img/bk-home-long.jpg" }
   };
 
   /* ---------------- copy email ---------------- */
@@ -2522,6 +2608,13 @@ body.zoomed #scene{cursor:default}
       focus: function (id, near) { setScreen(id); startFly(1, null, near); },
       face: function (near) { faceMode = true; pickRig(); buildPath(); startFly(1, null, near); },
       swap: function (id) { setScreen(id); },
+      // straight to his screen with no flight, for a project opened from a panel or the drawer
+      snap: function (id) {
+        homeLaptop(); homePhone(); canvas.classList.remove("dragging"); vel = 0; dragging = false;
+        rotY = Math.round(rotY / TAU) * TAU; flyK = flyFrom = flyTarget = 1; flyCb = null; nearCb = null;
+        setScreen(id); set.rotation.y = rotY; lounge.rotation.y = LOUNGE_YAW + rotY;
+        applyCamera(1); renderer.render(scene, camera);
+      },
       unfocus: function (cb) { startFly(0, function () { setScreen(null); if (faceMode) { faceMode = false; pickRig(); buildPath(); } if (cb) cb(); }); },
       // straight back to the room with no flight, for when a panel (the résumé, Get in Touch) opens over a project
       home: function () {
@@ -2670,14 +2763,14 @@ body.zoomed #scene{cursor:default}
       }
     },
     "realization-tech": {
-      // v2, built from blocks: one before and after slider; the rest is still screens, tabs, a task flow and states
+      // v2, built from blocks: one before and after slider, then the five decisions from wireframe to final
       v: 2,
       name: "Realization Tech", domain: "B2B SaaS · Desktop web app",
       lede: "Redesigning an enterprise project management portal so clients can find their way around it, see what needs them and act on it.",
       hero: { src: "img/rt-dash.jpg",
               wins: [["img/rt-home.jpg", 1331, 935, "The redesigned home: a welcome, project totals and velocity, and cards for planning, tasks, full-kits and issues, each with a button into its module."],
                      ["img/rt-dash.jpg", 1440, 1025, "The redesigned dashboard: a panel of project data widgets, and a Gantt view of every department with a Today marker."]] },
-      chips: [["7", "desktop modules redesigned"], ["200+", "desktop screens wireframed"], ["4", "ways to read one project plan"]],
+      chips: [["7", "desktop modules redesigned"], ["200+", "desktop screens wireframed"], ["4", "goals and KPIs behind every decision"]],
       facts: [["Client", "Realization Technologies"], ["Role", "UX Designer"], ["Team", "Yellow Slice: UX, UI and graphics"], ["Platform", "Desktop web"], ["Status", "Design delivered"]],
       tldr: [["Problem", "The old portal was cluttered and unclear. Clients struggled to find their way around it, used it less and leaned on support to get things done."],
              ["My role", "On the UX team, I worked on the navigation and the wireframes for seven desktop modules, from Home and the Dashboard to Planning and the Pipeline."],
@@ -2738,45 +2831,6 @@ body.zoomed #scene{cursor:default}
               pip: { wf: ["img/rt-pipe-wf.jpg", 1440, 1023, "Pipeline wireframe: a scenario name, Get feasible dates and Commit buttons, and a table of projects with their dates."],
                      now: ["img/rt-pipe.jpg", 1440, 1024, "Final Pipeline: the scenario as a Gantt chart of projects with delays in days, and a zoom control from years to days."],
                      cap: "Pipeline: wireframe and final" } }
-          ] },
-        { type: "views", label: "Planning views",
-          h: "One project plan, four ways to read it",
-          p: "Inside a project, planners switch views without losing their place, and each view answers a different question about the same plan.",
-          aria: "Views of a project plan",
-          items: [
-            { t: "Table", img: ["img/rt-v-table.jpg", 1680, 1195, "Tabular view wireframe: tasks and subtasks in rows with duration, phase, scope, predecessors and successors, and two row menus open."],
-              p: "Every task and subtask in a row, with its duration, phase, scope, predecessors and successors. Rarer actions, like duplicating a task, marking it as IMS or reporting an issue, wait in each row's menu." },
-            { t: "Gantt", img: ["img/rt-v-gantt.jpg", 1680, 1194, "Gantt view wireframe: task rows beside bars across quarters from 2023 to 2026, linked by dependency arrows, with a hover card and a zoom control."],
-              p: "The same rows, with a toggle that draws them as bars on a timeline. Arrows show what depends on what, hovering a bar shows its start and end, and the zoom runs from years to days." },
-            { t: "PERT", img: ["img/rt-v-pert.jpg", 1680, 1195, "PERT view wireframe: task nodes grouped by scope and phase, joined by dependency lines that end in a milestone."],
-              p: "Tasks as a network, grouped by scope and phase, so the chain of dependencies through to a milestone is easy to follow. A floating toolbar holds the editing tools." },
-            { t: "Workstream", img: ["img/rt-v-ws.jpg", 1680, 1195, "Workstream view wireframe: five workstreams across the months with progress, overlapping tasks, a Today line and a due date."],
-              p: "Each workstream as a lane across the months, with its progress, overlapping tasks flagged, a Today line and the due date. Tabs above switch to the project, chain and resource views." }
-          ] },
-        { type: "flow", label: "Task flow",
-          h: "Setting up a workflow, step by step",
-          p: "A task's progress report (DPR) can follow a workflow: a tree of stages, such as files, checklists and reviews, that each activity passes through. Setting one up takes the planner six steps.",
-          who: { u: "" },
-          steps: [["u", "Choose Workflow DPR", "Pick it as the DPR type when creating one."],
-                  ["u", "Add activities", "Add the task's activities by hand."],
-                  ["u", "Assign managers and predecessors", "Who runs each activity, and what must finish first."],
-                  ["u", "Assign a workflow", "Attach a workflow to the activities."],
-                  ["u", "Set stage quantities", "Enter the quantity for each stage in the workflow."],
-                  ["u", "Save or launch", "Save it for later, or launch it now."]],
-          wins: [["img/rt-f-builder.jpg", 1680, 1196, ["Workflow Builder.", "In Configuration, a workflow is drawn once: a trigger, then files and statements, checklists and reviews, branching where needed."], "Workflow Builder wireframe: name, manager, label and description fields over a tree from a trigger to files, a statement, checklists and reviews."],
-                 ["img/rt-f-proc.jpg", 1680, 1196, ["Process structure.", "Each run shows the same tree, with expected start dates on every stage, delays flagged and how many stages are complete."], "Process structure wireframe: a workflow tree with expected start dates on each stage, a delay flag and 2 of 6 stages completed."]] },
-        { type: "bento", label: "States",
-          h: "Designing for the empty, the first time and the failed",
-          p: "A planning tool spends a lot of its life half full. The wireframes cover what a screen says before there is anything in it, and what happens when something goes wrong.",
-          items: [
-            { k: "First run", span: 5, modal: true, img: ["img/rt-s-create.jpg", 1000, 901, "Create New Project modal: upload a .SL file, upload a .XLSX file using a template, or skip this step."],
-              p: "A new project starts with a choice: upload an existing plan as an .SL or .XLSX file, or skip and build it here." },
-            { k: "Empty plan", span: 7, img: ["img/rt-s-plan.jpg", 1100, 724, "Empty state wireframe: Project plan not added yet, with an Add a new Task button."],
-              p: "An empty plan says what to do first, with one button to add the first task." },
-            { k: "Empty pipeline", span: 7, img: ["img/rt-s-scen.jpg", 1100, 724, "Empty state wireframe: Scenario not selected yet, with a Create New scenario button."],
-              p: "The pipeline starts the same way: no scenario yet, and one button to create one." },
-            { k: "Upload failed", span: 5, modal: true, img: ["img/rt-s-upload.jpg", 1000, 877, "Upload a File modal: the upload failed, a table lists two errors with what caused them, and a Try Again button."],
-              p: "A failed upload lists each error and its cause, then offers Try again." }
           ] }
       ],
       outcome: {
@@ -2990,6 +3044,15 @@ body.zoomed #scene{cursor:default}
   }
   /* The "mission debrief" case page (v: 2): first screen = title, outcome line, stat chips, hero shot, fact strip, TL;DR;
      then numbered sections whose headings tell the story on their own; decisions carry the screens. */
+  // Highlights: which screens each project shows, in order, plus a few wireframes and the visual system where there are any
+  var QUICK = {
+    "augmont": { screens: ["img/aug-onb.jpg", "img/aug-pin.jpg", "img/aug-done.jpg", "img/aug-home-long.jpg", "img/aug-sip.jpg", "img/aug-pause.jpg", "img/aug-pay.jpg"], sys: "img/aug-comps.jpg" },
+    "realization-tech": { screens: ["img/rt-home.jpg", "img/rt-dash.jpg", "img/rt-plan.jpg", "img/rt-pipe.jpg", "img/rt-config.jpg"], wf: ["img/rt-home-wf.jpg", "img/rt-dash-wf.jpg"] },
+    "fedex-kyc": { screens: ["img/fdx-home.jpg", "img/fdx-consignee.jpg", "img/fdx-docsel.jpg", "img/fdx-docs.jpg", "img/fdx-decline.jpg", "img/fdx-req.jpg", "img/fdx-faq.jpg"],
+                   wf: ["img/fdx-wf-importer.jpg", "img/fdx-wf-iec.jpg", "img/fdx-wf-upload.jpg"], sys: "img/fdx-comps.jpg" },
+    "bihar-krishi": { screens: ["img/bk-home-long.jpg", "img/bk-w-today.jpg", "img/bk-w-advisory.jpg", "img/bk-w-wheat.jpg", "img/bk-s-search.jpg", "img/bk-s-detail.jpg", "img/bk-s-dbt.jpg", "img/bk-m-mandi.jpg", "img/bk-m-price.jpg", "img/bk-m-location.jpg"] }
+  };
+  var caseView = "deep"; // a case study opens on the deep dive; once someone picks Highlights, the next one opens there too
   function debriefHtml(id) {
     var c = CASES[id], p = PROJECTS[id], nextId = CASE_ORDER[(CASE_ORDER.indexOf(id) + 1) % CASE_ORDER.length];
     function li(list) { return list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join(""); }
@@ -3141,6 +3204,47 @@ body.zoomed #scene{cursor:default}
       return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-bento">' + b.items.map(function (x, k) {
         return '<figure class="dbf-tile rv s' + x.span + (x.modal ? " is-modal" : "") + '"' + d(k) + '><div class="dbf-tile-img">' + img(x.img) + '</div><figcaption><p class="dbf-card-tag">' + esc(x.k) + "</p><p>" + esc(x.p) + "</p></figcaption></figure>"; }).join("") + "</div>");
     }
+    // Highlights: the same project told mostly in screens. Before and after, the key screens, a few wireframes,
+    // the visual system and the result; each screen opens larger in the viewer.
+    function quickHtml() {
+      var Q = QUICK[id] || {}, k = 0, pics = {};
+      // every image this case study uses, by file, with its proportions and words, so Highlights reuses them as they are
+      JSON.stringify(c, function (key, v) { if (Array.isArray(v) && typeof v[0] === "string" && v[0].indexOf("img/") === 0 && !pics[v[0]]) pics[v[0]] = v; return v; });
+      function words(x) { // a short title and a line for the caption
+        if (Array.isArray(x[3])) return [x[3][0].replace(/\.$/, ""), x[3][1]];
+        if (x.length > 4) return [x[3], x[4]];
+        var t = String(x[3]), at = t.indexOf(": ");
+        if (at < 0) return ["", t];
+        var line = t.slice(at + 2);
+        return [t.slice(0, at).replace(/^Final /, "").replace(/ screen$/, ""), line.charAt(0).toUpperCase() + line.slice(1)];
+      }
+      function alt(x) { return x.length > 4 ? x[4] : Array.isArray(x[3]) ? x[3].join(" ") : x[3]; }
+      function shot(src, kind) {
+        var x = pics[src]; if (!x) return "";
+        var w = words(x), tall = x[2] / x[1] > 2.6, wide = x[1] > x[2];
+        var pic = '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" loading="lazy" alt="' + esc(alt(x)) + '">';
+        var frame = wide ? '<span class="dbf-win">' + BAR + pic + "</span>" : '<span class="hl-frame' + (tall ? " tall" : "") + (kind === "wf" ? " wf" : "") + '">' + pic + "</span>";
+        return '<figure class="hl-item rv"' + d(k++ % 4) + '><button class="hl-shot" type="button" aria-label="View larger: ' + esc(w[0] || alt(x)) + '">' + frame +
+          (tall ? '<span class="hl-scroll" aria-hidden="true">Scrolls</span>' : "") + "</button>" +
+          "<figcaption>" + (w[0] ? "<b>" + esc(w[0]) + "</b>" : "") + "<span>" + esc(w[1]) + "</span></figcaption></figure>";
+      }
+      var m = 0;
+      function part(tag, body) { m++; return '<section class="hl-sec"><h2 class="dbf-tag hl-h rv"><span>' + (m < 10 ? "0" : "") + m + "</span>" + esc(tag) + "</h2>" + body + "</section>"; }
+      var cx = c.blocks ? c.blocks.filter(function (b) { return b.type === "context"; })[0] : c.context, ba = "";
+      if (cx && cx.compare) ba = baHtml(cx.compare, ["Before", "After"], cx.compare.label || "Compare the old and new design: 0 shows the new one, 100 the old one");
+      else if (cx && cx.pair) ba = pairHtml(cx.pair);
+      var wideSet = Q.screens && pics[Q.screens[0]] && pics[Q.screens[0]][1] > pics[Q.screens[0]][2];
+      var o = c.outcome;
+      return '<div class="hl">' + tldr +
+        (ba ? part("Before and after", '<div class="hl-ba">' + ba + "</div>") : "") +
+        part("Key screens", '<div class="' + (wideSet ? "hl-wins" : "hl-phones") + '">' + Q.screens.map(function (x) { return shot(x); }).join("") + "</div>") +
+        (Q.wf ? part("From the wireframes", '<div class="hl-wf' + (pics[Q.wf[0]] && pics[Q.wf[0]][1] > pics[Q.wf[0]][2] ? " wide" : "") + '">' + Q.wf.map(function (x) { return shot(x, "wf"); }).join("") + "</div>") : "") +
+        (Q.sys ? part("Visual system", '<div class="hl-sys">' + shot(Q.sys) + "</div>") : "") +
+        part("Outcome", (o.kpi ? '<p class="dbf-kpi rv"><b>' + esc(o.kpi[0]) + "</b><span>" + esc(o.kpi[1]) + "</span></p>" : "") +
+          '<p class="dbf-p rv">' + esc(o.p) + "</p>" + (o.modules ? '<ul class="dbf-tags dbf-mods rv">' + li(o.modules) + "</ul>" : "")) +
+        '<button class="hl-more rv" type="button" data-mode="deep"><span><b>Read the deep dive</b><span>The research, the decisions and the reasoning behind each screen.</span></span><i aria-hidden="true">&rarr;</i></button>' +
+        "</div>";
+    }
     var BLOCKS = { views: viewsBlock, bento: bentoBlock, context: ctxBlock, learned: learnedBlock, process: procBlock, moves: movesBlock, persona: personaBlock, pairs: pairsBlock, flow: flowBlock, strip: stripBlock, system: systemBlock };
     var body = c.blocks ? c.blocks.map(function (b) { return BLOCKS[b.type](b); }).join("")
       : ctxBlock(c.context) + learnedBlock(c.learned) + (c.process ? procBlock(c.process) : "") + movesBlock(c.moves);
@@ -3150,9 +3254,17 @@ body.zoomed #scene{cursor:default}
       (o.context ? '<p class="dbf-p dbf-context rv">' + esc(o.context) + "</p>" : "") + (o.note ? '<p class="dbf-note">' + esc(o.note) + "</p>" : ""));
     var foot = '<div class="case-foot">' +
       '<a class="next-case dbf-next" href="#' + nextId + '"><span>Next</span><span>' + esc(CASES[nextId].name) + "</span></a></div>";
+    var deep = facts + tldr + body + out, quick = QUICK[id] ? quickHtml() : "";
+    // reading time: about 220 words a minute, plus a few seconds for each picture
+    function mins(h) { var w = (h.replace(/<[^>]+>/g, " ").match(/\S+/g) || []).length, pics = (h.match(/<img /g) || []).length; return Math.max(1, Math.round(w / 220 + pics * 4 / 60)); }
+    var q = caseView === "quick" && quick;
+    var modes = quick ? '<div class="dbf-mode" role="group" aria-label="How to read this case study" data-on="' + (q ? "quick" : "deep") + '">' +
+      '<button type="button" data-mode="deep" aria-pressed="' + !q + '"><b>Deep dive</b><span>' + mins(deep) + " min read</span></button>" +
+      '<button type="button" data-mode="quick" aria-pressed="' + !!q + '"><b>Highlights</b><span>' + mins(quick) + " min look</span></button></div>" : "";
     return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
-      '<div class="lap-content dbf" style="--pc:' + p.color + ";--pt:" + p.text + '"><div class="case-top"><a class="back" href="#work">← All work</a>' + (c.draft ? '<p class="draft-note">' + esc(c.draft) + "</p>" : "") + "</div>" +
-      facts + tldr + body + out + foot + "</div>";
+      '<div class="lap-content dbf" style="--pc:' + p.color + ";--pt:" + p.text + '"><div class="case-top"><a class="back" href="#work">← All work</a>' + modes + (c.draft ? '<p class="draft-note">' + esc(c.draft) + "</p>" : "") + "</div>" +
+      '<div class="dbf-view" data-view="deep"' + (q ? " hidden" : "") + ">" + deep + "</div>" +
+      (quick ? '<div class="dbf-view" data-view="quick"' + (q ? "" : " hidden") + ">" + quick + "</div>" : "") + foot + "</div>";
   }
   function caseHtml(id) {
     var c = CASES[id], nextId = CASE_ORDER[(CASE_ORDER.indexOf(id) + 1) % CASE_ORDER.length];
@@ -3411,8 +3523,10 @@ body.zoomed #scene{cursor:default}
   var wrap = document.getElementById("sheetWrap"), sheet = document.getElementById("sheet"), sheetBody = document.getElementById("sheetBody"), kicker = document.getElementById("sheetKicker");
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".mainnav a")), returnFocus = null;
   function setCurrent(name) { navLinks.forEach(function (a) { if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
+  var openPanel = null;
   function openSheet(name) {
     if (!PANELS[name]) return closeSheet();
+    openPanel = name;
     if (wrap.hidden) returnFocus = document.activeElement;
     kicker.textContent = PANELS[name].kicker;
     document.getElementById("sheetDl").hidden = name !== "resume";
@@ -3427,12 +3541,12 @@ body.zoomed #scene{cursor:default}
   }
   function closeSheet() {
     if (wrap.hidden) return;
-    wrap.hidden = true; sheetBody.innerHTML = ""; setCurrent(""); document.title = "Omkar Phopale";
+    wrap.hidden = true; sheetBody.innerHTML = ""; openPanel = null; setCurrent(""); document.title = "Omkar Phopale";
     if (lobby) lobby.play();
     if (returnFocus && returnFocus.focus) returnFocus.focus();
   }
 
-  /* ---------------- About me: the camera flies to his face, then this page opens over it. The words are Omkar's own. ---------------- */
+  /* ---------------- About me: coming soon, until the new page is ready. These are Omkar's own words, kept for it. ---------------- */
   var ABOUT = {
     lede: "I'm Omkar, a Product Lead with a background in UX and a curiosity for solving problems beyond the obvious. My journey hasn't always been linear, but every experience has taught me something valuable about design, people, and building better products.",
     card: [["Role", "Product Lead"], ["Background", "UX design"], ["Strengths", "Structure, people, AI"], ["Club", "Real Madrid"]],
@@ -3444,266 +3558,11 @@ body.zoomed #scene{cursor:default}
     offTags: ["Real Madrid", "Ronaldo", "Something new"],
     belief: "I believe growth isn't always about having the perfect plan. It's about staying curious, trusting the process, and moving towards one goal at a time."
   };
-  // a white home shirt with a 7 on it, drawn in pixels
-  var KIT_SVG = '<svg class="ab-kit" viewBox="-1 -1 16 16" role="img" aria-label="A white football shirt with the number 7">' +
-    '<path d="M4 0H6V1H8V0H10V1H12V2H13V3H14V6H11V14H3V6H0V3H1V2H2V1H4Z" fill="#FBF8F2" stroke="#1C1A17" stroke-width=".5" stroke-linejoin="miter"/>' +
-    '<path d="M6 1H8V2H6Z M0 5H3V6H0Z M11 5H14V6H11Z" fill="#4B2A86"/>' +
-    '<path d="M5 5H9V6H8V8H7V10H6V12H5V10H6V8H7V6H5Z" fill="#4B2A86"/></svg>';
-  // About is a penalty shoot-out, after his line "one goal at a time": every goal unlocks the next part of what he
-  // wrote, and the fifth is his belief. Goals scored stay unlocked for the rest of the visit; Skip opens everything.
-  // On phones (upright, or landscape and short) there's no game: everything is open from the start. On bigger screens
-  // the game sits on the left and the parts it unlocks fill in on the right; "Hide the game" opens everything and
-  // takes the game away for the rest of the visit, with a button to bring it back.
-  var AB_N = 5, abGoals = 0, abAll = false, abHidden = false, abFront = 0;
-  var abNoGame = window.matchMedia("(orientation: portrait) and (max-width: 820px), (max-width: 760px), (max-height: 500px)");
-  function abGameOn() { return !abHidden && !abNoGame.matches; }
-  function abTags(list) { return '<ul class="dbf-tags">' + list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
-  var AB_CHAPS = [
-    { tag: "Who I am", h: "A Product Lead with a background in UX.", body: function () { return '<p class="dbf-p">' + esc(ABOUT.lede) + "</p>"; } },
-    { tag: "How I work", h: "Bringing structure to complex problems.", body: function () {
-      return '<div class="ab-duo">' + ABOUT.work.map(function (w) { return '<div class="dbf-card"><p class="dbf-card-tag">' + esc(w[0]) + "</p><p>" + esc(w[1]) + "</p></div>"; }).join("") + "</div>";
-    } },
-    { tag: "What I value", h: "Helping people do their best work.", body: function () { return '<p class="dbf-p">' + esc(ABOUT.value) + "</p>" + abTags(ABOUT.values); } },
-    { tag: "Outside work", h: "Off the clock.", body: function () {
-      return '<div class="ab-off"><div><p class="dbf-p">' + esc(ABOUT.off) + "</p>" + abTags(ABOUT.offTags) + "</div><div>" + KIT_SVG + "</div></div>";
-    } },
-    { tag: "What I believe", h: "The last one.", body: function () { return '<blockquote><p class="ab-q">' + esc(ABOUT.belief) + "</p></blockquote>"; } }
-  ];
-  function abOpen(i) { return abAll || i < abGoals; }
-  function abChapHtml(ch, i) {
-    var open = abOpen(i), last = i === AB_N - 1;
-    return '<section class="ab-ch rv' + (open ? " open" : "") + (open && last ? " ab-belief" : "") + '" data-n="' + (i + 1) + '" id="abCh' + (i + 1) + '" aria-labelledby="abChH' + (i + 1) + '">' +
-      '<p class="ab-ch-tag"><span>Goal ' + (i + 1) + "</span>" + esc(ch.tag) + "</p>" +
-      '<h2 id="abChH' + (i + 1) + '" tabindex="-1">' + esc(ch.h) + "</h2>" +
-      '<p class="ab-ch-lock"' + (open ? " hidden" : "") + '><canvas class="pix" data-icon="lock" aria-hidden="true"></canvas>Score goal ' + (i + 1) + " to unlock</p>" +
-      '<div class="ab-ch-body"' + (open ? "" : " hidden") + ">" + ch.body() + "</div>" +
-      '<button class="ab-ch-peek" type="button" data-ab-front="' + (i + 1) + '" aria-label="Show goal ' + (i + 1) + ": " + esc(ch.tag) + '"></button></section>';
-  }
-  function abLede() {
-    return abGameOn() ? "One goal at a time. Take a penalty: every goal unlocks a little more about me." : "Who I am, how I work, and what I care about.";
-  }
-  function abHideLabel() { return abAll || abGoals >= AB_N ? "Hide the game" : "Skip the game and show me everything"; }
-  function abPlayHtml() {
-    var done = abGoals >= AB_N;
-    return '<div class="ab-play">' +
-      '<div class="ab-pitch"><canvas class="ab-pitch-c" width="192" height="104" aria-hidden="true"></canvas>' +
-      '<p class="ab-board" aria-hidden="true"><span>Goals</span><b id="abGoals">' + abGoals + "</b><i>" + (done ? "Full time" : "/ " + AB_N) + "</i></p>" +
-      '<p class="ab-flash" aria-hidden="true"></p></div>' +
-      '<div class="ab-ctrl"><button class="ab-shoot" type="button">' + (done ? "Keep shooting" : "Shoot") + "</button>" +
-      '<p class="ab-say" role="status">' + (done ? "Full time. Everything's unlocked." : abAll ? "Everything's unlocked. The goal's still open if you want a shot." : "Shoot when the yellow marker is away from the keeper.") + "</p></div>" +
-      '<button class="ab-hide" type="button">' + abHideLabel() + "</button></div>";
-  }
-  var AB_REPLAY = '<p class="ab-replay"><button class="ab-replay-b" type="button">Bring back the penalty game</button></p>';
-  function aboutHtml() {
-    var on = abGameOn();
-    if (!on) abAll = true;
-    var hero = '<header class="lap-hero dbf-hero ab-hero' + (on ? " game" : "") + '" style="--pc:#4B2A86;--pt:#F2EDE3">' +
-      '<div class="lap-hero-top"><span class="lap-kicker">About me</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>' +
-      '<div class="dbf-hero-main"><div class="dbf-hero-text">' +
-      '<h1 class="case-title" id="sheetTitle" tabindex="-1">A little about me.</h1>' +
-      '<p class="case-lede ab-lede">' + abLede() + "</p></div>" +
-      '<dl class="ab-card" aria-label="In short"><p class="ab-card-h" aria-hidden="true"><span>Player card</span><span>P1</span></p>' +
-      ABOUT.card.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl></div></header>";
-    var chaps = '<div class="ab-arena' + (on ? "" : " solo") + '">' + (on ? abPlayHtml() : "") +
-      '<div class="ab-side">' + (abHidden && !abNoGame.matches ? AB_REPLAY : "") +
-      '<div class="ab-chaps">' + AB_CHAPS.map(abChapHtml).join("") + "</div></div></div>";
-    var foot = '<div class="case-foot ab-foot"><ul class="links"><li><a href="https://www.linkedin.com/in/omkar-phopale-op/">LinkedIn ↗</a></li><li><a href="https://www.behance.net/omkarphopale">Behance ↗</a></li></ul>' +
-      '<a class="next-case dbf-next" href="#resume"><span>Next</span><span>My résumé</span></a></div>';
-    return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
-      '<div class="lap-content dbf" style="--pc:#4B2A86;--pt:#F2EDE3">' + chaps + foot + "</div>";
-  }
-  function abUnlock(i, quiet) {
-    var el = lapScreen.querySelector('.ab-ch[data-n="' + (i + 1) + '"]'); if (!el || el.classList.contains("open")) return;
-    el.classList.add("open"); if (i === AB_N - 1) el.classList.add("ab-belief");
-    if (quiet) el.classList.add("quiet"); else setTimeout(function () { el.classList.add("quiet"); }, reduce ? 0 : 900);
-    el.querySelector(".ab-ch-lock").hidden = true; el.querySelector(".ab-ch-body").hidden = false;
-  }
-  // While the game is on, the unlocked parts stack like dealt cards: the front one (the newest goal, unless someone
-  // picked another) shows in full, and the ones under it are tucked so only their goal and title show.
-  function abStack() {
-    var arena = lapScreen.querySelector(".ab-arena"); if (!arena) return;
-    var on = !arena.classList.contains("solo"), list = arena.querySelector(".ab-chaps");
-    var front = abFront || (abAll ? AB_N : abGoals);
-    list.classList.toggle("stack", on);
-    [].forEach.call(list.querySelectorAll(".ab-ch"), function (el) {
-      el.classList.toggle("tuck", on && el.classList.contains("open") && +el.getAttribute("data-n") !== front);
-    });
-  }
-  function abBringFront(n) {
-    abFront = +n; abStack();
-    var h = document.getElementById("abChH" + n); if (h) h.focus({ preventScroll: true });
-  }
-  // Puts the open About page in step with the state: game or no game, everything open when there's no game,
-  // the "bring it back" button only after someone hid it. Runs on Hide, on Bring back, and when the screen
-  // crosses into or out of the phone layout.
-  function abSync() {
-    var arena = lapScreen.querySelector(".ab-arena"); if (!arena) return;
-    var on = abGameOn(), play = arena.querySelector(".ab-play"), side = arena.querySelector(".ab-side");
-    if (!on) { abAll = true; for (var i = 0; i < AB_N; i++) abUnlock(i, true); }
-    if (!on && play) play.remove();
-    if (on && !play) { arena.insertAdjacentHTML("afterbegin", abPlayHtml()); abGame(); }
-    arena.classList.toggle("solo", !on);
-    var hero = lapScreen.querySelector(".ab-hero"); if (hero) hero.classList.toggle("game", on);
-    var rep = side.querySelector(".ab-replay"), wantRep = abHidden && !abNoGame.matches;
-    if (wantRep && !rep) side.insertAdjacentHTML("afterbegin", AB_REPLAY);
-    if (!wantRep && rep) rep.remove();
-    var lede = lapScreen.querySelector(".ab-lede"); if (lede) lede.textContent = abLede();
-    abStack();
-  }
-  function abHide() {
-    abHidden = true; abSync();
-    var b = lapScreen.querySelector(".ab-replay-b"); if (b) b.focus({ preventScroll: true });
-  }
-  function abBringBack() {
-    abHidden = false; abSync();
-    var b = lapScreen.querySelector(".ab-shoot"); if (b) b.focus({ preventScroll: true });
-  }
-  if (abNoGame.addEventListener) abNoGame.addEventListener("change", abSync); else if (abNoGame.addListener) abNoGame.addListener(abSync);
-
-  // Scroll a chapter to the top of the screen. Measured with offsetTop, which ignores the reveal's translateY:
-  // scrollIntoView would aim at the shifted box and leave the card tucked under the top bar once it settles.
-  function abGoTo(n) {
-    var el = document.getElementById("abCh" + n); if (!el) return;
-    var y = 0, o = el;
-    while (o && o !== lapScreen) { y += o.offsetTop; o = o.offsetParent; }
-    el.classList.add("in");
-    if (o === lapScreen) lapScreen.scrollTo({ top: Math.max(0, y - 20), behavior: reduce ? "auto" : "smooth" });
-    else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  }
-
-  // The pitch: a 192 x 104 pixel canvas, seen from behind the penalty spot. A yellow marker sweeps across the goal
-  // and the keeper sways; a shot goes where the marker is, and the keeper saves it if it's within his reach.
-  // After two saves in a row he slips the wrong way, so nobody stays stuck.
-  var abShootNow = null;
-  function abGame() {
-    var c = lapScreen.querySelector(".ab-pitch-c"); abShootNow = null; if (!c) return;
-    var g = c.getContext("2d"), W = 192, H = 104;
-    var pitch = c.parentNode, flash = pitch.querySelector(".ab-flash"), board = pitch.querySelector("#abGoals"), boardOf = board.nextSibling;
-    var say = lapScreen.querySelector(".ab-say"), btn = lapScreen.querySelector(".ab-shoot");
-    var seed = 7; function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-    var CROWD = ["#F2EDE3", "#C8B6F4", "#E9CD8C", "#8C5B3E", "#B98060", "#A58BEA", "#3A281D"];
-    var crowd = [];
-    for (var y = 3; y < 25; y += 3) for (var x = 1; x < W - 1; x += 3) if (r() < 0.82) crowd.push([x + (r() < 0.5 ? 0 : 1), y, CROWD[(r() * CROWD.length) | 0], r()]);
-    var GX0 = 56, GX1 = 136, GY = 34, LINE = 70, SX = 96, SY = 92;
-    var T = 0, last = performance.now(), phase = "aim", t0 = 0, mx = SX, kx = SX, shot = null, cheer = 0, conf = [], savedRun = 0;
-    function px(x, y, w, h, col) { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), w, h); }
-    var BALL = { 6: [".xxxx.", "xx.xxx", "x...xx", "xx.xxx", "xxxxxx", ".xxxx."], 5: [".xxx.", "xx.xx", "x..xx", "xxxxx", ".xxx."], 4: [".xx.", "x.xx", "xxxx", ".xx."] };
-    function ball(x, y, s) {
-      var P = BALL[s], o = s / 2;
-      for (var j = 0; j < s; j++) for (var i = 0; i < s; i++) { var ch = P[j].charAt(i); if (ch !== ".") px(x - o + i, y - o + j, 1, 1, ch === "x" ? "#F7F4EE" : "#1C1A17"); else if ((i > 0 && i < s - 1) || (j > 0 && j < s - 1)) px(x - o + i, y - o + j, 1, 1, "#1C1A17"); }
-    }
-    function keeper(x, up) {
-      var SH = "#F28C28", GL = "#F7F4EE";
-      px(x - 3, 64, 2, 6, "#1C1A17"); px(x + 1, 64, 2, 6, "#1C1A17");          // legs
-      px(x - 4, 60, 8, 4, "#1C1A17");                                          // shorts
-      px(x - 5, 51, 10, 9, SH);                                                // shirt
-      px(x - 3, 44, 6, 7, "#B98060"); px(x - 3, 44, 6, 2, "#2A1D16");          // head, hair
-      if (up) { px(x - 7, 42, 2, 10, SH); px(x + 5, 42, 2, 10, SH); px(x - 7, 39, 2, 3, GL); px(x + 5, 39, 2, 3, GL); }
-      else { px(x - 7, 52, 2, 6, SH); px(x + 5, 52, 2, 6, SH); px(x - 7, 58, 2, 2, GL); px(x + 5, 58, 2, 2, GL); }
-    }
-    function draw() {
-      px(0, 0, W, 27, "#221B2C");                                              // the stand
-      var jump = cheer > 0 ? 1 : 0;
-      crowd.forEach(function (p) { px(p[0], p[1] - (jump && (p[3] * 10 | 0) % 2 === Math.floor(T * 8) % 2 ? 1 : 0), 2, 2, p[2]); });
-      for (var b = 0; b < W; b += 16) px(b, 26, 16, 4, (b / 16) % 2 ? "#4B2A86" : "#5E3FB0"); // advertising boards
-      for (var s = 30; s < H; s += 8) px(0, s, W, 8, ((s - 30) / 8) % 2 ? "#357A4A" : "#3B8452"); // mown stripes
-      px(GX0 + 2, GY + 2, GX1 - GX0 - 3, LINE - GY - 2, "#2C6340");            // the net's shade
-      for (var nx = GX0 + 4; nx < GX1; nx += 4) px(nx, GY + 2, 1, LINE - GY - 2, "rgba(242,237,227,.28)");
-      for (var ny = GY + 5; ny < LINE; ny += 4) px(GX0 + 2, ny, GX1 - GX0 - 3, 1, "rgba(242,237,227,.28)");
-      if (shot && !shot.saved && phase === "goal") ball(shot.x, shot.y, 4);    // in the net, behind the posts
-      px(0, LINE, W, 1, "#EDE8DD");                                            // goal line
-      px(28, LINE, 1, 16, "#EDE8DD"); px(163, LINE, 1, 16, "#EDE8DD"); px(28, 85, 136, 1, "#EDE8DD"); // the box
-      px(SX - 1, SY + 4, 3, 1, "#EDE8DD");                                     // penalty spot
-      px(GX0, GY, 2, LINE - GY + 1, "#F7F4EE"); px(GX1 - 1, GY, 2, LINE - GY + 1, "#F7F4EE"); px(GX0, GY, GX1 - GX0 + 1, 2, "#F7F4EE");
-      keeper(kx, phase !== "aim");
-      if (phase === "aim") {
-        for (var k = 0.12; k < 0.9; k += 0.12) px(SX + (mx - SX) * k, SY + (52 - SY) * k, 1, 1, "rgba(255,210,63,.6)"); // dotted aim line
-        var X = Math.round(mx);
-        px(X - 4, 48, 3, 1, "#FFD23F"); px(X + 2, 48, 3, 1, "#FFD23F"); px(X - 4, 56, 3, 1, "#FFD23F"); px(X + 2, 56, 3, 1, "#FFD23F");
-        px(X - 4, 49, 1, 2, "#FFD23F"); px(X + 4, 49, 1, 2, "#FFD23F"); px(X - 4, 54, 1, 2, "#FFD23F"); px(X + 4, 54, 1, 2, "#FFD23F");
-        ball(SX, SY, 6);
-      } else if (shot && (phase === "flight" || phase === "saved")) ball(shot.x, shot.y, shot.s);
-      conf.forEach(function (p) { px(p.x, p.y, 2, 2, p.c); });
-    }
-    function say1(html) { say.innerHTML = html; }
-    function pop(text, cls) {
-      flash.textContent = text; flash.className = "ab-flash"; void flash.offsetWidth; flash.className = "ab-flash on" + (cls ? " " + cls : "");
-    }
-    function scored() {
-      abGoals++; board.textContent = abGoals;
-      var n = abGoals;
-      if (n <= AB_N && abAll && n < AB_N) { pop("GOAL!"); cheer = 1.2; say1("Goal! That's " + n + "."); }
-      else if (n <= AB_N) {
-        abUnlock(n - 1); abFront = n; abStack();
-        if (n === AB_N) {
-          boardOf.textContent = "Full time"; btn.textContent = "Keep shooting";
-          var hb = lapScreen.querySelector(".ab-hide"); if (hb) hb.textContent = abHideLabel();
-          pop("SUIIII!", "big"); cheer = 2.6;
-          if (!reduce) for (var q = 0; q < 90; q++) conf.push({ x: r() * W, y: -r() * 40, vx: (r() - 0.5) * 30, vy: 20 + r() * 40, c: ["#F7F4EE", "#FFD23F", "#C8B6F4", "#E9CD8C"][q % 4] });
-          say1("Five goals! That's everything. <button type=\"button\" data-ab-go=\"" + n + "\">Read the last one</button>");
-        } else {
-          pop("GOAL!"); cheer = 1.2;
-          say1("Goal! You unlocked <b>" + esc(AB_CHAPS[n - 1].tag) + "</b>. <button type=\"button\" data-ab-go=\"" + n + "\">Read it</button>");
-        }
-      } else { pop("GOAL!"); cheer = 1.2; say1("Goal number " + n + ". You're just showing off now."); }
-    }
-    function shoot() {
-      if (phase !== "aim") return;
-      var tx = mx, ty = 44 + r() * 16, slip = savedRun >= 2, d = tx - kx;
-      var saved = !slip && Math.abs(d) < 13;
-      shot = { tx: tx, ty: ty, saved: saved, k0: kx, k1: slip ? kx - (d >= 0 ? 12 : -12) : kx + Math.max(-12, Math.min(12, d)), x: SX, y: SY, s: 6 };
-      if (saved) { shot.tx = Math.max(shot.k1 - 6, Math.min(shot.k1 + 6, tx)); shot.ty = Math.max(46, ty); }
-      phase = "flight"; t0 = T;
-    }
-    abShootNow = shoot;
-    function update(dt) {
-      T += dt;
-      if (phase === "aim") {
-        var p = (T * (reduce ? 0.35 : 0.7)) % 2, v = p < 1 ? p : 2 - p;
-        mx = GX0 + 5 + v * (GX1 - GX0 - 10);
-        kx = SX + Math.sin(T * 1.6) * 18;
-      } else if (phase === "flight") {
-        var k = Math.min(1, (T - t0) / (reduce ? 0.12 : 0.45)), e = 1 - Math.pow(1 - k, 2);
-        shot.x = SX + (shot.tx - SX) * e; shot.y = SY + (shot.ty - SY) * e - Math.sin(Math.PI * k) * 6; shot.s = k < 0.4 ? 6 : k < 0.75 ? 5 : 4;
-        kx = shot.k0 + (shot.k1 - shot.k0) * Math.min(1, k * 1.8);
-        if (k >= 1) {
-          t0 = T;
-          if (shot.saved) { phase = "saved"; savedRun++; pop("SAVED!", "saved"); say1(savedRun >= 2 ? "Saved again! He's getting tired. Go on, one more." : "Saved! Wait for the marker to get away from him."); }
-          else { phase = "goal"; savedRun = 0; if (!reduce) { pitch.classList.remove("shake"); void pitch.offsetWidth; pitch.classList.add("shake"); } scored(); }
-        }
-      } else {
-        var w = T - t0;
-        if (phase === "goal") shot.y = Math.min(LINE - 3, shot.ty + w * 40);
-        if (phase === "saved") { shot.y = Math.min(SY - 8, shot.ty + w * 70); shot.s = 5; }
-        if (w > (abGoals === AB_N && phase === "goal" ? 2.4 : 1.3)) { phase = "aim"; shot = null; }
-      }
-      if (cheer > 0) cheer -= dt;
-      conf = conf.filter(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 30 * dt; return p.y < H; });
-    }
-    function frame(now) {
-      if (!c.isConnected) { if (abShootNow === shoot) abShootNow = null; return; }
-      update(Math.min(0.1, (now - last) / 1000)); last = now;
-      draw();
-      requestAnimationFrame(frame);
-    }
-    draw(); requestAnimationFrame(frame);
-  }
-
   /* ---------------- the laptop view: the camera dives into Omkar's screen, then the project opens ---------------- */
   var lap = document.getElementById("lapview"), lapScreen = document.getElementById("lapScreen");
   var current = null, busy = false;
-  // the About shoot-out's buttons: Shoot (or a tap on the pitch), Skip, and "Read it" after a goal
-  lapScreen.addEventListener("click", function (e) {
-    if (!e.target.closest) return;
-    if (e.target.closest(".ab-shoot, .ab-pitch-c")) { if (abShootNow) abShootNow(); return; }
-    if (e.target.closest(".ab-hide")) { abHide(); return; }
-    if (e.target.closest(".ab-replay-b")) { abBringBack(); return; }
-    var fr = e.target.closest("[data-ab-front]");
-    if (fr) { abBringFront(fr.getAttribute("data-ab-front")); return; }
-    var go = e.target.closest("[data-ab-go]");
-    if (go) { abFront = +go.getAttribute("data-ab-go"); abStack(); abGoTo(abFront); }
-  });
   function fillLaptop(id) {
+    if (typeof lbClose === "function") lbClose();
     lapScreen.innerHTML = CASES[id].v === 2 ? debriefHtml(id) : caseHeroHtml(id) + caseBodyHtml(id);
     lap.style.setProperty("--pc", PROJECTS[id].color);
     iconCanvases(lapScreen);
@@ -3714,15 +3573,14 @@ body.zoomed #scene{cursor:default}
     lapEffects();
     countChips();
   }
+  // About me is "Coming soon" for now (READY.about is false), so this placeholder only shows if that's switched on
   function fillAbout() {
-    lapScreen.innerHTML = aboutHtml();
+    lapScreen.innerHTML = '<header class="lap-hero dbf-hero" style="--pc:#4B2A86;--pt:#F2EDE3">' +
+      '<div class="lap-hero-top"><span class="lap-kicker">About me</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>' +
+      '<h1 class="case-title" id="sheetTitle" tabindex="-1">A little about me.</h1><p class="case-lede">Coming soon.</p></header>';
     lap.style.setProperty("--pc", "#4B2A86");
     lapScreen.scrollTop = 0;
     document.title = "About me, Omkar Phopale";
-    iconCanvases(lapScreen);
-    abStack();
-    lapEffects();
-    abGame();
   }
   // the debrief page's progress bar fills in steps as you read, like an XP bar
   function lapProgress() {
@@ -3771,6 +3629,23 @@ body.zoomed #scene{cursor:default}
     });
   }
   function lapNudge() { if (!lapTick) { lapTick = true; requestAnimationFrame(lapMove); } }
+  // back to top, for a case study page and for a panel like the résumé: it shows after about a screen and a half
+  function backToTop(scroller, btn) {
+    var on = false;
+    function check() {
+      var want = scroller.scrollTop > scroller.clientHeight * 1.5;
+      if (want !== on) { on = want; btn.classList.toggle("on", on); }
+    }
+    scroller.addEventListener("scroll", check, { passive: true });
+    btn.addEventListener("click", function () {
+      var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scroller.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+      // the button hides as the page rises, so keyboard focus goes to the page title rather than being lost
+      var t = scroller.querySelector("#sheetTitle"); if (t) t.focus({ preventScroll: true });
+    });
+  }
+  backToTop(lapScreen, document.getElementById("lapTop"));
+  backToTop(sheet, document.getElementById("sheetTop"));
   lapScreen.addEventListener("scroll", lapNudge, { passive: true });
   window.addEventListener("resize", lapNudge);
   // the dots under a row of move cards follow the card in view (scroll events don't bubble, so listen while capturing)
@@ -3787,6 +3662,58 @@ body.zoomed #scene{cursor:default}
     tabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on); });
   }
   lapScreen.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".dbf-views-tabs [role=tab]"); if (t) pickView(t); });
+  // Deep dive or Highlights
+  lapScreen.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-mode]"); if (!b) return;
+    var mode = b.getAttribute("data-mode"), sw = lapScreen.querySelector(".dbf-mode"); if (!sw) return;
+    var was = sw.getAttribute("data-on");
+    caseView = mode;
+    sw.setAttribute("data-on", mode);
+    [].forEach.call(sw.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-mode") === mode ? "true" : "false"); });
+    [].forEach.call(lapScreen.querySelectorAll(".dbf-view"), function (v) { v.hidden = v.getAttribute("data-view") !== mode; });
+    if (was === mode && !b.closest(".hl")) return;
+    // start the chosen view from its top: the switch stays in view, just under the top bar
+    var top = sw.parentNode.getBoundingClientRect().top - lapScreen.getBoundingClientRect().top + lapScreen.scrollTop - 12;
+    if (lapScreen.scrollTop > top) lapScreen.scrollTo({ top: top, behavior: "auto" });
+    if (b.closest(".hl")) sw.querySelector('[data-mode="deep"]').focus({ preventScroll: true });
+    lapEffects();
+  });
+  // the screen viewer: a screen from Highlights, as large as it fits; long screens scroll, the arrows step through the rest
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbCount = document.getElementById("lbCount"),
+      lbList = [], lbAt = 0, lbBack = null;
+  function lbShow(i) {
+    lbAt = (i + lbList.length) % lbList.length;
+    var f = lbList[lbAt], im = f.querySelector("img"), cap = f.querySelector("figcaption");
+    lbImg.src = im.getAttribute("src"); lbImg.alt = im.alt; lbImg.width = im.width; lbImg.height = im.height;
+    lb.classList.toggle("wide", im.naturalWidth ? im.naturalWidth > im.naturalHeight : +im.getAttribute("width") > +im.getAttribute("height"));
+    lbCap.innerHTML = cap ? cap.innerHTML : "";
+    lbCount.textContent = (lbAt + 1) + " / " + lbList.length;
+    document.getElementById("lbStage").scrollTop = 0;
+  }
+  function lbOpen(fig) {
+    var view = fig.closest(".hl"); lbList = [].slice.call(view.querySelectorAll(".hl-item"));
+    lbBack = document.activeElement; lb.hidden = false; lbShow(lbList.indexOf(fig));
+    requestAnimationFrame(function () { lb.classList.add("on"); });
+    lb.querySelector(".lb-x").focus({ preventScroll: true });
+  }
+  function lbClose() {
+    if (lb.hidden) return;
+    lb.classList.remove("on"); lb.hidden = true; lbImg.removeAttribute("src");
+    if (lbBack && lbBack.focus) lbBack.focus({ preventScroll: true });
+  }
+  lapScreen.addEventListener("click", function (e) { var s = e.target.closest && e.target.closest(".hl-shot"); if (s) lbOpen(s.closest(".hl-item")); });
+  lb.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-lb]"); if (a) { var w = a.getAttribute("data-lb"); if (w === "close") lbClose(); else lbShow(lbAt + (w === "next" ? 1 : -1)); return; }
+    if (e.target === lb || e.target.id === "lbStage") lbClose();
+  });
+  lb.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); lbShow(lbAt + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); lbShow(lbAt - 1); }
+    else if (e.key === "Tab") { // keep focus on the viewer's three buttons
+      var f = [].slice.call(lb.querySelectorAll("button")), i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
   lapScreen.addEventListener("keydown", function (e) {
     var t = e.target; if (!t.matches || !t.matches(".dbf-views-tabs [role=tab]")) return;
     var tabs = [].slice.call(t.parentNode.children), i = tabs.indexOf(t), j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -3830,16 +3757,22 @@ body.zoomed #scene{cursor:default}
   }
   // A pixel-exact copy of the laptop screen, laid over the 3D screen, so the page can dissolve out of it.
   function openProject(id) {
-    if (!wrap.hidden) { wrap.hidden = true; sheetBody.innerHTML = ""; }
+    // from a panel (the résumé, Get in Touch) the project opens straight away; the camera flight is only for the room
+    var direct = !wrap.hidden;
+    if (direct) { wrap.hidden = true; sheetBody.innerHTML = ""; openPanel = null; }
     setCurrent("work");
     if (current === "about") { if (!busy) closeProject(function () { openProject(id); }); return; } // from his face back out, then into the screen
-    if (current && !lap.hidden) { current = id; fillLaptop(id); if (lobby) lobby.swap(id); return; }
+    if (current && !lap.hidden) { // page to page: a straight swap, landing on the new page's title
+      current = id; fillLaptop(id); if (lobby) lobby.swap(id);
+      var t = document.getElementById("sheetTitle"); if (t) t.focus({ preventScroll: true });
+      return;
+    }
     if (busy) return;
-    zoomIn(id, function () { fillLaptop(id); }, function (arrive) { lobby.focus(id, arrive); });
+    zoomIn(id, function () { fillLaptop(id); }, function (arrive) { if (direct) { lobby.snap(id); arrive(); } else lobby.focus(id, arrive); });
   }
   // About me: the camera flies to his face instead of his screen, and the page opens from there
   function openAbout() {
-    if (!wrap.hidden) { wrap.hidden = true; sheetBody.innerHTML = ""; }
+    if (!wrap.hidden) { wrap.hidden = true; sheetBody.innerHTML = ""; openPanel = null; }
     setCurrent("about");
     if (current === "about" || busy) return;
     zoomIn("about", fillAbout, function (arrive) { lobby.face(arrive); });
@@ -3908,6 +3841,83 @@ body.zoomed #scene{cursor:default}
     if (!current && wrap.hidden) setCurrent("");
     spotTimers.push(setTimeout(function () { b.classList.remove("spot-end"); }, 450));
   }
+  /* ---------------- My Work drawer ---------------- */
+  var drawerWrap = document.getElementById("drawerWrap"), drawerEl = document.getElementById("drawer"), drawerList = document.getElementById("drawerList"),
+      drawerOn = false, drawerBack = null, drawerTimer = 0, drawerPhone = matchMedia("(orientation: portrait) and (max-width: 820px)");
+  function drawerCards() {
+    var open = lockOpen();
+    drawerList.innerHTML = spotCards.map(function (c, i) {
+      var id = c.getAttribute("data-project"), P = PROJECTS[id], here = id === current,
+          txt = function (sel) { var n = c.querySelector(sel); return n ? n.textContent : ""; };
+      return '<a class="dcard' + (here ? " here" : "") + (open && P.peek ? "" : " nopeek") + '" href="#' + id + '" data-project="' + id + '" style="' + c.getAttribute("style") + ";--i:" + i + '"' + (here ? ' aria-current="page"' : "") + ">" +
+        '<span class="card-art"><canvas class="pix" data-icon="' + P.icon + '" aria-hidden="true"></canvas></span>' +
+        '<span class="dcard-text"><span class="dcard-tag">' + txt(".card-tag") + '</span><span class="dcard-title">' + txt(".card-title") + "</span>" +
+        '<span class="dcard-line">' + txt(".card-line") + "</span></span>" +
+        (open && P.peek ? '<span class="dcard-peek' + (P.wide ? " wide" : "") + '"><img src="' + P.peek + '" alt="" loading="lazy" decoding="async"></span>' : "") +
+        (here ? '<span class="dcard-state">You\u2019re here</span>' : !open ? '<span class="dcard-state">Locked</span>' : "") + "</a>";
+    }).join("");
+    iconCanvases(drawerList);
+  }
+  function openDrawer() {
+    if (drawerOn) return;
+    drawerOn = true; clearTimeout(drawerTimer);
+    drawerBack = document.activeElement;
+    drawerCards();
+    drawerWrap.hidden = false; void drawerWrap.offsetWidth; drawerWrap.classList.add("on");
+    setCurrent("work");
+    document.getElementById("drawerTitle").focus({ preventScroll: true });
+  }
+  function closeDrawer(keepFocus) {
+    if (!drawerOn) return;
+    drawerOn = false;
+    drawerWrap.classList.remove("on");
+    drawerEl.style.transform = "";
+    setCurrent(openPanel || (current ? "work" : ""));
+    clearTimeout(drawerTimer);
+    drawerTimer = setTimeout(function () { drawerWrap.hidden = true; drawerList.innerHTML = ""; }, reduce ? 0 : 500);
+    if (!keepFocus && drawerBack && drawerBack.focus) drawerBack.focus({ preventScroll: true });
+  }
+  drawerWrap.addEventListener("click", function (e) {
+    if (e.target.closest("[data-drawer-close]")) { closeDrawer(); return; }
+    var card = e.target.closest(".dcard");
+    if (card && card.classList.contains("here")) { e.preventDefault(); closeDrawer(); } // already on it: just close
+  });
+  // the icon plays while a card is pointed at, as it does in the room
+  drawerList.addEventListener("pointerover", function (e) { var c = e.target.closest(".dcard"); if (c) animateIcon(c); });
+  drawerList.addEventListener("pointerout", function (e) { var c = e.target.closest(".dcard"); if (c && !c.contains(e.relatedTarget)) stopIcon(c); });
+  drawerWrap.addEventListener("keydown", function (e) {
+    var cards = [].slice.call(drawerList.querySelectorAll(".dcard")), i = cards.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      var j = i < 0 ? (e.key === "ArrowDown" ? 0 : cards.length - 1) : (i + (e.key === "ArrowDown" ? 1 : -1) + cards.length) % cards.length;
+      cards[j].focus();
+      return;
+    }
+    if (e.key !== "Tab") return; // keep Tab inside the drawer while it's open
+    var f = [].slice.call(drawerEl.querySelectorAll("a[href], button, [tabindex='-1']#drawerTitle")).filter(function (n) { return n.offsetParent !== null; });
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === document.getElementById("drawerTitle"))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  // on a phone, drag the sheet down by its handle (or its header) to put it away
+  var dragY = null, dragDy = 0;
+  drawerEl.addEventListener("pointerdown", function (e) {
+    if (!drawerPhone.matches || e.target.closest("a, button") || !e.target.closest(".drawer-grip, .drawer-head")) return;
+    dragY = e.clientY; dragDy = 0; drawerEl.classList.add("drag");
+    try { drawerEl.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  drawerEl.addEventListener("pointermove", function (e) {
+    if (dragY === null) return;
+    dragDy = Math.max(0, e.clientY - dragY); drawerEl.style.transform = "translateY(" + dragDy + "px)";
+  });
+  function endDrag() {
+    if (dragY === null) return;
+    dragY = null; drawerEl.classList.remove("drag");
+    if (dragDy > 80) closeDrawer(); else drawerEl.style.transform = "";
+  }
+  drawerEl.addEventListener("pointerup", endDrag);
+  drawerEl.addEventListener("pointercancel", endDrag);
+
   function spotWork() {
     var b = document.body;
     spotTimers.forEach(clearTimeout); spotTimers = [];
@@ -3932,11 +3942,19 @@ body.zoomed #scene{cursor:default}
 
   // The shared version: projects open as usual (the camera dives into his screen). A section not listed in READY
   // gets a "Coming soon" and a salute instead. Set COMING_SOON to false to open every panel.
-  var COMING_SOON = true, READY = { resume: true, about: true, contact: true }, bubbleTimer = 0;
+  var COMING_SOON = true, READY = { resume: true, about: false, contact: true }, bubbleTimer = 0;
   function comingSoon(name) {
     document.getElementById("bubbleSub").textContent = PANELS[name] ? PANELS[name].kicker : "";
     if (lobby) { lobby.salute(); return; }
     var b = document.getElementById("bubble"); b.classList.add("on"); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function () { b.classList.remove("on"); }, 2600);
+  }
+  // On a page (a case study or a panel) the visitor stays put: a small "Coming soon" note pops up at the bottom instead
+  function soonToast(name) {
+    var b = document.getElementById("bubble");
+    document.getElementById("bubbleSub").textContent = PANELS[name] ? PANELS[name].kicker : "";
+    b.classList.remove("on"); b.classList.add("toast"); void b.offsetWidth; b.classList.add("on");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { b.classList.remove("on"); bubbleTimer = setTimeout(function () { b.classList.remove("toast"); }, 320); }, 2400);
   }
   /* ---------------- the password step ----------------
      Case studies open only after the visitor enters the password Omkar shares with them. This is a light gate for a
@@ -3996,20 +4014,32 @@ body.zoomed #scene{cursor:default}
 
   function route() {
     var name = decodeURIComponent(location.hash.slice(1));
+    if (drawerOn && name !== "work") closeDrawer(true);
     if (CASES[name] && !lockOpen()) {
-      try { history.replaceState(null, "", "#lobby"); } catch (e) {}
+      try { history.replaceState(null, "", "#" + (current || openPanel || "lobby")); } catch (e) {}
       askPassword(name);
       return;
     }
     if (CASES[name]) { openProject(name); return; }
-    if (name === "about") { closeSheet(); if (current && current !== "about") closeProject(openAbout); else openAbout(); return; }
-    if (name === "work") { // back to the lobby (flying out of a project first), then light up the cards
+    if (name === "about" && READY.about) { closeSheet(); if (current && current !== "about") closeProject(openAbout); else openAbout(); return; }
+    if (name === "work") {
+      // on a page: the drawer opens (or closes) over it and the address stays the page's
+      if (current || openPanel) {
+        try { history.replaceState(null, "", "#" + (current || openPanel)); } catch (e) {}
+        if (drawerOn) closeDrawer(); else openDrawer();
+        return;
+      }
+      // in the room: light up the cards
       try { history.replaceState(null, "", "#lobby"); } catch (e) {}
-      closeSheet();
-      if (current) closeProject(spotWork); else spotWork();
+      spotWork();
       return;
     }
     if (COMING_SOON && name && name !== "lobby" && !READY[name]) {
+      if (current || openPanel) { // on a page: stay there, keep its address, and say it's coming
+        try { history.replaceState(null, "", "#" + (current || openPanel)); } catch (e) {}
+        soonToast(name);
+        return;
+      }
       try { history.replaceState(null, "", "#lobby"); } catch (e) {}
       closeSheet(); // the résumé may be open; the salute happens in the lobby
       // from inside a project (say "All work"), fly back out to the lobby first, then salute
@@ -4074,6 +4104,8 @@ body.zoomed #scene{cursor:default}
     if (e.key !== "Escape") return;
     if (!lockWrap.hidden) { closeLock(); return; }
     if (!playWrap.hidden) { if (!leave.hidden) showGames(); else closePlayground(); return; }
+    if (!lb.hidden) { lbClose(); return; }
+    if (drawerOn) { closeDrawer(); return; }
     if (!wrap.hidden || current) location.hash = "lobby";
   });
   route();
