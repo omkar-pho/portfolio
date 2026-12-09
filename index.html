@@ -554,6 +554,8 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .dbf-mode button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer;transition:color .25s}
 .dbf-mode button b{font-size:15px;font-weight:600;line-height:1.15}
 .dbf-mode button span{font-family:var(--pixel);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);transition:color .25s}
+/* the minutes in a plain face: pixel numerals are hard to read this small */
+.dbf-mode button span i{font:700 12.5px/1 var(--num);font-style:normal;letter-spacing:0;font-variant-numeric:tabular-nums}
 .dbf-mode button[aria-pressed="true"]{color:var(--paper)}
 .dbf-mode button[aria-pressed="true"] span{color:rgba(242,237,227,.72)}
 .dbf-mode button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -3436,8 +3438,8 @@ body.zoomed #scene{cursor:default}
     function mins(h) { var w = (h.replace(/<[^>]+>/g, " ").match(/\S+/g) || []).length, pics = (h.match(/<img /g) || []).length; return Math.max(1, Math.round(w / 220 + pics * 4 / 60)); }
     var q = caseView === "quick" && quick;
     var modes = quick ? '<div class="dbf-mode" role="group" aria-label="How to read this case study" data-on="' + (q ? "quick" : "deep") + '">' +
-      '<button type="button" data-mode="deep" aria-pressed="' + !q + '"><b>Deep dive</b><span>' + mins(deep) + " min read</span></button>" +
-      '<button type="button" data-mode="quick" aria-pressed="' + !!q + '"><b>Highlights</b><span>' + mins(quick) + " min look</span></button></div>" : "";
+      '<button type="button" data-mode="deep" aria-pressed="' + !q + '"><b>Deep dive</b><span><i>' + mins(deep) + "</i> min read</span></button>" +
+      '<button type="button" data-mode="quick" aria-pressed="' + !!q + '"><b>Highlights</b><span><i>' + mins(quick) + "</i> min look</span></button></div>" : "";
     return '<div class="dbf-progress" aria-hidden="true"><i></i></div>' + hero +
       '<div class="lap-content dbf" style="--pc:' + p.color + ";--pt:" + p.text + '"><div class="case-top"><a class="back" href="#work">← All work</a>' + modes + (c.draft ? '<p class="draft-note">' + esc(c.draft) + "</p>" : "") + "</div>" +
       '<div class="dbf-view" data-view="deep"' + (q ? " hidden" : "") + ">" + deep + "</div>" +
