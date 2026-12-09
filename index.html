@@ -578,16 +578,93 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
   .hl-shot:hover .hl-scroll{opacity:0}
 }
 .hl-shot .dbf-win{display:block;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.hl-item figcaption{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4;color:var(--ink-2)}
-.hl-item figcaption b{font-size:16px;font-weight:600;color:var(--ink)}
+.hl-item figcaption,.hl-wipe figcaption{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.hl-item figcaption b,.hl-wipe figcaption b{font-size:16px;font-weight:600;color:var(--ink)}
 .hl-item figcaption span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hl-phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:36px 24px;align-items:start}
-.hl-phones .hl-item:nth-child(even){margin-top:40px}
-.hl-wins{display:grid;grid-template-columns:1fr 1fr;gap:40px 28px}
-.hl-wins .hl-item:first-child{grid-column:1/-1}
-.hl-wf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,40vw),1fr));gap:28px 22px;max-width:760px}
-.hl-wf.wide{grid-template-columns:1fr 1fr;max-width:none}
 .hl-sys .hl-item{max-width:1100px}
+
+/* the reel: one screen tall plus some scroll per picture; while pinned, scrolling down pans the row and lights the middle one */
+.hl-reel{--fw:min(290px,24vw,calc((var(--vh,100vh) - 210px) * .4622));position:relative;margin-inline:calc(-1 * max(clamp(20px,5vw,64px), env(safe-area-inset-left,0px))) calc(-1 * max(20px, env(safe-area-inset-right,0px)))}
+.hl-reel.wide{--fw:min(860px,66vw,calc((var(--vh,100vh) - 240px) * 1.38))}
+.hl-reel-pin{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,24px);overflow:hidden}
+.hl-reel.go .hl-reel-pin{position:sticky;top:0;height:var(--vh,100vh);overflow:clip}
+.hl-reel-track{display:flex;align-items:flex-start;gap:clamp(22px,3vw,52px);width:max-content;padding:12px calc(50% - var(--fw) / 2) 4px;will-change:transform}
+.hl-reel .hl-item{flex:0 0 auto;width:var(--fw);transition:opacity .45s var(--ease)}
+.hl-reel .hl-frame,.hl-reel .dbf-win{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.hl-reel.go .hl-item:not(.on){opacity:.42}
+.hl-reel.go .hl-item.on .hl-frame,.hl-reel.go .hl-item.on .dbf-win{transform:translateY(-8px);box-shadow:10px 14px 0 rgba(28,26,23,.18)}
+.hl-reel .hl-item figcaption span{-webkit-line-clamp:2}
+.hl-reel-bar{display:flex;align-items:center;gap:16px;padding-inline:max(clamp(20px,5vw,64px), env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));font-family:var(--pixel);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.hl-reel-count{white-space:nowrap}
+.hl-reel-count b{font-weight:400;font-size:20px;color:var(--ink)}
+.hl-reel-prog{flex:1;max-width:420px;height:4px;background:rgba(28,26,23,.14);overflow:hidden}
+.hl-reel-prog i{display:block;height:100%;background:var(--pc-ink);transform:scaleX(var(--k,0));transform-origin:0 50%}
+.hl-reel-hint{transition:opacity .3s}
+.hl-reel.moved .hl-reel-hint{opacity:0}
+.hl-reel:not(.go) .hl-reel-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding-inline:max(clamp(20px,5vw,64px), env(safe-area-inset-left,0px)) 20px;scrollbar-width:none}
+.hl-reel:not(.go) .hl-reel-track::-webkit-scrollbar{display:none}
+.hl-reel:not(.go) .hl-item{scroll-snap-align:start}
+.hl-reel:not(.go) .hl-reel-bar{display:none}
+
+/* up close: the screen stays pinned while its notes scroll past; it zooms and scrolls to the part each note is about */
+.hl-tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.hl-tour.wide{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.hl-tour-stage{position:sticky;top:0;height:var(--vh,100vh);display:flex;align-items:center;justify-content:center}
+.hl-tour-frame{position:relative;display:flex;flex-direction:column;height:min(calc(var(--vh,100vh) - 96px),720px);aspect-ratio:600/1298;background:#fff;border:2px solid var(--ink);border-radius:clamp(18px,2vw,28px);overflow:hidden;box-shadow:6px 6px 0 rgba(28,26,23,.16)}
+.hl-tour.wide .hl-tour-frame{width:100%;height:auto;aspect-ratio:auto;border-radius:8px}
+.hl-tour-view{position:relative;flex:1;min-height:0;overflow:hidden}
+.hl-tour.wide .hl-tour-view{flex:none;aspect-ratio:var(--ar)}
+.hl-tour-img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;max-width:none;transform-origin:0 0;transition:transform .8s var(--ease);will-change:transform}
+.hl-tour-box{position:absolute;left:0;top:0;width:100%;height:100%;border:3px solid var(--pc);border-radius:12px;box-shadow:0 0 0 2000px rgba(28,26,23,.32);pointer-events:none;
+  transition:left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease)}
+.hl-tour-steps{list-style:none;margin:0;padding:calc(var(--vh,100vh) * .28) 0}
+.hl-tour-step{min-height:calc(var(--vh,100vh) * .5);display:flex;flex-direction:column;justify-content:center;gap:8px;padding-left:22px;border-left:3px solid rgba(28,26,23,.12);opacity:.32;transition:opacity .4s var(--ease),border-color .4s var(--ease)}
+.hl-tour-step.on{opacity:1;border-left-color:var(--pc)}
+.hl-tour-n{font-family:var(--pixel);font-size:13px;letter-spacing:.08em;color:var(--pc-ink)}
+.hl-tour-step h3{margin:0;font-size:clamp(22px,2vw,30px);font-weight:600;line-height:1.15}
+.hl-tour-step p{margin:0;max-width:30em;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.hl-tour-img,.hl-tour-box{transition:none}}
+
+/* the numbers: crops of the data-heavy cards in three columns (a swipe row on phones) */
+.dbf-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);max-width:1180px;margin-top:28px;align-items:start}
+.dbf-data-col{display:flex;flex-direction:column;gap:clamp(16px,2vw,28px)}
+.dbf-datum{margin:0;display:flex;flex-direction:column;gap:12px;padding:12px 12px 16px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 rgba(28,26,23,.14);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.dbf-datum img{display:block;width:100%;height:auto;border-radius:10px}
+.dbf-datum .hl-shot{border-radius:10px}
+.dbf-datum figcaption{display:flex;flex-direction:column;gap:4px;padding:0 4px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.dbf-datum figcaption b{font-size:17px;font-weight:600;line-height:1.25;color:var(--ink)}
+.dbf-datum figcaption span{display:block;overflow:visible}
+@media (hover:hover){.dbf-datum:hover{transform:translate(-2px,-4px);box-shadow:8px 10px 0 rgba(28,26,23,.18)}}
+
+/* wireframes: desktop ones wipe into the final as you scroll past; phone ones fan out */
+.hl-wipes{display:grid;gap:clamp(40px,5vw,72px)}
+.hl-wipe{margin:0;display:flex;flex-direction:column;gap:12px;width:100%;max-width:min(1100px,calc((100vh - 240px) * 1.4))}
+.hl-wipe-view{position:relative;overflow:hidden;background:#fff}
+.hl-wipe-view img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hl-wipe-wf{filter:saturate(0)}
+.hl-wipe-now{clip-path:inset(0 calc((1 - var(--k,0)) * 100%) 0 0)}
+.hl-wipe-line{position:absolute;top:0;bottom:0;left:calc(var(--k,0) * 100%);width:3px;margin-left:-1.5px;background:var(--pc);box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.hl-wipe .dbf-ba-tag{position:absolute;top:12px;z-index:1}
+.hl-wipe .dbf-ba-tag.a{left:12px;opacity:clamp(0,calc(var(--k,0) * 6 - .4),1)}
+.hl-wipe .dbf-ba-tag.b{right:12px;opacity:clamp(0,calc((1 - var(--k,0)) * 6 - .4),1)}
+.hl-fan{--fw:min(230px,30vw);display:flex;justify-content:center;padding:18px 0 8px}
+.hl-fan .hl-item{position:relative;flex:0 0 auto;width:var(--fw);margin-inline:calc(var(--fw) * -.03);transform:translateX(calc(((var(--n) - 1) / 2 - var(--i)) * 90%));transition:transform .9s var(--ease)}
+.hl-fan.in .hl-item{transform:rotate(calc((var(--i) - (var(--n) - 1) / 2) * 6deg))}
+.hl-fan.in .hl-item:first-child,.hl-fan.in .hl-item:last-child{translate:0 22px}
+.hl-fan .hl-item:hover,.hl-fan .hl-item:focus-within{z-index:3;transform:translateY(-10px)}
+.hl-fan .hl-item figcaption{align-items:center;text-align:center}
+.hl-fan .hl-item figcaption span{display:none}
+
+/* the outcome closes on a band of everything that was designed, running past */
+.hl-ticker{margin:30px calc(-1 * max(20px, env(safe-area-inset-right,0px))) 0 calc(-1 * max(clamp(20px,5vw,64px), env(safe-area-inset-left,0px)));overflow:hidden;padding:14px 0;background:var(--pc);color:var(--pt);border-block:2px solid var(--ink)}
+.hl-ticker-run{display:flex;width:max-content;animation:hlTick 30s linear infinite}
+.hl-ticker ul{display:flex;list-style:none;margin:0;padding:0}
+.hl-ticker li{display:flex;align-items:center;gap:22px;padding-right:22px;font-family:var(--pixel);font-size:clamp(18px,2vw,26px);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hl-ticker li::after{content:"✦";font-size:.7em;opacity:.7}
+.hl-ticker:hover .hl-ticker-run{animation-play-state:paused}
+@keyframes hlTick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hl-ticker-run{width:auto;flex-wrap:wrap;animation:none;padding-inline:20px}.hl-ticker-run ul{flex-wrap:wrap;row-gap:6px}.hl-ticker-run ul+ul{display:none}}
+
 .hl-more{margin-top:clamp(48px,6vw,80px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border:1.5px solid var(--ink);border-radius:6px;background:var(--pc);color:var(--pt);font:inherit;text-align:left;cursor:pointer;box-shadow:5px 5px 0 rgba(28,26,23,.18);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .hl-more > span{display:flex;flex-direction:column;gap:2px}
 .hl-more b{font-size:clamp(20px,1.8vw,26px);font-weight:600;line-height:1.15}
@@ -596,15 +673,25 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .hl-more:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(28,26,23,.2)}
 .hl-more:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:760px){
-  .hl-phones,.hl-wf:not(.wide){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:16px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .hl-phones::-webkit-scrollbar,.hl-wf::-webkit-scrollbar{display:none}
-  .hl-phones .hl-item,.hl-wf:not(.wide) .hl-item{flex:0 0 64%;scroll-snap-align:start}
-  .hl-phones .hl-item:nth-child(even){margin-top:0}
+  .hl-reel{--fw:min(60vw,calc((var(--vh,100vh) - 190px) * .4622))}
+  .hl-reel.wide{--fw:min(84vw,calc((var(--vh,100vh) - 220px) * 1.38))}
+  .hl-reel-track{gap:18px}
+  .hl-tour,.hl-tour.wide{display:block}
+  .hl-tour-stage{z-index:2;height:auto;margin-inline:calc(-1 * max(clamp(20px,5vw,64px), env(safe-area-inset-left,0px))) calc(-1 * max(20px, env(safe-area-inset-right,0px)));padding:10px 0 14px;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");box-shadow:0 12px 12px -12px rgba(28,26,23,.3)}
+  .hl-reel-bar{padding-right:128px}
+  .hl-tour-frame{height:calc(var(--vh,100vh) * .5)}
+  .hl-tour-steps{padding:12px 0 calc(var(--vh,100vh) * .18)}
+  .hl-tour-step{min-height:calc(var(--vh,100vh) * .36);padding-left:16px}
+  .hl-tour-step h3{font-size:21px}
+  .dbf-data{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:14px;margin:22px -20px 0;padding:4px 20px 14px;scrollbar-width:none;align-items:flex-start}
+  .dbf-data::-webkit-scrollbar{display:none}
+  .dbf-data-col{display:contents}
+  .dbf-datum{flex:0 0 78%;scroll-snap-align:start}
+  .hl-fan{--fw:40vw}
   /* in Highlights the three summary cards are a swipe row, so the screens come sooner */
   .hl .dbf-tldr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:12px;margin:16px -20px 0;padding:2px 20px 8px;scrollbar-width:none}
   .hl .dbf-tldr::-webkit-scrollbar{display:none}
   .hl .dbf-tldr .dbf-card{flex:0 0 80%;scroll-snap-align:start}
-  .hl-wins,.hl-wf.wide{grid-template-columns:1fr;gap:28px}
 }
 
 /* the screen viewer */
@@ -2692,9 +2779,9 @@ body.zoomed #scene{cursor:default}
       v: 2,
       name: "Augmont", domain: "Fintech · Mobile app and responsive web",
       lede: "Turning Augmont's app into one place for digital gold: quicker to join, easier to find your way around, and with more reasons to keep saving.",
-      hero: { shots: [["img/aug-onb.jpg", 600, 1298, "Onboarding: Invest in 100% pure gold, 24K 999 gold certified by BIS and NABL."],
-                      ["img/aug-home-long.jpg", 600, 3159, "The new home: today's gold price, the portfolio in grams, and a lowest-price nudge."],
-                      ["img/aug-sip.jpg", 600, 1298, "SIP summary: start an SIP to earn a Ram Mandir coin, with milestones and rewards."]] },
+      hero: { shots: [["img/aug-home-long.jpg", 600, 3159, "The new home: the portfolio in grams, a lowest-price nudge and an SIP step-up."],
+                      ["img/aug-invest.jpg", 600, 3451, "Digital investment: the gold portfolio, a price chart, the vault, every SIP and savings targets."],
+                      ["img/aug-journey.jpg", 600, 1298, "Gold Journey: start an SIP to earn a Ram Mandir coin, with milestones and scratch-card rewards."]] },
       chips: [["10%", "more registrations after launch"], ["6 months", "from research to final UI"], ["5", "objectives agreed with Augmont"]],
       facts: [["Client", "Augmont"], ["Role", "Senior UX Designer"], ["Team", "Yellow Slice: UX research, UX and UI design"], ["Platform", "Mobile app, responsive web"], ["Duration", "6 months"]],
       tldr: [["Problem", "Gold+, Gold Loans and asset management weren't drawing the right users, and long, multi-step flows in a dated app were pulling conversion down."],
@@ -2737,17 +2824,33 @@ body.zoomed #scene{cursor:default}
           shots: [["img/aug-onb.jpg", 600, 1298, "Walkthrough", "A walkthrough screen: Invest in 100% pure gold, with Next and Skip."],
                   ["img/aug-pin.jpg", 600, 1298, "PIN and fingerprint", "After setting a security PIN, a sheet offers to unlock with a fingerprint, or not now."],
                   ["img/aug-done.jpg", 600, 1298, "Account ready", "Congratulations, your account is ready: the OTP is verified and the account is set to invest."]] },
-        { type: "moves", label: "Key screens", h: "A home and SIPs that give people reasons to come back",
+        { type: "moves", label: "Key screens", h: "Your gold in one place, and reasons to come back",
           items: [
             { k: "Screen", t: "A home that shows your gold and what to do next",
               p: "Home opens on today's gold price and the portfolio in grams of gold, silver and Gold+ earned. Below that: a nudge when gold is at a three-month low, an SIP step-up calculator, savings levels, gifting and referrals, gold coins to buy and a way into silver.",
               scroll: ["img/aug-home-long.jpg", 600, 3159, "The full home screen: gold price, portfolio, a lowest-price nudge, SIP step-up, savings levels, gift and refer cards, gold coins to buy, and silver.", "Home, scrolls as you read"] },
-            { k: "Screen", t: "Save towards something you want",
-              p: "An SIP can have a goal, like earning a Ram Mandir coin, with milestones and scratch-card rewards on the way. An SIP can be paused for one to three months, and paying a jeweller with digital gold says clearly when the balance falls short.",
-              shots: [["img/aug-sip.jpg", 600, 1298, "SIP goal", "SIP summary: start an SIP to earn a Ram Mandir coin, with milestones and scratch-card rewards."],
-                      ["img/aug-pause.jpg", 600, 1298, "Pause an SIP", "A sheet to pause an SIP for one, two or three months, or until it's restarted."],
-                      ["img/aug-pay.jpg", 600, 1298, "Pay a jeweller", "Paying a jeweller with digital gold, with a clear message when the balance isn't enough."]] }
+            { k: "Screen", t: "Everything you hold, on one screen",
+              p: "Digital investment opens on the gold portfolio in rupees and grams. Below it: the price chart, the vault, each SIP with what's gone in and what it's worth now, and targets like a gold coin with the grams left to go.",
+              scroll: ["img/aug-invest.jpg", 600, 3451, "The digital investment screen: gold portfolio, a price chart with ranges, My Vault, three SIPs and two gold coin targets.", "Digital investment, scrolls as you read"] },
+            { k: "Feature", t: "New ways to save, and reasons to keep going",
+              p: "An SIP can have a goal, like earning a Ram Mandir coin, with milestones and scratch-card rewards on the way. Round-offs save a little on every spend, and Gold+ pays more for gold that's leased to jewellers.",
+              shots: [["img/aug-journey.jpg", 600, 1298, "Gold Journey", "Gold Journey: start an SIP to earn a Ram Mandir coin, with milestones from ₹1,000 to ₹15,000 and scratch-card rewards."],
+                      ["img/aug-round.jpg", 600, 1298, "Round-off", "Round-off: round each spend to the nearest ₹10 and multiply it by 1x, 3x or 5x, and see what that saves."],
+                      ["img/aug-rate.jpg", 600, 1298, "Gold+", "Choose a growth rate: 11% returns, or 16% with Gold+, which leases your gold to jewellers for an extra 5% a year."]] },
+            { k: "Feature", t: "Small nudges that bring people back",
+              p: "Coming back to the app shows what others bought while you were away. Gold can be sent as a gift card, and an SIP can be paused for one to three months rather than stopped.",
+              shots: [["img/aug-away.jpg", 600, 1298, "While you were away", "While you were away: 3,40,000+ people bought 1,200 kg of gold, worth almost ₹12 crore, with Invest Now or Do it later."],
+                      ["img/aug-gift.jpg", 600, 1298, "Gift gold", "Gold gift cards: valid for 365 days with no fees, used online, and redeemed by scratching the card."],
+                      ["img/aug-pause.jpg", 600, 1298, "Pause an SIP", "A sheet to pause an SIP for one, two or three months, or until it's restarted."]] }
           ] },
+        { type: "data", label: "Data", h: "Numbers people can read at a glance",
+          p: "Digital gold is a money product, so nearly every screen carries numbers: prices, grams, returns and progress. Each one leads with a single figure, gives it something to compare against, and ends on what to do next.",
+          items: [["img/aug-d-price.jpg", 700, 906, "Price, trend and a nudge", "Today's rate and this month's change come first. The chart runs from a day to ten years, and a line under it says whether now is a good time to buy."],
+                  ["img/aug-d-port.jpg", 700, 496, "Rupees and grams together", "The portfolio's value and gain sit on top, with what you own in grams of gold and Gold+ underneath."],
+                  ["img/aug-d-calc.jpg", 700, 1116, "Returns you can compare", "Three bars put what you invest next to other platforms' returns and Augmont's. Change the amount, how often or for how long, and the bars follow."],
+                  ["img/aug-d-step.jpg", 700, 494, "The case for a step-up", "Two bars set an SIP's earnings after 40 years against what a 5% step-up would earn, with the step-up one tap away."],
+                  ["img/aug-d-level.jpg", 700, 464, "Progress you can see", "Savings levels turn grams into a goal: a bar shows how far you've come and how many grams are left to the next level."],
+                  ["img/aug-d-sips.jpg", 700, 1154, "Every SIP on one card", "Each SIP shows its goal, amount and frequency, whether it's active, and what's gone in next to what it's worth now."]] },
         { type: "system", label: "Visual design", h: "A design system in deep teal and gold",
           p: "Once Augmont approved a UI direction, we built a design system and drew every screen from it: two typefaces, a teal-and-gold palette, a set of line icons and reusable components.",
           fonts: [["Cabinet Grotesk", "Bold, Semibold, Medium, Regular, Light"], ["Gilroy", "Bold, Semibold, Medium, Regular, Light"]],
@@ -3046,11 +3149,35 @@ body.zoomed #scene{cursor:default}
      then numbered sections whose headings tell the story on their own; decisions carry the screens. */
   // Highlights: which screens each project shows, in order, plus a few wireframes and the visual system where there are any
   var QUICK = {
-    "augmont": { screens: ["img/aug-onb.jpg", "img/aug-pin.jpg", "img/aug-done.jpg", "img/aug-home-long.jpg", "img/aug-sip.jpg", "img/aug-pause.jpg", "img/aug-pay.jpg"], sys: "img/aug-comps.jpg" },
-    "realization-tech": { screens: ["img/rt-home.jpg", "img/rt-dash.jpg", "img/rt-plan.jpg", "img/rt-pipe.jpg", "img/rt-config.jpg"], wf: ["img/rt-home-wf.jpg", "img/rt-dash-wf.jpg"] },
+    "augmont": { screens: ["img/aug-home-long.jpg", "img/aug-invest.jpg", "img/aug-journey.jpg", "img/aug-round.jpg", "img/aug-rate.jpg", "img/aug-away.jpg", "img/aug-gift.jpg", "img/aug-pause.jpg"],
+                 tour: { src: "img/aug-invest.jpg", stops: [
+                   [0.051, 0.080, 0.949, 0.190, "Rupees and grams, side by side", "The portfolio leads with its value and gain, then what you own in grams of gold and Gold+."],
+                   [0.051, 0.208, 0.949, 0.410, "A price you can act on", "Today's rate and this month's change, a chart from a day to ten years, a price alert, and a plain nudge about whether to buy."],
+                   [0.051, 0.428, 0.949, 0.482, "The gold you've bought", "My Vault keeps track of the physical gold you've bought, with what it's worth."],
+                   [0.051, 0.500, 0.949, 0.757, "Every SIP at a glance", "Each SIP shows its goal, amount and frequency, whether it's active, and what's gone in next to what it's worth now."],
+                   [0.051, 0.775, 0.949, 0.941, "Targets that count down", "Saving towards a gold coin shows the savings so far, an estimated completion date and the grams still to go."]] },
+                 data: true, sys: "img/aug-comps.jpg" },
+    "realization-tech": { screens: ["img/rt-home.jpg", "img/rt-dash.jpg", "img/rt-plan.jpg", "img/rt-pipe.jpg", "img/rt-config.jpg"], wf: ["img/rt-home-wf.jpg", "img/rt-dash-wf.jpg"],
+                 tour: { src: "img/rt-dash.jpg", stops: [
+                   [0.006, 0.073, 0.167, 0.663, "One sidebar for every module", "Home, Dashboard, Planning, Pipeline, tasks, issues and settings sit in one list, with pinned projects below."],
+                   [0.194, 0.234, 0.972, 0.500, "The key numbers in one panel", "Health, criticality, velocity, delay, users, task completion, and resource and finance reports, each opening its detail."],
+                   [0.210, 0.287, 0.460, 0.470, "Health and criticality first", "Project health with a link to its fever chart, and criticality split into red, orange and yellow."],
+                   [0.194, 0.527, 0.972, 0.922, "Every department on one timeline", "The Project Control Room lays departments out on a Gantt view, with a Today marker and how many days each is running late."]] } },
     "fedex-kyc": { screens: ["img/fdx-home.jpg", "img/fdx-consignee.jpg", "img/fdx-docsel.jpg", "img/fdx-docs.jpg", "img/fdx-decline.jpg", "img/fdx-req.jpg", "img/fdx-faq.jpg"],
-                   wf: ["img/fdx-wf-importer.jpg", "img/fdx-wf-iec.jpg", "img/fdx-wf-upload.jpg"], sys: "img/fdx-comps.jpg" },
-    "bihar-krishi": { screens: ["img/bk-home-long.jpg", "img/bk-w-today.jpg", "img/bk-w-advisory.jpg", "img/bk-w-wheat.jpg", "img/bk-s-search.jpg", "img/bk-s-detail.jpg", "img/bk-s-dbt.jpg", "img/bk-m-mandi.jpg", "img/bk-m-price.jpg", "img/bk-m-location.jpg"] }
+                   wf: ["img/fdx-wf-importer.jpg", "img/fdx-wf-iec.jpg", "img/fdx-wf-upload.jpg"], sys: "img/fdx-comps.jpg",
+                 tour: { src: "img/fdx-home.jpg", stops: [
+                   [0.025, 0.060, 0.620, 0.128, "One question to start", "The microsite asks what you're looking for, then offers three clear routes."],
+                   [0.025, 0.171, 0.975, 0.357, "Submit KYC", "New customers start here, to send their KYC documents for the first time."],
+                   [0.025, 0.377, 0.975, 0.563, "Update KYC", "Registered customers come back here to finish a submission they started."],
+                   [0.025, 0.582, 0.975, 0.769, "Submit AD Code", "Registered customers add their Authorized Dealer code here."],
+                   [0.667, 0.884, 0.975, 0.945, "Ask FedEx", "Help stays a tap away."]] } },
+    "bihar-krishi": { screens: ["img/bk-home-long.jpg", "img/bk-w-today.jpg", "img/bk-w-advisory.jpg", "img/bk-w-wheat.jpg", "img/bk-s-search.jpg", "img/bk-s-detail.jpg", "img/bk-s-dbt.jpg", "img/bk-m-mandi.jpg", "img/bk-m-price.jpg", "img/bk-m-location.jpg"],
+                 tour: { src: "img/bk-home-long.jpg", stops: [
+                   [0.025, 0.043, 0.975, 0.095, "Search by voice, in your language", "Type or speak to search schemes and fertilisers, switch the language, and see your district's weather."],
+                   [0.025, 0.182, 0.975, 0.372, "Schemes up front", "Categories run along the top. Under Schemes, tiles show how many there are, which you've applied for, which you're eligible for, and open grievances."],
+                   [0.025, 0.382, 0.975, 0.460, "Fertiliser stock nearby", "How much DAP, potash and urea is available nearby, in metric tonnes."],
+                   [0.025, 0.469, 0.975, 0.594, "Today's mandi prices", "Crop prices per quintal at a nearby mandi, each marked up or down."],
+                   [0.025, 0.886, 0.975, 0.929, "Radio on the home screen", "Bihar Krishi Radio streams right from the home screen."]] } }
   };
   var caseView = "deep"; // a case study opens on the deep dive; once someone picks Highlights, the next one opens there too
   function debriefHtml(id) {
@@ -3204,8 +3331,20 @@ body.zoomed #scene{cursor:default}
       return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + '</p><div class="dbf-bento">' + b.items.map(function (x, k) {
         return '<figure class="dbf-tile rv s' + x.span + (x.modal ? " is-modal" : "") + '"' + d(k) + '><div class="dbf-tile-img">' + img(x.img) + '</div><figcaption><p class="dbf-card-tag">' + esc(x.k) + "</p><p>" + esc(x.p) + "</p></figcaption></figure>"; }).join("") + "</div>");
     }
-    // Highlights: the same project told mostly in screens. Before and after, the key screens, a few wireframes,
-    // the visual system and the result; each screen opens larger in the viewer.
+    // numbers up close: crops of the data-heavy cards in three columns, each saying what it's for (a swipe row on phones)
+    function dataTiles(items, hl) {
+      return '<div class="dbf-data">' + [[0, 1], [2, 3], [4, 5]].map(function (col) {
+        return '<div class="dbf-data-col">' + col.map(function (k) {
+          var x = items[k]; if (!x) return "";
+          var pic = img([x[0], x[1], x[2], x[3] + ": " + x[4]]);
+          return '<figure class="dbf-datum rv' + (hl ? " hl-item" : "") + '"' + d(k % 3) + ">" +
+            (hl ? '<button class="hl-shot" type="button" aria-label="View larger: ' + esc(x[3]) + '">' + pic + "</button>" : pic) +
+            "<figcaption><b>" + esc(x[3]) + "</b><span>" + esc(x[4]) + "</span></figcaption></figure>"; }).join("") + "</div>"; }).join("") + "</div>";
+    }
+    function dataBlock(b) { return sec(b.label, b.h, '<p class="dbf-p rv">' + esc(b.p) + "</p>" + dataTiles(b.items)); }
+    // Highlights: the same project told mostly in screens, with a different rhythm in each part: the key screens pan
+    // past as you scroll, one screen gets a guided look stop by stop, wireframes wipe into the final, and the result
+    // closes on a big number. Each screen in it opens larger in the viewer.
     function quickHtml() {
       var Q = QUICK[id] || {}, k = 0, pics = {};
       // every image this case study uses, by file, with its proportions and words, so Highlights reuses them as they are
@@ -3219,33 +3358,70 @@ body.zoomed #scene{cursor:default}
         return [t.slice(0, at).replace(/^Final /, "").replace(/ screen$/, ""), line.charAt(0).toUpperCase() + line.slice(1)];
       }
       function alt(x) { return x.length > 4 ? x[4] : Array.isArray(x[3]) ? x[3].join(" ") : x[3]; }
-      function shot(src, kind) {
+      function shot(src, kind, rv) {
         var x = pics[src]; if (!x) return "";
         var w = words(x), tall = x[2] / x[1] > 2.6, wide = x[1] > x[2];
         var pic = '<img src="' + x[0] + '" width="' + x[1] + '" height="' + x[2] + '" loading="lazy" alt="' + esc(alt(x)) + '">';
         var frame = wide ? '<span class="dbf-win">' + BAR + pic + "</span>" : '<span class="hl-frame' + (tall ? " tall" : "") + (kind === "wf" ? " wf" : "") + '">' + pic + "</span>";
-        return '<figure class="hl-item rv"' + d(k++ % 4) + '><button class="hl-shot" type="button" aria-label="View larger: ' + esc(w[0] || alt(x)) + '">' + frame +
+        return '<figure class="hl-item' + (rv === false ? "" : " rv") + '" style="--d:' + ((k % 4) * 0.07).toFixed(2) + "s;--i:" + (k++) + '"><button class="hl-shot" type="button" aria-label="View larger: ' + esc(w[0] || alt(x)) + '">' + frame +
           (tall ? '<span class="hl-scroll" aria-hidden="true">Scrolls</span>' : "") + "</button>" +
           "<figcaption>" + (w[0] ? "<b>" + esc(w[0]) + "</b>" : "") + "<span>" + esc(w[1]) + "</span></figcaption></figure>";
       }
       var m = 0;
-      function part(tag, body) { m++; return '<section class="hl-sec"><h2 class="dbf-tag hl-h rv"><span>' + (m < 10 ? "0" : "") + m + "</span>" + esc(tag) + "</h2>" + body + "</section>"; }
+      function part(tag, body, cls) { m++; return '<section class="hl-sec' + (cls ? " " + cls : "") + '"><h2 class="dbf-tag hl-h rv"><span>' + (m < 10 ? "0" : "") + m + "</span>" + esc(tag) + "</h2>" + body + "</section>"; }
+      function two(n) { return (n < 10 ? "0" : "") + n; }
       var cx = c.blocks ? c.blocks.filter(function (b) { return b.type === "context"; })[0] : c.context, ba = "";
       if (cx && cx.compare) ba = baHtml(cx.compare, ["Before", "After"], cx.compare.label || "Compare the old and new design: 0 shows the new one, 100 the old one");
       else if (cx && cx.pair) ba = pairHtml(cx.pair);
-      var wideSet = Q.screens && pics[Q.screens[0]] && pics[Q.screens[0]][1] > pics[Q.screens[0]][2];
-      var o = c.outcome;
+      // the key screens: a row that pans sideways while you scroll down; a counter says which one is in the middle
+      var wideSet = Q.screens && pics[Q.screens[0]] && pics[Q.screens[0]][1] > pics[Q.screens[0]][2], ns = Q.screens.length;
+      var reel = '<div class="hl-reel' + (wideSet ? " wide" : "") + '" data-n="' + ns + '"><div class="hl-reel-pin"><div class="hl-reel-track">' +
+        Q.screens.map(function (x) { return shot(x, "", false); }).join("") + "</div>" +
+        '<div class="hl-reel-bar" aria-hidden="true"><span class="hl-reel-count"><b>01</b> / ' + two(ns) + '</span><span class="hl-reel-prog"><i></i></span><span class="hl-reel-hint">Keep scrolling</span></div></div></div>';
+      // one screen, stop by stop: the frame zooms and scrolls to each part as its note comes into view
+      var tour = "";
+      if (Q.tour && pics[Q.tour.src]) {
+        var tx = pics[Q.tour.src], twide = tx[1] > tx[2];
+        tour = '<div class="hl-tour' + (twide ? " wide" : "") + '"><div class="hl-tour-stage"><div class="hl-tour-frame" style="--ar:' + tx[1] + "/" + tx[2] + '">' +
+          (twide ? BAR : "") + '<div class="hl-tour-view"><img class="hl-tour-img" src="' + tx[0] + '" width="' + tx[1] + '" height="' + tx[2] + '" loading="lazy" alt="' + esc(alt(tx)) + '">' +
+          '<span class="hl-tour-box" aria-hidden="true"></span></div></div></div><ol class="hl-tour-steps">' +
+          Q.tour.stops.map(function (s, i) {
+            return '<li class="hl-tour-step' + (i ? "" : " on") + '" data-r="' + s.slice(0, 4).join(",") + '"><span class="hl-tour-n">' + two(i + 1) + "</span><h3>" + esc(s[4]) + "</h3><p>" + esc(s[5]) + "</p></li>"; }).join("") + "</ol></div>";
+      }
+      // the numbers, where the case study has a data section
+      var dataB = Q.data && c.blocks ? c.blocks.filter(function (b) { return b.type === "data"; })[0] : null;
+      // wireframes: desktop ones wipe into their final screen as you scroll past; phone ones fan out like a hand of cards
+      var wfHtml = "";
+      if (Q.wf) {
+        var finals = {};
+        (c.blocks || []).forEach(function (b) { (b.items || []).forEach(function (mv) { if (mv && mv.pip) finals[mv.pip.wf[0]] = [mv.pip.now, mv.t]; }); });
+        var wfWide = pics[Q.wf[0]] && pics[Q.wf[0]][1] > pics[Q.wf[0]][2];
+        if (wfWide) wfHtml = '<div class="hl-wipes">' + Q.wf.map(function (src) {
+          var wf = pics[src], f = finals[src]; if (!wf || !f) return "";
+          var now = f[0], nm = (words(wf)[0] || "Screen").replace(/ wireframe$/i, "");
+          return '<figure class="hl-wipe rv"><div class="dbf-win">' + BAR + '<div class="hl-wipe-view" style="aspect-ratio:' + now[1] + "/" + now[2] + '">' +
+            '<img class="hl-wipe-wf" src="' + wf[0] + '" width="' + wf[1] + '" height="' + wf[2] + '" loading="lazy" alt="' + esc(alt(wf)) + '">' +
+            '<img class="hl-wipe-now" src="' + now[0] + '" width="' + now[1] + '" height="' + now[2] + '" loading="lazy" alt="' + esc(alt(now)) + '">' +
+            '<span class="hl-wipe-line" aria-hidden="true"></span><span class="dbf-ba-tag b">Wireframe</span><span class="dbf-ba-tag a">Final</span></div></div>' +
+            "<figcaption><b>" + esc(nm) + "</b><span>" + esc(f[1]) + "</span></figcaption></figure>"; }).join("") + "</div>";
+        else { k = 0; wfHtml = '<div class="hl-fan rv" style="--n:' + Q.wf.length + '">' + Q.wf.map(function (x) { return shot(x, "wf", false); }).join("") + "</div>"; }
+      }
+      var o = c.outcome, mods = o.modules || [];
+      var ticker = mods.length ? '<div class="hl-ticker" aria-label="What was designed: ' + esc(mods.join(", ")) + '"><div class="hl-ticker-run" aria-hidden="true">' +
+        [0, 1].map(function () { return "<ul>" + mods.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }).join("") + "</div></div>" : "";
       return '<div class="hl">' + tldr +
         (ba ? part("Before and after", '<div class="hl-ba">' + ba + "</div>") : "") +
-        part("Key screens", '<div class="' + (wideSet ? "hl-wins" : "hl-phones") + '">' + Q.screens.map(function (x) { return shot(x); }).join("") + "</div>") +
-        (Q.wf ? part("From the wireframes", '<div class="hl-wf' + (pics[Q.wf[0]] && pics[Q.wf[0]][1] > pics[Q.wf[0]][2] ? " wide" : "") + '">' + Q.wf.map(function (x) { return shot(x, "wf"); }).join("") + "</div>") : "") +
+        part("Key screens", reel, "hl-reel-sec") +
+        (tour ? part("Up close", tour) : "") +
+        (dataB ? part("The numbers", '<p class="dbf-p rv">' + esc(dataB.p) + "</p>" + dataTiles(dataB.items, true)) : "") +
+        (wfHtml ? part("From the wireframes", wfHtml) : "") +
         (Q.sys ? part("Visual system", '<div class="hl-sys">' + shot(Q.sys) + "</div>") : "") +
-        part("Outcome", (o.kpi ? '<p class="dbf-kpi rv"><b>' + esc(o.kpi[0]) + "</b><span>" + esc(o.kpi[1]) + "</span></p>" : "") +
-          '<p class="dbf-p rv">' + esc(o.p) + "</p>" + (o.modules ? '<ul class="dbf-tags dbf-mods rv">' + li(o.modules) + "</ul>" : "")) +
+        part("Outcome", (o.kpi ? '<p class="dbf-kpi rv"><b class="hl-count" data-n="' + esc(o.kpi[0]) + '">' + esc(o.kpi[0]) + "</b><span>" + esc(o.kpi[1]) + "</span></p>" : "") +
+          '<p class="dbf-p rv">' + esc(o.p) + "</p>" + ticker) +
         '<button class="hl-more rv" type="button" data-mode="deep"><span><b>Read the deep dive</b><span>The research, the decisions and the reasoning behind each screen.</span></span><i aria-hidden="true">&rarr;</i></button>' +
         "</div>";
     }
-    var BLOCKS = { views: viewsBlock, bento: bentoBlock, context: ctxBlock, learned: learnedBlock, process: procBlock, moves: movesBlock, persona: personaBlock, pairs: pairsBlock, flow: flowBlock, strip: stripBlock, system: systemBlock };
+    var BLOCKS = { views: viewsBlock, bento: bentoBlock, context: ctxBlock, learned: learnedBlock, process: procBlock, moves: movesBlock, persona: personaBlock, pairs: pairsBlock, flow: flowBlock, strip: stripBlock, system: systemBlock, data: dataBlock };
     var body = c.blocks ? c.blocks.map(function (b) { return BLOCKS[b.type](b); }).join("")
       : ctxBlock(c.context) + learnedBlock(c.learned) + (c.process ? procBlock(c.process) : "") + movesBlock(c.moves);
     var o = c.outcome;
@@ -3590,11 +3766,17 @@ body.zoomed #scene{cursor:default}
   }
   // Scroll effects on the debrief page: things rise in as they come into view, the screens drift at slightly
   // different speeds, and the long home screen scrolls inside its frame as you read past it.
-  var lapIO = null, lapPar = [], lapWins = [], lapTick = false;
+  var lapIO = null, lapPar = [], lapWins = [], lapReels = [], lapTours = [], lapWipes = [], lapTick = false;
   function lapEffects() {
     if (lapIO) { lapIO.disconnect(); lapIO = null; }
     lapPar = [].slice.call(lapScreen.querySelectorAll(".dbf-screen,.dbf-hcard,.dbf-hwin"));
     lapWins = [].slice.call(lapScreen.querySelectorAll(".dbf-scroller-win"));
+    // Highlights: the reel of key screens, the guided look at one screen, and the wireframes that wipe into the final
+    lapReels = [].slice.call(lapScreen.querySelectorAll(".hl-reel"));
+    lapTours = [].slice.call(lapScreen.querySelectorAll(".hl-tour"));
+    lapWipes = [].slice.call(lapScreen.querySelectorAll(".hl-wipe"));
+    lapReels.forEach(function (rl) { rl.classList.toggle("go", !reduce); rl._vh = 0; rl._i = -1; rl._n = +rl.getAttribute("data-n") || 1; rl.style.height = ""; });
+    lapTours.forEach(function (t) { t._i = -1; t._fw = 0; });
     var rv = lapScreen.querySelectorAll(".rv");
     if (reduce || !("IntersectionObserver" in window)) [].forEach.call(rv, function (e) { e.classList.add("in"); });
     else {
@@ -3603,6 +3785,7 @@ body.zoomed #scene{cursor:default}
           if (!e.isIntersecting) return;
           e.target.classList.add("in"); lapIO.unobserve(e.target);
           var ba = e.target.querySelector && e.target.querySelector(".dbf-ba"); if (ba) hintCompare(ba);
+          var cn = e.target.querySelector && e.target.querySelector(".hl-count"); if (cn) countUp(cn, 250);
         });
       }, { root: lapScreen, rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
       [].forEach.call(rv, function (e) { lapIO.observe(e); });
@@ -3611,8 +3794,16 @@ body.zoomed #scene{cursor:default}
   }
   function lapMove() {
     lapTick = false; lapProgress();
-    if (!lapPar.length && !lapWins.length) return;
+    if (!lapPar.length && !lapWins.length && !lapReels.length && !lapTours.length && !lapWipes.length) return;
     var vh = lapScreen.clientHeight, top = lapScreen.getBoundingClientRect().top, still = reduce || innerWidth <= 640;
+    lapReels.forEach(function (rl) { reelMove(rl, vh, top); });
+    lapTours.forEach(function (t) { tourMove(t, vh, top); });
+    lapWipes.forEach(function (w) {
+      if (!w.offsetParent) return;
+      // the final sweeps in while the frame's middle rises from low in the view to a little above the middle
+      var r = w.getBoundingClientRect(), k = (vh * 0.85 - (r.top + r.height / 2 - top)) / (vh * 0.45);
+      w.style.setProperty("--k", Math.max(0, Math.min(1, k)).toFixed(3));
+    });
     lapPar.forEach(function (el) {
       if (still) { el.style.removeProperty("--p"); return; }
       var r = el.getBoundingClientRect(), c = (r.top + r.height / 2 - top - vh / 2) / vh;
@@ -3629,6 +3820,43 @@ body.zoomed #scene{cursor:default}
     });
   }
   function lapNudge() { if (!lapTick) { lapTick = true; requestAnimationFrame(lapMove); } }
+  // The reel: its height is one screen plus some scroll for each picture; while it's pinned, scrolling down pans the
+  // row sideways, and the picture nearest the middle is the one the counter names.
+  function reelMove(rl, vh, top) {
+    if (!rl.offsetParent || !rl.classList.contains("go")) return;
+    var pin = rl.firstElementChild, tr = pin.firstElementChild, n = rl._n;
+    if (rl._vh !== vh) { rl._vh = vh; rl.style.setProperty("--vh", vh + "px"); rl.style.height = Math.round(vh + (n - 1) * vh * 0.42) + "px"; }
+    var r = rl.getBoundingClientRect(), span = rl.offsetHeight - vh, k = span > 0 ? Math.max(0, Math.min(1, (top - r.top) / span)) : 0;
+    tr.style.transform = "translate3d(" + (-k * Math.max(0, tr.offsetWidth - pin.clientWidth)).toFixed(1) + "px,0,0)";
+    pin.style.setProperty("--k", k.toFixed(3));
+    rl.classList.toggle("moved", k > 0.02);
+    var i = Math.round(k * (n - 1));
+    if (i === rl._i) return;
+    rl._i = i;
+    [].forEach.call(tr.children, function (f, j) { f.classList.toggle("on", j === i); });
+    pin.querySelector(".hl-reel-count b").textContent = (i < 9 ? "0" : "") + (i + 1);
+  }
+  // The guided look: the note nearest the middle of the view (on phones, the middle of the space under the pinned
+  // screen) is the one shown; the screen zooms and scrolls so that part sits in the frame, ringed, the rest dimmed.
+  function tourMove(t, vh, top) {
+    if (!t.offsetParent) return;
+    t.style.setProperty("--vh", vh + "px");
+    var steps = t.querySelectorAll(".hl-tour-step"), stage = t.firstElementChild, frame = t.querySelector(".hl-tour-view");
+    var sr = stage.getBoundingClientRect(), stacked = innerWidth <= 760, line = stacked ? (sr.bottom + top + vh) / 2 : top + vh / 2;
+    var best = 0, bd = 1e9;
+    [].forEach.call(steps, function (st, i) { var r = st.getBoundingClientRect(), dd = Math.abs(r.top + r.height / 2 - line); if (dd < bd) { bd = dd; best = i; } });
+    if (best === t._i && frame.clientWidth === t._fw && frame.clientHeight === t._fh) return;
+    t._i = best; t._fw = frame.clientWidth; t._fh = frame.clientHeight;
+    [].forEach.call(steps, function (st, i) { st.classList.toggle("on", i === best); });
+    var im = frame.querySelector("img"), box = frame.querySelector(".hl-tour-box"), q = steps[best].getAttribute("data-r").split(",").map(Number);
+    var Fw = t._fw, Fh = t._fh, Hd = Fw * (+im.getAttribute("height")) / (+im.getAttribute("width")), rw = q[2] - q[0], rh = q[3] - q[1];
+    var z = Math.max(1, Math.min(t.classList.contains("wide") ? 2.4 : 1.3, 0.86 / rw, 0.86 * Fh / (rh * Hd)));
+    var W = Fw * z, H = Hd * z, tx = Fw / 2 - (q[0] + q[2]) / 2 * W, ty = Fh / 2 - (q[1] + q[3]) / 2 * H;
+    tx = Math.max(Fw - W, Math.min(0, tx)); ty = Math.max(Math.min(0, Fh - H), Math.min(0, ty));
+    im.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + z.toFixed(3) + ")";
+    box.style.left = (q[0] * W + tx - 6).toFixed(1) + "px"; box.style.top = (q[1] * H + ty - 6).toFixed(1) + "px";
+    box.style.width = (rw * W + 12).toFixed(1) + "px"; box.style.height = (rh * H + 12).toFixed(1) + "px";
+  }
   // back to top, for a case study page and for a panel like the résumé: it shows after about a screen and a half
   function backToTop(scroller, btn) {
     var on = false;
@@ -3647,6 +3875,15 @@ body.zoomed #scene{cursor:default}
   backToTop(lapScreen, document.getElementById("lapTop"));
   backToTop(sheet, document.getElementById("sheetTop"));
   lapScreen.addEventListener("scroll", lapNudge, { passive: true });
+  // tabbing along the reel scrolls the page to that screen, so the row pans to it rather than jumping inside its frame
+  lapScreen.addEventListener("focusin", function (e) {
+    var f = e.target.closest && e.target.closest(".hl-reel.go .hl-item"); if (!f) return;
+    var rl = f.closest(".hl-reel"), i = [].indexOf.call(f.parentNode.children, f), n = rl._n || 1;
+    var at = rl.getBoundingClientRect().top - lapScreen.getBoundingClientRect().top + lapScreen.scrollTop;
+    var to = at + (n > 1 ? i / (n - 1) : 0) * (rl.offsetHeight - lapScreen.clientHeight);
+    // after the browser's own scroll to the focused element, which would otherwise win
+    requestAnimationFrame(function () { lapScreen.scrollTop = to; });
+  });
   window.addEventListener("resize", lapNudge);
   // the dots under a row of move cards follow the card in view (scroll events don't bubble, so listen while capturing)
   lapScreen.addEventListener("scroll", function (e) {
@@ -3740,20 +3977,21 @@ body.zoomed #scene{cursor:default}
   }
   // the hero numbers count up once the page has faded in
   function countChips() {
+    [].forEach.call(lapScreen.querySelectorAll(".dbf-chips b[data-n]"), function (b) { countUp(b, 450); });
+  }
+  function countUp(b, wait) {
     if (reduce) return;
-    [].forEach.call(lapScreen.querySelectorAll(".dbf-chips b[data-n]"), function (b) {
-      var m = /^(\d+)(.*)$/.exec(b.dataset.n); if (!m) return;
-      var to = +m[1], rest = m[2], t0 = 0;
-      b.textContent = "0" + rest;
-      function f(now) {
-        if (!b.isConnected) return;
-        if (!t0) t0 = now;
-        var t = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - t, 3);
-        b.textContent = Math.round(to * e) + rest;
-        if (t < 1) requestAnimationFrame(f);
-      }
-      setTimeout(function () { requestAnimationFrame(f); }, 450);
-    });
+    var m = /^(\d+)(.*)$/.exec(b.dataset.n); if (!m) return;
+    var to = +m[1], rest = m[2], t0 = 0;
+    b.textContent = "0" + rest;
+    function f(now) {
+      if (!b.isConnected) return;
+      if (!t0) t0 = now;
+      var t = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - t, 3);
+      b.textContent = Math.round(to * e) + rest;
+      if (t < 1) requestAnimationFrame(f);
+    }
+    setTimeout(function () { requestAnimationFrame(f); }, wait);
   }
   // A pixel-exact copy of the laptop screen, laid over the 3D screen, so the page can dissolve out of it.
   function openProject(id) {
