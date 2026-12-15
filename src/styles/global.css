@@ -1448,8 +1448,8 @@ body.zoomed #scene{cursor:default}
   .big-screens [data-view=deep] .dbf-move{flex:none;padding:0;background:none;border:0;border-radius:0}
   .big-screens [data-view=deep] .dbf-dots{display:none}
   .big-screens [data-view=deep] .dbf-move .dbf-stage{display:flex;gap:var(--sp-14);margin:0 -20px;padding:var(--sp-4) var(--sp-20) var(--sp-16);overflow-x:auto;scroll-snap-type:x mandatory}
-  .big-screens [data-view=deep] .dbf-move .dbf-stage .dbf-screen{flex:0 0 72%;gap:var(--sp-10);scroll-snap-align:center}
+  .big-screens [data-view=deep] .dbf-move .dbf-stage .dbf-screen{flex:0 0 85%;gap:var(--sp-10);scroll-snap-align:center}
   .big-screens [data-view=deep] .dbf-move .dbf-screen img{border-width:2px;border-radius:16px;box-shadow:4px 4px 0 rgba(var(--ink-rgb),.16)}
   .big-screens [data-view=deep] .dbf-move .dbf-screen figcaption{font-size:var(--fs-11-5);letter-spacing:.06em}
-  .big-screens [data-view=deep] .dbf-move .dbf-scroller{width:72%}
+  .big-screens [data-view=deep] .dbf-move .dbf-scroller{width:85%}
 }
