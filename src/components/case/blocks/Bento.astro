@@ -1,0 +1,14 @@
+---
+// Small moments in a grid of cards: each a crop of the screen, a tag and one line. span sets the card's width.
+import Sec from "../Sec.astro";
+import Pic from "../Pic.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "bento" }>; n: number }
+const { b, n } = Astro.props;
+---
+<Sec n={n} label={b.label} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><div class="dbf-bento">
+    {b.items.map((x, k) => <figure class={"dbf-tile rv s" + x.span + (x.modal ? " is-modal" : "")} style={delay(k)}><div class="dbf-tile-img"><Pic x={x.img} /></div><figcaption><p class="dbf-card-tag">{x.k}</p><p>{x.p}</p></figcaption></figure>)}
+  </div>
+</Sec>

@@ -1,0 +1,16 @@
+---
+// Each problem next to what we did about it.
+import Sec from "../Sec.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "pairs" }>; n: number }
+const { b, n } = Astro.props;
+---
+<Sec n={n} label={b.label} h={b.h}>
+  {b.p && <p class="dbf-p rv">{b.p}</p>}<ol class="dbf-pairs">
+    {b.items.map((it, i) => (
+      <li class="rv" style={delay(i)}><span class="dbf-num">{i + 1}</span><div class="dbf-prob"><p class="dbf-card-tag">Problem</p><h3>{it[0]}</h3><p>{it[1]}</p></div>
+        <span class="dbf-arrow" aria-hidden="true"></span><div class="dbf-fix"><p class="dbf-card-tag">What we did</p><h3>{it[2]}</h3><p>{it[3]}</p></div></li>
+    ))}
+  </ol>
+</Sec>

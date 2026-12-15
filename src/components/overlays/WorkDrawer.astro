@@ -1,0 +1,17 @@
+---
+// My Work from a page: every case study one tap away, without going back to the room. The script fills the list.
+interface Props { t: { kicker: string; title: string; back: string } }
+const { t } = Astro.props;
+---
+<div class="drawer-wrap" id="drawerWrap" hidden>
+  <div class="drawer-scrim" data-drawer-close></div>
+  <section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-grip" aria-hidden="true"><i></i></div>
+    <header class="drawer-head">
+      <div><span class="drawer-kicker">{t.kicker}</span><h2 class="drawer-title" id="drawerTitle" tabindex="-1">{t.title}</h2></div>
+      <button class="drawer-x" type="button" data-drawer-close>Close <kbd>Esc</kbd></button>
+    </header>
+    <nav class="drawer-list" id="drawerList" aria-label="Case studies"></nav>
+    <footer class="drawer-foot"><a class="drawer-room" href="#lobby">&larr; {t.back}</a><span class="drawer-keys" aria-hidden="true"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open</span></footer>
+  </section>
+</div>

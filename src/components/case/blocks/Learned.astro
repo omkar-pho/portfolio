@@ -1,0 +1,13 @@
+---
+// What we learned: the research insights, numbered.
+import Sec from "../Sec.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "learned" }>; n: number; id: string }
+const { b, n, id } = Astro.props;
+---
+<Sec n={n} label={b.label || "What we learned"} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><ol class="dbf-insights">
+    {b.items.map((it, i) => <li class="rv" style={delay(i)} id={`${id}-i${i + 1}`}><span class="dbf-num">{i + 1}</span><h3>{it[0]}</h3><p>{it[1]}</p></li>)}
+  </ol>
+</Sec>

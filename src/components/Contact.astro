@@ -1,0 +1,22 @@
+---
+// Get in Touch: name, email (so Omkar can reply) and the requirement, then his email and profiles.
+// The script in src/scripts/portfolio.js checks the fields and sends the note.
+import type { CollectionEntry } from "astro:content";
+interface Props { contact: CollectionEntry<"contact">["data"]; email: string; formKey: string; links: { label: string; href?: string }[] }
+const { contact, email, formKey, links } = Astro.props;
+const f = contact.fields;
+const desc = (id: string, hint: string) => (hint ? id + "Hint " : "") + id + "Err";
+---
+<h1 class="big" id="sheetTitle" tabindex="-1">{contact.title}</h1><p class="lead">{contact.lead}</p>
+<form class="ct" id="ctForm" novalidate>
+  <div class="ct-f"><div class="ct-lab"><label for="ctName">{f.name.label}</label>{f.name.hint && <span class="ct-hint" id="ctNameHint">{f.name.hint}</span>}</div>
+    <input type="text" autocomplete="name" maxlength="80" id="ctName" name="name" aria-describedby={desc("ctName", f.name.hint)} required><p class="ct-err" id="ctNameErr"></p></div>
+  <div class="ct-f"><div class="ct-lab"><label for="ctEmail">{f.email.label}</label>{f.email.hint && <span class="ct-hint" id="ctEmailHint">{f.email.hint}</span>}</div>
+    <input type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" id="ctEmail" name="email" aria-describedby={desc("ctEmail", f.email.hint)} required><p class="ct-err" id="ctEmailErr"></p></div>
+  <div class="ct-f ct-wide"><div class="ct-lab"><label for="ctNeed">{f.message.label}</label>{f.message.hint && <span class="ct-hint" id="ctNeedHint">{f.message.hint}</span>}</div>
+    <textarea rows="5" maxlength="3000" id="ctNeed" name="message" aria-describedby={desc("ctNeed", f.message.hint)} required></textarea><p class="ct-err" id="ctNeedErr"></p></div>
+  <input class="ct-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="ct-row"><button class="game-go ct-send" type="submit">{contact.send}</button><p class="ct-note" id="ctNote">{formKey ? "" : contact.mailNote}</p></div></form>
+<div class="ct-done" id="ctDone" tabindex="-1" hidden></div>
+<div class="blk"><h2>{contact.emailHeading}</h2><div class="blk-body"><div class="email-row"><span class="email">{email}</span><button class="copy" type="button" data-copy>Copy email</button></div></div></div>
+<div class="blk"><h2>{contact.elsewhereHeading}</h2><div class="blk-body"><ul class="links">{links.map((l) => <li><a href={l.href}>{l.label} ↗</a></li>)}</ul></div></div>

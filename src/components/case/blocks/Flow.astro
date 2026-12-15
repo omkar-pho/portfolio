@@ -1,0 +1,22 @@
+---
+// A task flow as numbered steps: the person's steps are tinted, the system's are plain (the step's first value says whose).
+import Sec from "../Sec.astro";
+import Stage from "../Stage.astro";
+import Pic from "../Pic.astro";
+import WinBar from "../WinBar.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "flow" }>; n: number }
+const { b, n } = Astro.props;
+---
+<Sec n={n} label={b.label} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><ol class={"dbf-flow" + (b.steps.length === 6 ? " c6" : "")}>
+    {b.steps.map((s, i) => <li class={"rv " + s[0]} style={delay(i % 5)}><span class="dbf-flow-k"><b>{i + 1}</b>{b.who[s[0]]}</span><h3>{s[1]}</h3>{s[2] && <p>{s[2]}</p>}</li>)}
+  </ol>
+  {b.shots && <div class="dbf-flow-shots"><Stage shots={b.shots} /></div>}
+  {b.wins && (
+    <div class="dbf-flow-wins">
+      {b.wins.map((x, k) => <figure class="dbf-fw rv" style={delay(k)}><div class="dbf-win"><WinBar /><Pic x={[x[0], x[1], x[2], x[4]]} /></div><figcaption><b>{x[3][0]}</b> {x[3][1]}</figcaption></figure>)}
+    </div>
+  )}
+</Sec>

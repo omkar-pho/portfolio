@@ -1,0 +1,51 @@
+[
+  {
+    "id": "augmont",
+    "order": 1,
+    "tag": "Fintech",
+    "title": "Augmont",
+    "line": "One-stop digital gold app. 10% more sign-ups.",
+    "color": "#B8892A",
+    "tint": "#F0CD7A",
+    "text": "#1C1A17",
+    "icon": "gold",
+    "peek": "img/aug-home-long.webp"
+  },
+  {
+    "id": "realization-tech",
+    "order": 2,
+    "tag": "B2B SaaS",
+    "title": "Realization Tech",
+    "line": "Enterprise project tool, simplified for clients.",
+    "color": "#DA6F3A",
+    "tint": "#F4A877",
+    "text": "#1C1A17",
+    "icon": "gantt",
+    "peek": "img/rt-home.webp",
+    "wide": true
+  },
+  {
+    "id": "fedex-kyc",
+    "order": 3,
+    "tag": "Onboarding",
+    "title": "FedEx KYC",
+    "line": "eKYC as one guided route. 22% faster.",
+    "color": "#5E3FB0",
+    "tint": "#BCA6F2",
+    "text": "#F2EDE3",
+    "icon": "idcard",
+    "peek": "img/fdx-home.webp"
+  },
+  {
+    "id": "bihar-krishi",
+    "order": 4,
+    "tag": "GovTech",
+    "title": "Bihar Krishi",
+    "line": "Advice, schemes and prices for farmers, in one app.",
+    "color": "#3B8452",
+    "tint": "#9ED6AE",
+    "text": "#F2EDE3",
+    "icon": "sprout",
+    "peek": "img/bk-home-long.webp"
+  }
+]

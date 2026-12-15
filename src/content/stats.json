@@ -1,0 +1,50 @@
+[
+  {
+    "id": "experience",
+    "order": 1,
+    "tag": "Experience",
+    "value": 5,
+    "plus": true,
+    "unit": "years",
+    "color": "#B8892A",
+    "tint": "#E9CD8C",
+    "icon": "hourglass"
+  },
+  {
+    "id": "projects",
+    "order": 2,
+    "tag": "Projects worked on",
+    "value": 20,
+    "plus": true,
+    "color": "#DA6F3A",
+    "tint": "#F2B48C",
+    "icon": "stack"
+  },
+  {
+    "id": "team",
+    "order": 3,
+    "tag": "Members managed",
+    "value": 10,
+    "plus": true,
+    "color": "#5E3FB0",
+    "tint": "#C8B6F4",
+    "icon": "team"
+  },
+  {
+    "id": "football",
+    "order": 4,
+    "tag": "Football players loved",
+    "value": 1,
+    "color": "#3B8452",
+    "tint": "#9FD9AE",
+    "icon": "ball",
+    "link": {
+      "href": "https://youtu.be/mmeLCAP74KA",
+      "label": "Football players loved: 1. Watch the video on YouTube"
+    },
+    "tip": {
+      "title": "CR7",
+      "text": "Suiiiii!"
+    }
+  }
+]

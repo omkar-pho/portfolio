@@ -1,0 +1,24 @@
+---
+// How I ran it: the steps, and where there is one, a bar of every feature by kind.
+import Sec from "../Sec.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "process" }>; n: number }
+const { b, n } = Astro.props;
+const inv = b.inv;
+const total = inv ? inv.groups.reduce((t, g) => t + g[2], 0) : 0;
+const cells: { cls: string; i: number }[] = [];
+if (inv) { let ci = 0; inv.groups.forEach((g) => { for (let k = 0; k < g[2]; k++) cells.push({ cls: g[0], i: ci++ }); }); }
+---
+<Sec n={n} label={b.label || "How I ran it"} h={b.h}>
+  <ol class="dbf-route">
+    {b.steps.map((st, i) => <li class="rv" style={delay(i)}><span class="dbf-step">{i + 1}</span><b>{st[0]}</b><p>{st[1]}</p></li>)}
+  </ol>
+  {inv && (
+    <div class="dbf-inv rv"><p class="dbf-card-tag">{inv.t} · <span class="dbf-n">{total}</span> features</p>
+      <div class="dbf-inv-bar" role="img" aria-label={inv.groups.map((g) => g[2] + " " + g[1].toLowerCase()).join(", ")}>{cells.map((c) => <i class={c.cls} style={`--i:${c.i}`}></i>)}</div>
+      <ul class="dbf-inv-key">{inv.groups.map((g) => <li><i class={g[0]}></i><b>{g[2]}</b>{g[1]}</li>)}</ul>
+      <p class="dbf-note">{inv.p}</p></div>
+  )}
+  {b.note && <p class="dbf-p dbf-proc-note rv">{b.note}</p>}
+</Sec>

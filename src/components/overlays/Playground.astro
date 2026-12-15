@@ -1,0 +1,26 @@
+---
+// The Playground, opened from the arcade machine in the room. Before a game opens it says plainly that it leaves the portfolio.
+import GameCard from "./GameCard.astro";
+interface Props {
+  games: { id: string; name: string; color: string; icon: string; blurb: string }[];
+  t: { title: string; intro: string; leaving: string; opensOn: string; staysOpen: string; open: string; stay: string };
+}
+const { games, t } = Astro.props;
+---
+<div class="play-wrap" id="playWrap" hidden>
+  <div class="play-backdrop" data-play-close></div>
+  <section class="play" role="dialog" aria-modal="true" aria-labelledby="playTitle">
+    <div class="play-head">
+      <div><h2 id="playTitle" tabindex="-1">{t.title}</h2><p>{t.intro}</p></div>
+      <button class="play-x" type="button" data-play-close aria-label="Close the Playground">✕</button>
+    </div>
+    <div class="play-list" id="playList">
+      {games.map((g) => <GameCard {...g} />)}
+    </div>
+    <div class="leave" id="leave" hidden>
+      <p class="leave-t">{t.leaving}</p>
+      <p class="leave-s"><span id="leaveName"></span> {t.opensOn} <span id="leaveHost"></span>. {t.staysOpen}</p>
+      <div class="leave-row"><a class="leave-go" id="leaveGo" href="#" target="_blank" rel="noopener">{t.open}</a><button class="leave-stay" type="button" id="leaveStay">{t.stay}</button></div>
+    </div>
+  </section>
+</div>

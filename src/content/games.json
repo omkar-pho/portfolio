@@ -1,0 +1,4 @@
+[
+  {"id": "hukum", "order": 1, "name": "Hukum", "url": "https://detail-sweet-77393392.figma.site", "color": "#2E7D4F", "icon": "spade", "blurb": "A trump card game. Play a quick 1v1 duel or a 4-player team battle against computer opponents."},
+  {"id": "duck", "order": 2, "name": "Duck Fun", "url": "https://quota-adjust-12661917.figma.site", "color": "#2F5BD3", "icon": "duck", "blurb": "A pixel shooting game with music, difficulty levels and 60-second rounds."}
+]

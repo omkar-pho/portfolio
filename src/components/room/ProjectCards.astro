@@ -1,0 +1,11 @@
+---
+// The four project cards down the left of the room, with the scrim and announcement used when My Work lights them up.
+import ProjectCard from "./ProjectCard.astro";
+interface Props { projects: { id: string; tag: string; title: string; line: string; color: string; tint: string; icon: string }[] }
+const { projects } = Astro.props;
+---
+<div class="spot-scrim" aria-hidden="true"></div>
+<p class="sr" id="spotSay" role="status"></p>
+<aside class="cards" aria-label="Projects">
+  {projects.map((p) => <ProjectCard {...p} />)}
+</aside>

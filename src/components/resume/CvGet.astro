@@ -1,0 +1,7 @@
+---
+// Download the résumé PDF, or open it in a new tab.
+interface Props { pdf: string; file: string; size: string }
+const { pdf, file, size } = Astro.props;
+---
+<div class="cv-get"><a class="cv-btn pri" href={pdf} download={file}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+  <a class="cv-btn" href={pdf} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>Open in a new tab</a><span class="cv-meta">{size}</span></div>

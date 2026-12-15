@@ -1,0 +1,13 @@
+---
+// A still before and after: two screens side by side, each with its tag. Wide ones are desktop pages in browser windows.
+import Pic from "./Pic.astro";
+import WinBar from "./WinBar.astro";
+interface Props { b: { wide?: boolean; old: readonly unknown[]; now: readonly unknown[]; cap?: string } }
+const { b } = Astro.props;
+const sides = [[b.old, "Before", "b"], [b.now, "After", "a"]] as const;
+---
+<div class={"dbf-pair" + (b.wide ? " wide" : "") + " rv"}><div class="dbf-pair-row">
+  {sides.map(([x, tag, k]) => (
+    <figure class="dbf-pair-item"><span class={"dbf-ba-tag " + k}>{tag}</span>{b.wide ? <div class="dbf-win"><WinBar /><Pic x={x} /></div> : <Pic x={x} />}</figure>
+  ))}
+</div>{b.cap && <p class="dbf-cap">{b.cap}</p>}</div>

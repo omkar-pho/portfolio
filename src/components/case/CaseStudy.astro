@@ -1,0 +1,36 @@
+---
+// A case study page as it opens on the laptop: the hero, the Deep dive / Highlights switch with each one's reading
+// time, both views, and the link to the next case study. The page puts it in a <template>; the script copies it onto
+// the laptop screen when the case opens. The deep dive and Highlights come in as the "deep" and "quick" slots.
+import Pic from "./Pic.astro";
+import { mins, type Case } from "../../lib/case";
+interface Props { c: Case; color: string; text: string; next: { id: string; name: string } }
+const { c, color, text, next } = Astro.props;
+const deep = await Astro.slots.render("deep");
+const quick = Astro.slots.has("quick") ? await Astro.slots.render("quick") : "";
+const pc = `--pc:${color};--pt:${text}`;
+const hero = c.hero;
+---
+<div class="dbf-progress" aria-hidden="true"><i></i></div><header class="lap-hero dbf-hero" style={pc}>
+  <div class="lap-hero-top"><span class="lap-kicker">Case study</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>
+  <div class="dbf-hero-main"><div class="dbf-hero-text"><p class="lap-domain">{c.domain}</p>
+    <h1 class="case-title" id="sheetTitle" tabindex="-1">{c.name}</h1><p class="case-lede">{c.lede}</p>
+    <ul class="dbf-chips" style={`--n:${c.chips.length}`}>{c.chips.map((x) => <li><b data-n={x[0]}>{x[0]}</b><span>{x[1]}</span></li>)}</ul></div>
+    {hero.wins ? (
+      <div class="dbf-hwins">{hero.wins.map((x, k) => <figure class={"dbf-hwin k" + k} style={`--sp:${[26, -14][k % 2]}`}><span class="dbf-hwin-bar" aria-hidden="true"><i></i><i></i><i></i></span><Pic x={x} lazy={false} /></figure>)}</div>
+    ) : hero.shots ? (
+      <div class="dbf-hshots">{hero.shots.map((x, k) => <figure class={"dbf-hcard k" + k} style={`--sp:${[22, -16, 30][k % 3]}`}><Pic x={x} lazy={false} /></figure>)}</div>
+    ) : <figure class="dbf-shot"><img src={hero.src} width={hero.w} height={hero.h} alt={hero.alt}></figure>}
+  </div>
+</header>
+<div class="lap-content dbf" style={pc}><div class="case-top"><a class="back" href="#work">← All work</a>
+  {quick && (
+    <div class="dbf-mode" role="group" aria-label="How to read this case study" data-on="deep">
+      <button type="button" data-mode="deep" aria-pressed="true"><b>Deep dive</b><span><i>{mins(deep)}</i> min read</span></button>
+      <button type="button" data-mode="quick" aria-pressed="false"><b>Highlights</b><span><i>{mins(quick)}</i> min look</span></button></div>
+  )}
+  {c.draft && <p class="draft-note">{c.draft}</p>}</div>
+  <div class="dbf-view" data-view="deep"><Fragment set:html={deep} /></div>
+  {quick && <div class="dbf-view" data-view="quick" hidden><Fragment set:html={quick} /></div>}
+  <div class="case-foot"><a class="next-case dbf-next" href={"#" + next.id}><span>Next</span><span>{next.name}</span></a></div>
+</div>

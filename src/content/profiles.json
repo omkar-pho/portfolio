@@ -1,0 +1,5 @@
+[
+  {"id": "linkedin", "order": 1, "label": "LinkedIn", "icon": "linkedin", "href": "https://www.linkedin.com/in/omkar-phopale-op/"},
+  {"id": "behance", "order": 2, "label": "Behance", "icon": "behance", "href": "https://www.behance.net/omkarphopale"},
+  {"id": "email", "order": 3, "label": "Copy email", "ariaLabel": "Copy email address", "icon": "mail"}
+]

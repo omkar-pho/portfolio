@@ -1,0 +1,10 @@
+---
+import Stat from "./Stat.astro";
+interface Props { stats: any[] }
+const { stats } = Astro.props;
+---
+<div class="plate" aria-label="Key facts">
+  <ul class="plate-stats" role="list">
+    {stats.map((s) => <Stat {...s} />)}
+  </ul>
+</div>

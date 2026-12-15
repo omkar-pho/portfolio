@@ -1,0 +1,232 @@
+{
+  "augmont": {
+    "screens": [
+      "img/aug-home-long.webp",
+      "img/aug-invest.webp",
+      "img/aug-journey.webp",
+      "img/aug-round.webp",
+      "img/aug-rate.webp",
+      "img/aug-away.webp",
+      "img/aug-gift.webp",
+      "img/aug-pause.webp"
+    ],
+    "tour": {
+      "src": "img/aug-invest.webp",
+      "stops": [
+        [
+          0.051,
+          0.08,
+          0.949,
+          0.19,
+          "Rupees and grams, side by side",
+          "The portfolio leads with its value and gain, then what you own in grams of gold and Gold+."
+        ],
+        [
+          0.051,
+          0.208,
+          0.949,
+          0.41,
+          "A price you can act on",
+          "Today's rate and this month's change, a chart from a day to ten years, a price alert, and a plain nudge about whether to buy."
+        ],
+        [
+          0.051,
+          0.428,
+          0.949,
+          0.482,
+          "The gold you've bought",
+          "My Vault keeps track of the physical gold you've bought, with what it's worth."
+        ],
+        [
+          0.051,
+          0.5,
+          0.949,
+          0.757,
+          "Every SIP at a glance",
+          "Each SIP shows its goal, amount and frequency, whether it's active, and what's gone in next to what it's worth now."
+        ],
+        [
+          0.051,
+          0.775,
+          0.949,
+          0.941,
+          "Targets that count down",
+          "Saving towards a gold coin shows the savings so far, an estimated completion date and the grams still to go."
+        ]
+      ]
+    },
+    "data": true,
+    "sys": "img/aug-comps.webp"
+  },
+  "realization-tech": {
+    "screens": [
+      "img/rt-home.webp",
+      "img/rt-dash.webp",
+      "img/rt-plan.webp",
+      "img/rt-pipe.webp",
+      "img/rt-config.webp"
+    ],
+    "wf": [
+      "img/rt-home-wf.webp",
+      "img/rt-dash-wf.webp"
+    ],
+    "tour": {
+      "src": "img/rt-dash.webp",
+      "stops": [
+        [
+          0.006,
+          0.073,
+          0.167,
+          0.663,
+          "One sidebar for every module",
+          "Home, Dashboard, Planning, Pipeline, tasks, issues and settings sit in one list, with pinned projects below."
+        ],
+        [
+          0.194,
+          0.234,
+          0.972,
+          0.5,
+          "The key numbers in one panel",
+          "Health, criticality, velocity, delay, users, task completion, and resource and finance reports, each opening its detail."
+        ],
+        [
+          0.21,
+          0.287,
+          0.46,
+          0.47,
+          "Health and criticality first",
+          "Project health with a link to its fever chart, and criticality split into red, orange and yellow."
+        ],
+        [
+          0.194,
+          0.527,
+          0.972,
+          0.922,
+          "Every department on one timeline",
+          "The Project Control Room lays departments out on a Gantt view, with a Today marker and how many days each is running late."
+        ]
+      ]
+    }
+  },
+  "fedex-kyc": {
+    "screens": [
+      "img/fdx-home.webp",
+      "img/fdx-consignee.webp",
+      "img/fdx-docsel.webp",
+      "img/fdx-docs.webp",
+      "img/fdx-decline.webp",
+      "img/fdx-req.webp",
+      "img/fdx-faq.webp"
+    ],
+    "wf": [
+      "img/fdx-wf-importer.webp",
+      "img/fdx-wf-iec.webp",
+      "img/fdx-wf-upload.webp"
+    ],
+    "sys": "img/fdx-comps.webp",
+    "tour": {
+      "src": "img/fdx-home.webp",
+      "stops": [
+        [
+          0.025,
+          0.06,
+          0.62,
+          0.128,
+          "One question to start",
+          "The microsite asks what you're looking for, then offers three clear routes."
+        ],
+        [
+          0.025,
+          0.171,
+          0.975,
+          0.357,
+          "Submit KYC",
+          "New customers start here, to send their KYC documents for the first time."
+        ],
+        [
+          0.025,
+          0.377,
+          0.975,
+          0.563,
+          "Update KYC",
+          "Registered customers come back here to finish a submission they started."
+        ],
+        [
+          0.025,
+          0.582,
+          0.975,
+          0.769,
+          "Submit AD Code",
+          "Registered customers add their Authorized Dealer code here."
+        ],
+        [
+          0.667,
+          0.884,
+          0.975,
+          0.945,
+          "Ask FedEx",
+          "Help stays a tap away."
+        ]
+      ]
+    }
+  },
+  "bihar-krishi": {
+    "screens": [
+      "img/bk-home-long.webp",
+      "img/bk-w-today.webp",
+      "img/bk-w-advisory.webp",
+      "img/bk-w-wheat.webp",
+      "img/bk-s-search.webp",
+      "img/bk-s-detail.webp",
+      "img/bk-s-dbt.webp",
+      "img/bk-m-mandi.webp",
+      "img/bk-m-price.webp",
+      "img/bk-m-location.webp"
+    ],
+    "tour": {
+      "src": "img/bk-home-long.webp",
+      "stops": [
+        [
+          0.025,
+          0.043,
+          0.975,
+          0.095,
+          "Search by voice, in your language",
+          "Type or speak to search schemes and fertilisers, switch the language, and see your district's weather."
+        ],
+        [
+          0.025,
+          0.182,
+          0.975,
+          0.372,
+          "Schemes up front",
+          "Categories run along the top. Under Schemes, tiles show how many there are, which you've applied for, which you're eligible for, and open grievances."
+        ],
+        [
+          0.025,
+          0.382,
+          0.975,
+          0.46,
+          "Fertiliser stock nearby",
+          "How much DAP, potash and urea is available nearby, in metric tonnes."
+        ],
+        [
+          0.025,
+          0.469,
+          0.975,
+          0.594,
+          "Today's mandi prices",
+          "Crop prices per quintal at a nearby mandi, each marked up or down."
+        ],
+        [
+          0.025,
+          0.886,
+          0.975,
+          0.929,
+          "Radio on the home screen",
+          "Bihar Krishi Radio streams right from the home screen."
+        ]
+      ]
+    }
+  }
+}

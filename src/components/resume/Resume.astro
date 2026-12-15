@@ -1,0 +1,30 @@
+---
+// The résumé, as it reads in the PDF, so people can read and search it on the page.
+// The dates (the career bar, how long at each company, years in UX) are worked out for the day the site was built,
+// and again in the browser when the résumé opens, so "Present" always runs to this month.
+import CvSection from "./CvSection.astro";
+import CvGet from "./CvGet.astro";
+import CvCompany from "./CvCompany.astro";
+import { cvDates, span } from "../../lib/resume";
+import type { CollectionEntry } from "astro:content";
+interface Props { cv: CollectionEntry<"resume">["data"]; t: CollectionEntry<"ui">["data"]["resume"] }
+const { cv, t } = Astro.props;
+const d = cvDates(cv);
+const get = { pdf: cv.pdf, file: cv.file, size: cv.size };
+---
+<header class="cv-head"><h1 class="big" id="sheetTitle" tabindex="-1">{t.title}</h1>
+  <ul class="cv-facts"><li>{cv.where}</li><li>{cv.role}, {cv.at}</li><li><span><b>{d.years}+</b> {t.years}</span></li></ul>
+  <p class="lead">{cv.summary}</p><CvGet {...get} /></header>
+<CvSection h={t.career} note={cv.start[0] + "–now"}><div class="cv-bar" aria-hidden="true"><Fragment set:html={d.bar} /></div><div class="cv-ticks" aria-hidden="true"><Fragment set:html={d.ticks} /></div>
+  <ol class="cv-key">{d.roles.map(({ co, r }) => <li><i style={`--c:${r[3]}`}></i><b>{r[0]}</b><span>{co.name} · {span(r)}</span></li>)}</ol></CvSection>
+<div class="cv-grid"><CvSection h={t.experience} note={d.roles.length + " roles · " + cv.cos.length + " companies"}><div class="cv-cos">{cv.cos.map((co, i) => <CvCompany co={co} dur={d.cos[i]} />)}</div></CvSection>
+  <aside class="cv-side" aria-label="Skills, education and languages">
+    <CvSection h={t.skills}>{cv.skills.map((g) => <div class="cv-skill"><span>{g[0]}</span><ul class="cv-tags">{g[1].map((t) => <li>{t}</li>)}</ul></div>)}</CvSection>
+    <CvSection h={t.education}><ul class="cv-stack">{cv.edu.map((e) => <li><b>{e[0]}</b><span class="cv-yr">{e[2]}</span><span>{e[1]}</span></li>)}</ul></CvSection>
+    <CvSection h={t.certs}><ul class="cv-stack">{cv.certs.map((c) => <li><b>{c}</b></li>)}</ul></CvSection>
+    <CvSection h={t.languages}><ul class="cv-stack">
+      {cv.langs.map((l) => <li><b>{l[0]}</b><small>{l[1]}</small><span class="cv-meter" role="img" aria-label={l[0] + ": " + l[1]}>{[0, 1, 2, 3, 4, 5].map((i) => <i class={i < l[2] ? "on" : ""}></i>)}</span></li>)}
+    </ul></CvSection>
+    <CvSection h={t.offClock}><ul class="cv-tags soft">{cv.traits.map((t) => <li>{t}</li>)}</ul></CvSection>
+  </aside></div>
+<section class="cv-end"><div><h2>{t.endTitle}</h2><p>{t.endText}</p></div><CvGet {...get} /></section>

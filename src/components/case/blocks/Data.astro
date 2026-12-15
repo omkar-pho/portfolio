@@ -1,0 +1,9 @@
+---
+// The numbers: crops of the data-heavy screens, each saying what it's for.
+import Sec from "../Sec.astro";
+import DataTiles from "../DataTiles.astro";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "data" }>; n: number }
+const { b, n } = Astro.props;
+---
+<Sec n={n} label={b.label} h={b.h}><p class="dbf-p rv">{b.p}</p><DataTiles items={b.items} /></Sec>

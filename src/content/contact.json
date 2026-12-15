@@ -1,0 +1,15 @@
+{
+  "contact": {
+    "title": "Let's talk.",
+    "lead": "Hiring, or have a project in mind? Tell me what you need and I'll get back to you.",
+    "fields": {
+      "name": { "label": "Your name", "hint": "" },
+      "email": { "label": "Your email", "hint": "So I can reply." },
+      "message": { "label": "Your requirement", "hint": "A role, a project, or a problem you're working on." }
+    },
+    "send": "Send",
+    "mailNote": "Opens your email app with this ready to send.",
+    "emailHeading": "Or email me",
+    "elsewhereHeading": "Elsewhere"
+  }
+}

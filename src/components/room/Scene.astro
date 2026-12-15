@@ -1,0 +1,8 @@
+---
+// The 3D room fills the back of the page (drawn by src/scripts/lobby.js). If the browser can't run 3D, a still
+// pixel face and a note show instead.
+interface Props { label: string; no3d: string }
+const { label, no3d } = Astro.props;
+---
+<canvas id="scene" aria-label={label} role="img" tabindex="0"></canvas>
+<div class="no3d" id="no3d"><div><canvas class="pix" id="fallbackFace" width="18" height="22"></canvas><p>{no3d}</p></div></div>

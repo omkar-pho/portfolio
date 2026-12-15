@@ -1,0 +1,13 @@
+---
+// One key fact on the plate at the bottom of the room. The number counts up when the room opens. A stat with a link
+// opens it (the whole tile is the link) and can carry a tooltip.
+interface Props {
+  id: string; tag: string; value: number; plus?: boolean; unit?: string; color: string; tint: string; icon: string;
+  link?: { href: string; label: string }; tip?: { title: string; text: string };
+}
+const { id, tag, value, plus, unit, color, tint, icon, link, tip } = Astro.props;
+const tipId = "fanTip"; // the linked stat is the "fan" tile
+---
+<li class={"stat" + (link ? " fan" : "")} style={`--c:${color};--t:${tint}`}>{link && <a class="fan-go" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} aria-describedby={tip ? tipId : undefined}></a>}<span class="stat-art"><canvas class="pix" data-icon={icon} aria-hidden="true"></canvas></span>
+  <span class="stat-text"><span class="stat-tag">{tag}</span><span class="stat-val"><b class="stat-n" data-to={value}>{value}</b>{plus && "+"}{unit && <small>{unit}</small>}</span></span>
+  {tip && <span class="fan-tip" id={tipId} role="tooltip"><strong>{tip.title}</strong><em>{tip.text}</em></span>}</li>

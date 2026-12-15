@@ -1,0 +1,96 @@
+---
+// Highlights: the same project told mostly in screens, with a different rhythm in each part: the key screens pan past
+// as you scroll, one screen gets a guided look stop by stop, wireframes wipe into the final, and the result closes on
+// a big number. Every screen in it opens larger in the screen viewer.
+import type { CollectionEntry } from "astro:content";
+import Tldr from "./Tldr.astro";
+import HlShot from "./HlShot.astro";
+import HlPart from "./HlPart.astro";
+import BeforeAfter from "./BeforeAfter.astro";
+import StillPair from "./StillPair.astro";
+import DataTiles from "./DataTiles.astro";
+import WinBar from "./WinBar.astro";
+import { collectPics, words, alt, type Case } from "../../lib/case";
+import { two } from "../../lib/format";
+interface Props { c: Case; q: CollectionEntry<"highlights">["data"]; t: CollectionEntry<"ui">["data"]["highlights"] }
+const { c, q, t } = Astro.props;
+
+const pics = collectPics(c); // every picture of the case study by file, so Highlights reuses them as they are
+let k = 0; // screens are numbered in the order they appear (the wireframe fan counts from 0 again)
+const shot = (src: string, kind = "", rv?: boolean) => { const x = pics[src]; return x ? { x, k: k++, kind, rv } : null; };
+
+const cx = c.blocks.find((b) => b.type === "context");
+const ba = cx && cx.compare ? "compare" : cx && cx.pair ? "pair" : "";
+
+// the key screens: a row that pans sideways while you scroll down; a counter says which one is in the middle
+const first = pics[q.screens[0]], wideSet = !!(first && first[1] > first[2]), ns = q.screens.length;
+const reel = q.screens.map((s) => shot(s, "", false));
+
+// one screen, stop by stop: the frame zooms and scrolls to each part as its note comes into view
+const tx = q.tour && pics[q.tour.src];
+
+// the numbers, where the case study has a data section
+const dataB = q.data ? c.blocks.find((b) => b.type === "data") : undefined;
+
+// wireframes: desktop ones wipe into their final screen as you scroll past; phone ones fan out like a hand of cards
+const finals: Record<string, [any[], string]> = {};
+c.blocks.forEach((b) => { if (b.type === "moves") b.items.forEach((mv) => { if (mv.pip) finals[mv.pip.wf[0]] = [mv.pip.now, mv.t]; }); });
+const wfWide = !!(q.wf && pics[q.wf[0]] && pics[q.wf[0]][1] > pics[q.wf[0]][2]);
+const wipes = q.wf && wfWide ? q.wf.map((src) => {
+  const wf = pics[src], f = finals[src]; if (!wf || !f) return null;
+  return { wf, now: f[0], t: f[1], nm: (words(wf)[0] || "Screen").replace(/ wireframe$/i, "") };
+}) : null;
+if (q.wf && !wfWide) k = 0;
+const fan = q.wf && !wfWide ? q.wf.map((s) => shot(s, "wf", false)) : null;
+const sys = q.sys ? shot(q.sys) : null;
+
+const o = c.outcome, mods = o.modules || [];
+// the parts are numbered in the order they appear
+let m = 0;
+const parts = { ba: ba ? ++m : 0, reel: ++m, tour: tx ? ++m : 0, data: dataB ? ++m : 0, wf: q.wf ? ++m : 0, sys: q.sys ? ++m : 0, out: ++m };
+---
+<div class="hl"><Tldr items={c.tldr} />
+  {ba && cx && (
+    <HlPart n={parts.ba} tag="Before and after"><div class="hl-ba">
+      {cx.compare ? <BeforeAfter b={cx.compare} tags={["Before", "After"]} label={cx.compare.label || "Compare the old and new design: 0 shows the new one, 100 the old one"} /> : cx.pair ? <StillPair b={cx.pair} /> : null}
+    </div></HlPart>
+  )}
+  <HlPart n={parts.reel} tag="Key screens" cls="hl-reel-sec"><div class={"hl-reel" + (wideSet ? " wide" : "")} data-n={ns}><div class="hl-reel-pin"><div class="hl-reel-track">
+    {reel.map((s) => s && <HlShot {...s} />)}</div>
+    <div class="hl-reel-bar" aria-hidden="true"><span class="hl-reel-count"><b>01</b> / {two(ns)}</span><span class="hl-reel-prog"><i></i></span><span class="hl-reel-hint">{t.keepScrolling}</span></div></div></div>
+  </HlPart>
+  {tx && q.tour && (
+    <HlPart n={parts.tour} tag="Up close"><div class={"hl-tour" + (tx[1] > tx[2] ? " wide" : "")}><div class="hl-tour-stage"><div class="hl-tour-frame" style={`--ar:${tx[1]}/${tx[2]}`}>
+      {tx[1] > tx[2] && <WinBar />}<div class="hl-tour-view"><img class="hl-tour-img" src={tx[0]} width={tx[1]} height={tx[2]} loading="lazy" alt={alt(tx)}>
+      <span class="hl-tour-box" aria-hidden="true"></span></div></div></div><ol class="hl-tour-steps">
+      {q.tour.stops.map((s, i) => <li class={"hl-tour-step" + (i ? "" : " on")} data-r={s.slice(0, 4).join(",")}><span class="hl-tour-n">{two(i + 1)}</span><h3>{s[4]}</h3><p>{s[5]}</p></li>)}
+    </ol></div></HlPart>
+  )}
+  {dataB && dataB.type === "data" && <HlPart n={parts.data} tag="The numbers"><p class="dbf-p rv">{dataB.p}</p><DataTiles items={dataB.items} hl /></HlPart>}
+  {q.wf && (
+    <HlPart n={parts.wf} tag="From the wireframes">
+      {wipes ? (
+        <div class="hl-wipes">
+          {wipes.map((w) => w && (
+            <figure class="hl-wipe rv"><div class="dbf-win"><WinBar /><div class="hl-wipe-view" style={`aspect-ratio:${w.now[1]}/${w.now[2]}`}>
+              <img class="hl-wipe-wf" src={w.wf[0]} width={w.wf[1]} height={w.wf[2]} loading="lazy" alt={alt(w.wf)}>
+              <img class="hl-wipe-now" src={w.now[0]} width={w.now[1]} height={w.now[2]} loading="lazy" alt={alt(w.now)}>
+              <span class="hl-wipe-line" aria-hidden="true"></span><span class="dbf-ba-tag b">Wireframe</span><span class="dbf-ba-tag a">Final</span></div></div>
+              <figcaption><b>{w.nm}</b><span>{w.t}</span></figcaption></figure>
+          ))}
+        </div>
+      ) : <div class="hl-fan rv" style={`--n:${q.wf.length}`}>{fan && fan.map((s) => s && <HlShot {...s} />)}</div>}
+    </HlPart>
+  )}
+  {q.sys && <HlPart n={parts.sys} tag="Visual system"><div class="hl-sys">{sys && <HlShot {...sys} />}</div></HlPart>}
+  <HlPart n={parts.out} tag="Outcome">
+    {o.kpi && <p class="dbf-kpi rv"><b class="hl-count" data-n={o.kpi[0]}>{o.kpi[0]}</b><span>{o.kpi[1]}</span></p>}
+    <p class="dbf-p rv">{o.p}</p>
+    {mods.length > 0 && (
+      <div class="hl-ticker" aria-label={"What was designed: " + mods.join(", ")}><div class="hl-ticker-run" aria-hidden="true">
+        {[0, 1].map(() => <ul>{mods.map((t) => <li>{t}</li>)}</ul>)}
+      </div></div>
+    )}
+  </HlPart>
+  <button class="hl-more rv" type="button" data-mode="deep"><span><b>{t.deepTitle}</b><span>{t.deepText}</span></span><i aria-hidden="true">&rarr;</i></button>
+</div>

@@ -1,0 +1,12 @@
+---
+// Profile links, top right. A profile without a link is the copy-email button.
+interface Props { profiles: { id: string; label: string; ariaLabel?: string; icon: string; href?: string }[] }
+const { profiles } = Astro.props;
+---
+<nav class="rail" aria-label="Profiles">
+  <div class="rail-list">
+    {profiles.map((p) => p.href
+      ? <a class="rail-btn" href={p.href} data-tip={p.label} aria-label={p.ariaLabel || p.label}><canvas class="pix" data-icon={p.icon} aria-hidden="true"></canvas></a>
+      : <button class="rail-btn" type="button" id="railEmail" data-tip={p.label} aria-label={p.ariaLabel || p.label}><canvas class="pix" data-icon={p.icon} aria-hidden="true"></canvas></button>)}
+  </div>
+</nav>
