@@ -1,13 +1,13 @@
 ---
 // One key decision: its words, then a wireframe-to-final slider, a wireframe beside the final, one long screen that
-// scrolls in its frame, or a few staggered screens.
+// scrolls in its frame (or shows whole, when the case study has bigScreens), or a few staggered screens.
 import BeforeAfter from "../BeforeAfter.astro";
 import Pic from "../Pic.astro";
 import WinBar from "../WinBar.astro";
 import Stage from "../Stage.astro";
 import type { Block } from "../../../lib/case";
-interface Props { m: Extract<Block, { type: "moves" }>["items"][number]; i: number }
-const { m, i } = Astro.props;
+interface Props { m: Extract<Block, { type: "moves" }>["items"][number]; i: number; big?: boolean }
+const { m, i, big } = Astro.props;
 const kind = m.ba ? "has-ba" : m.pip ? "has-pip" : m.scroll ? "has-scroll" : "has-stage";
 ---
 <li class={"dbf-move " + kind + (i % 2 ? " flip" : "")}><div class="dbf-move-text rv"><p class="dbf-card-tag">{m.k || "Move"} <span class="dbf-n">{i + 1}</span></p><h3>{m.t}</h3><p>{m.p}</p></div>
@@ -16,6 +16,6 @@ const kind = m.ba ? "has-ba" : m.pip ? "has-pip" : m.scroll ? "has-scroll" : "ha
     <figure class="dbf-pip rv"><div class="dbf-pip-wf"><span class="dbf-ba-tag b">Wireframe</span><div class="dbf-win"><WinBar /><Pic x={m.pip.wf} /></div></div>
       <div class="dbf-pip-now"><span class="dbf-ba-tag a">Final</span><div class="dbf-win"><WinBar /><Pic x={m.pip.now} /></div></div><figcaption>{m.pip.cap}</figcaption></figure>
   ) : m.scroll ? (
-    <figure class="dbf-scroller rv"><div class="dbf-scroller-win"><Pic x={m.scroll} /><i class="dbf-thumb" aria-hidden="true"></i></div><figcaption>{m.scroll[4]}</figcaption></figure>
+    <figure class="dbf-scroller rv"><div class="dbf-scroller-win"><Pic x={m.scroll} /><i class="dbf-thumb" aria-hidden="true"></i></div><figcaption>{big && m.full ? m.full : m.scroll[4]}</figcaption></figure>
   ) : <Stage shots={m.shots || []} />}
 </li>

@@ -1426,3 +1426,30 @@ body.zoomed #scene{cursor:default}
 }
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}
+
+/* Bigger screens: a case study with bigScreens on (.dbf.big-screens) gives its screens the room, in the deep dive.
+   Screens go up to 400px wide (the exports are 600px, so 1.5x on a retina screen). Long screens show whole while their
+   words stay pinned beside them; rows of screens move under their words and run across the page; on phones the key
+   screens swipe at full size instead of sitting small inside cards. */
+.big-screens [data-view=deep] .dbf-scroller{width:clamp(300px,28vw,400px)}
+.big-screens [data-view=deep] .dbf-scroller-win{aspect-ratio:auto}
+.big-screens [data-view=deep] .dbf-thumb{display:none}
+.big-screens [data-view=deep] .dbf-move.has-stage,.big-screens [data-view=deep] .dbf-move.has-stage.flip{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-32);align-items:start}
+.big-screens [data-view=deep] .dbf-move.has-stage .dbf-move-text{order:0;max-width:40em}
+.big-screens [data-view=deep] .dbf-stage{grid-template-columns:repeat(3,minmax(0,400px))}
+.big-screens [data-view=deep] .dbf-flow-shots .dbf-stage{max-width:none;margin:0}
+.big-screens [data-view=deep] .dbf-data{max-width:1320px}
+@media (min-width:901px){
+  .big-screens [data-view=deep] .dbf-move.has-scroll,.big-screens [data-view=deep] .dbf-move.has-scroll.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .big-screens [data-view=deep] .dbf-move.has-scroll .dbf-move-text{position:sticky;top:var(--sp-32);max-width:30em;padding-top:var(--sp-24)}
+}
+@media (max-width:640px){
+  .big-screens [data-view=deep] .dbf-moves{flex-direction:column;align-items:stretch;gap:var(--sp-48);margin:var(--sp-24) 0 0;padding:0;overflow:visible;scroll-snap-type:none}
+  .big-screens [data-view=deep] .dbf-move{flex:none;padding:0;background:none;border:0;border-radius:0}
+  .big-screens [data-view=deep] .dbf-dots{display:none}
+  .big-screens [data-view=deep] .dbf-move .dbf-stage{display:flex;gap:var(--sp-14);margin:0 -20px;padding:var(--sp-4) var(--sp-20) var(--sp-16);overflow-x:auto;scroll-snap-type:x mandatory}
+  .big-screens [data-view=deep] .dbf-move .dbf-stage .dbf-screen{flex:0 0 72%;gap:var(--sp-10);scroll-snap-align:center}
+  .big-screens [data-view=deep] .dbf-move .dbf-screen img{border-width:2px;border-radius:16px;box-shadow:4px 4px 0 rgba(var(--ink-rgb),.16)}
+  .big-screens [data-view=deep] .dbf-move .dbf-screen figcaption{font-size:var(--fs-11-5);letter-spacing:.06em}
+  .big-screens [data-view=deep] .dbf-move .dbf-scroller{width:72%}
+}

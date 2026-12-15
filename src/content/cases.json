@@ -2,6 +2,7 @@
   "augmont": {
     "v": 2,
     "name": "Augmont",
+    "bigScreens": true,
     "domain": "Fintech · Mobile app and responsive web",
     "lede": "Turning Augmont's app into one place for digital gold: quicker to join, easier to find your way around, and with more reasons to keep saving.",
     "hero": {
@@ -284,7 +285,8 @@
               3159,
               "The full home screen: gold price, portfolio, a lowest-price nudge, SIP step-up, savings levels, gift and refer cards, gold coins to buy, and silver.",
               "Home, scrolls as you read"
-            ]
+            ],
+            "full": "Home, the whole screen"
           },
           {
             "k": "Screen",
@@ -296,7 +298,8 @@
               3451,
               "The digital investment screen: gold portfolio, a price chart with ranges, My Vault, three SIPs and two gold coin targets.",
               "Digital investment, scrolls as you read"
-            ]
+            ],
+            "full": "Digital investment, the whole screen"
           },
           {
             "k": "Feature",

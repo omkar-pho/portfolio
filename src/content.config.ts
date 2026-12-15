@@ -41,6 +41,7 @@ const flow = z.object({
 const move = z.object({
   k: z.string().optional(), g: z.number().int().optional(), t: z.string(), p: z.string(),
   scroll: shot.optional(), shots: z.array(shot).optional(),
+  full: z.string().optional(), // the long screen's caption when the case study shows it whole (bigScreens)
   pip: z.object({ wf: pic, now: pic, cap: z.string() }).optional(),
   ba: z.object({ name: z.string(), old: pic, now: pic, cap: z.string() }).optional(),
 });
@@ -77,6 +78,9 @@ const cases = defineCollection({
     hero: z.object({ src: img.optional(), shots: z.array(pic).optional(), wins: z.array(pic).optional(), w: z.number().optional(), h: z.number().optional(), alt: z.string().optional() }),
     chips: z.array(pair), facts: z.array(pair), tldr: z.array(pair),
     draft: z.string().optional(),
+    // true: screens get more room. Long screens show whole beside their pinned text, screen rows run the full width,
+    // and on phones the key screens swipe at full size instead of sitting small inside cards.
+    bigScreens: z.boolean().optional(),
     blocks: z.array(block),
     outcome: z.object({ h: z.string(), kpi: pair.optional(), p: z.string(), modules: z.array(z.string()), context: z.string().optional(), note: z.string().optional() }),
   }),

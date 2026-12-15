@@ -23,7 +23,7 @@ const hero = c.hero;
     ) : <figure class="dbf-shot"><img src={hero.src} width={hero.w} height={hero.h} alt={hero.alt}></figure>}
   </div>
 </header>
-<div class="lap-content dbf" style={pc}><div class="case-top"><a class="back" href="#work">← All work</a>
+<div class={"lap-content dbf" + (c.bigScreens ? " big-screens" : "")} style={pc}><div class="case-top"><a class="back" href="#work">← All work</a>
   {quick && (
     <div class="dbf-mode" role="group" aria-label="How to read this case study" data-on="deep">
       <button type="button" data-mode="deep" aria-pressed="true"><b>Deep dive</b><span><i>{mins(deep)}</i> min read</span></button>
