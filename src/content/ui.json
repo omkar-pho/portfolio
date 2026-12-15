@@ -40,6 +40,14 @@
       "deepTitle": "Read the deep dive",
       "deepText": "The research, the decisions and the reasoning behind each screen."
     },
-    "about": { "title": "A little about me" }
+    "about": { "title": "A little about me" },
+    "notFound": {
+      "title": "Page not found",
+      "kicker": "404",
+      "heading": "This page doesn't exist",
+      "text": "The address may be mistyped, or the page may have moved.",
+      "back": "Back to the room",
+      "more": "Or go straight to"
+    }
   }
 }

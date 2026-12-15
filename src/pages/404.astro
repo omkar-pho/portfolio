@@ -1,0 +1,47 @@
+---
+// The page GitHub Pages shows for any address under /portfolio/ that doesn't exist.
+// No script: a dim, blurred view of the room behind one card, drawn like the site's dialogs (paper, ink border,
+// hard shadow, pixel heading), with the way back and the four menu sections.
+import { getCollection, getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+const site = (await getEntry("site", "site"))!.data;
+const t = (await getEntry("ui", "ui"))!.data.notFound;
+const nav = (await getCollection("nav")).sort((a, b) => a.data.order - b.data.order).map((n) => ({ id: n.id, label: n.data.label }));
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title={`${t.title} · ${site.name}`} description={site.description} bodyClass="nf-page">
+<main class="nf" style={`--nf-room:url(${base}img/room-blur.webp)`}>
+  <div class="nf-card">
+    <p class="nf-kicker">{t.kicker}</p>
+    <h1>{t.heading}</h1>
+    <p class="nf-text">{t.text}</p>
+    <a class="nf-back" href={base}>{t.back}</a>
+    <p class="nf-more">{t.more}</p>
+    <nav class="nf-links" aria-label={t.more}>
+      {nav.map((n) => <a href={base + "#" + n.id}>{n.label}</a>)}
+    </nav>
+  </div>
+</main>
+</Layout>
+
+<style>
+  :global(html:has(body.nf-page)), :global(body.nf-page) { overflow: auto }
+  :global(body.nf-page) { background: var(--ink-deep) }
+  .nf { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: var(--sp-24) var(--sp-16); box-sizing: border-box; isolation: isolate }
+  .nf::before { content: ""; position: fixed; inset: -24px; z-index: -1; background: var(--nf-room) center / cover; filter: blur(8px) brightness(.5) saturate(.9) }
+  .nf-card { width: min(480px, 100%); box-sizing: border-box; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+    box-shadow: 6px 6px 0 rgba(var(--ink-rgb), .35); padding: clamp(var(--sp-22), 4vw, var(--sp-32)); animation: nfIn .3s var(--ease) both }
+  @keyframes nfIn { from { transform: translateY(12px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .nf-kicker { margin: 0 0 var(--sp-8); font-family: var(--pixel); font-size: var(--fs-14); letter-spacing: .1em; color: var(--accent) }
+  h1 { margin: 0; font-family: var(--pixel); font-size: var(--fs-26); font-weight: 600; line-height: 1.1 }
+  .nf-text { margin: var(--sp-10) 0 var(--sp-22); color: var(--ink-2) }
+  .nf-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-18); border-radius: 999px; background: var(--ink); color: var(--paper);
+    font-weight: 600; text-decoration: none; transition: background-color .15s }
+  .nf-back:hover, .nf-back:focus-visible { background: var(--accent) }
+  .nf-more { margin: var(--sp-24) 0 var(--sp-8); padding-top: var(--sp-16); border-top: 1px solid var(--rule); font-size: var(--fs-13); color: var(--ink-2) }
+  .nf-links { display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-18) }
+  .nf-links a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px }
+  .nf-links a:hover { color: var(--accent) }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+  @media (prefers-reduced-motion: reduce) { .nf-card { animation: none } }
+</style>

@@ -2,6 +2,8 @@
 // The résumé, as it reads in the PDF, so people can read and search it on the page.
 // The dates (the career bar, how long at each company, years in UX) are worked out for the day the site was built,
 // and again in the browser when the résumé opens, so "Present" always runs to this month.
+import fs from "node:fs";
+import path from "node:path";
 import CvSection from "./CvSection.astro";
 import CvGet from "./CvGet.astro";
 import CvCompany from "./CvCompany.astro";
@@ -10,7 +12,9 @@ import type { CollectionEntry } from "astro:content";
 interface Props { cv: CollectionEntry<"resume">["data"]; t: CollectionEntry<"ui">["data"]["resume"] }
 const { cv, t } = Astro.props;
 const d = cvDates(cv);
-const get = { pdf: cv.pdf, file: cv.file, size: cv.size };
+// the size label is read off the PDF itself when the site is built, so it can't drift from the file
+const kb = Math.round(fs.statSync(path.join(process.cwd(), "public", cv.pdf)).size / 1024);
+const get = { pdf: cv.pdf, file: cv.file, size: cv.size.replace("{kb}", String(kb)) };
 ---
 <header class="cv-head"><h1 class="big" id="sheetTitle" tabindex="-1">{t.title}</h1>
   <ul class="cv-facts"><li>{cv.where}</li><li>{cv.role}, {cv.at}</li><li><span><b>{d.years}+</b> {t.years}</span></li></ul>
