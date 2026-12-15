@@ -141,7 +141,7 @@ const resume = defineCollection({
     certs: z.array(z.string()),
     langs: z.array(z.tuple([z.string(), z.string(), z.number().int().min(0).max(6)])), // language, level, bars out of 6
     traits: z.array(z.string()),
-    pdf: z.string(), file: z.string(), size: z.string(),
+    pdf: z.string(), file: z.string(), size: z.string(), // size: {kb} becomes the PDF's real size at build time
   }),
 });
 
@@ -178,6 +178,7 @@ const site = defineCollection({
   schema: z.object({
     name: z.string(), role: z.string(), description: z.string(), email: z.email(),
     formKey: z.string(), // the Web3Forms access key for the contact form; empty = Send opens the visitor's email app
+    shareAlt: z.string(), // describes public/share.png, the picture shown when the link is shared
   }),
 });
 
@@ -195,6 +196,8 @@ const ui = defineCollection({
     }),
     highlights: z.object({ keepScrolling: z.string(), deepTitle: z.string(), deepText: z.string() }),
     about: z.object({ title: z.string() }),
+    // the page GitHub Pages shows for an address that doesn't exist (src/pages/404.astro)
+    notFound: z.object({ title: z.string(), kicker: z.string(), heading: z.string(), text: z.string(), back: z.string(), more: z.string() }),
   }),
 });
 

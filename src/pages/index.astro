@@ -61,7 +61,7 @@ const data = {
 };
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 ---
-<Layout title={site.name} description={site.description}>
+<Layout title={site.name} description={site.description} canonical>
 <Scene label={ui.scene.label} no3d={ui.scene.no3d} />
 <TopBar name={site.name} role={site.role} nav={nav} />
 <ProjectCards projects={projects} />

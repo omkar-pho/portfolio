@@ -1,11 +1,18 @@
 ---
-// The page shell: the head (title, description, viewport) and the site-wide styles.
-// Each page passes its own title and description.
+// The page shell: the head (title, description, viewport, link previews, tab icons) and the site-wide styles.
+// Each page passes its own title and description; a page with its own address passes `canonical`.
+import { getEntry } from "astro:content";
 import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/global.css";
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; canonical?: boolean; bodyClass?: string }
+const { title, description, canonical = false, bodyClass } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/"); // "/portfolio/"
+const abs = (p: string) => new URL(base + p, Astro.site).href;
+const url = abs("");
+const site = (await getEntry("site", "site"))!.data;
+// the picture shown when the link is shared (LinkedIn, Slack, WhatsApp...): the room's first screen at 1200 x 630
+const share = { src: abs("share.png"), alt: site.shareAlt };
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -15,8 +22,24 @@ const { title, description } = Astro.props;
 <title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content={description}>
+{canonical && <link rel="canonical" href={url}>}
+<link rel="icon" href={base + "favicon.svg"} type="image/svg+xml">
+<link rel="icon" href={base + "favicon-32.png"} type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href={base + "apple-touch-icon.png"}>
+<link rel="preload" href={base + "assets/fonts/bricolage-grotesque-latin.woff2"} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={base + "assets/fonts/pixelify-sans-latin.woff2"} as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={share.src}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={share.alt}>
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class={bodyClass}>
 <slot />
 </body>
 </html>
