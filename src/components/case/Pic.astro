@@ -1,15 +1,6 @@
 ---
 // One picture from the content files: [file, width, height, alt]. Pictures load lazily unless lazy is false.
-// A sharper copy saved beside the file as name@2x.webp (twice the width) is offered through srcset, so retina screens
-// and phones get it and other screens keep downloading the smaller file. sizes matches the big-screens layout:
-// up to 400px wide on a computer, 85% of the width on a phone.
-import fs from "node:fs";
-import path from "node:path";
 interface Props { x: readonly unknown[]; cls?: string; lazy?: boolean }
 const { x, cls, lazy } = Astro.props;
-const src = x[0] as string, w = x[1] as number;
-const hi = src.replace(/\.(\w+)$/, "@2x.$1");
-const sharp = fs.existsSync(path.join(process.cwd(), "public", hi));
 ---
-<img class={cls || undefined} src={src} width={w} height={x[2] as number} loading={lazy === false ? undefined : "lazy"} alt={x[3] as string}
-  srcset={sharp ? `${src} ${w}w, ${hi} ${w * 2}w` : undefined} sizes={sharp ? "(max-width: 640px) 85vw, 400px" : undefined}>
+<img class={cls || undefined} src={x[0] as string} width={x[1] as number} height={x[2] as number} loading={lazy === false ? undefined : "lazy"} alt={x[3] as string}>

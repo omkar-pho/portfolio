@@ -472,7 +472,7 @@ function fillLaptop(id) {
 }
 function fillAbout() {
   if (typeof lbClose === "function") lbClose();
-  lapPar = []; lapWins = []; lapReels = []; lapTours = []; lapWipes = [];
+  lapPar = []; lapPlates = []; lapWins = []; lapReels = []; lapTours = []; lapWipes = [];
   lapScreen.innerHTML = aboutHtml();
   lap.style.setProperty("--pc", "#4B2A86");
   lap.classList.add("is-about");
@@ -488,10 +488,19 @@ function lapProgress() {
 }
 // Scroll effects on the debrief page: things rise in as they come into view, the screens drift at slightly
 // different speeds, and the long home screen scrolls inside its frame as you read past it.
-var lapIO = null, lapPar = [], lapWins = [], lapReels = [], lapTours = [], lapWipes = [], lapTick = false;
+var lapIO = null, lapPar = [], lapPlates = [], lapWins = [], lapReels = [], lapTours = [], lapWipes = [], lapTick = false;
+// Depth, in both views. Screens drift at their own speed: CSS turns --p (where a thing sits in the view, from -1 at
+// the top to 1 at the bottom) into a shift of --sp pixels, so a positive --sp runs ahead of the page and a negative
+// one lags. Further back, each section's big number and the dotted plate under each group of screens lag more (--q).
+// Still on phones and with reduced motion.
+var PAR = ".dbf-screen,.dbf-hcard,.dbf-hwin,.dbf-ba,.dbf-pair-item,.dbf-pip-wf,.dbf-pip-now,.dbf-data-col,.dbf-tldr .dbf-card,.dbf-kpi b,.hl-fan .hl-item",
+    PLATES = ".dbf-sec,.hl-sec,.dbf-stage,.dbf-scroller,.dbf-ba-wrap,.dbf-pair-row,.dbf-pip,.hl-fan,.hl-sys .hl-item",
+    lapDirty = false, lapDeep = true;
 function lapEffects() {
   if (lapIO) { lapIO.disconnect(); lapIO = null; }
-  lapPar = [].slice.call(lapScreen.querySelectorAll(".dbf-screen,.dbf-hcard,.dbf-hwin"));
+  lapPar = [].slice.call(lapScreen.querySelectorAll(PAR));
+  lapPlates = [].slice.call(lapScreen.querySelectorAll(PLATES));
+  lapDeep = true; lapMeasure();
   lapWins = [].slice.call(lapScreen.querySelectorAll(".dbf-scroller-win"));
   // Highlights: the reel of key screens, the guided look at one screen, and the wireframes that wipe into the final
   lapReels = [].slice.call(lapScreen.querySelectorAll(".hl-reel"));
@@ -514,11 +523,39 @@ function lapEffects() {
   }
   lapMove();
 }
+// each layer's speed, and whether it sits in a row that scrolls sideways: those stay put, since a shift inside the
+// row would make it scroll up and down too. Again after a resize, as the rows change with the width.
+function lapMeasure() {
+  lapDirty = false;
+  lapPar.forEach(function (el) {
+    el._sp = parseFloat(getComputedStyle(el).getPropertyValue("--sp")) || 0; el._row = inRow(el);
+    if (el._row && el._p) { el._p = 0; el.style.removeProperty("--p"); }
+  });
+  lapPlates.forEach(function (el) { el._row = inRow(el); el._sec = el.matches(".dbf-sec,.hl-sec"); });
+}
+function inRow(el) {
+  for (var p = el.parentElement; p && p !== lapScreen; p = p.parentElement) { var o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll") return true; }
+  return false;
+}
 function lapMove() {
   lapTick = false; lapProgress();
   if (abEl) abMove();
-  if (!lapPar.length && !lapWins.length && !lapReels.length && !lapTours.length && !lapWipes.length) return;
+  if (!lapPar.length && !lapPlates.length && !lapWins.length && !lapReels.length && !lapTours.length && !lapWipes.length) return;
   var vh = lapScreen.clientHeight, top = lapScreen.getBoundingClientRect().top, still = reduce || innerWidth <= 640;
+  if (lapDirty) lapMeasure();
+  // where each layer sits, measured without the shift it already has (so the drift doesn't feed on itself); a
+  // section's number sits at its top, so a section is placed by its first few hundred pixels, not its middle
+  var ps = [], qs = [];
+  if (!still) {
+    lapPar.forEach(function (el) {
+      if (el._row || !el._sp) return; var r = el.getBoundingClientRect(); if (!r.height) return;
+      ps.push(el, (r.top + r.height / 2 - (el._p || 0) * el._sp - top - vh / 2) / vh);
+    });
+    lapPlates.forEach(function (el) {
+      if (el._row) return; var r = el.getBoundingClientRect(); if (!r.height) return;
+      qs.push(el, (r.top + (el._sec ? Math.min(200, r.height / 2) : r.height / 2) - top - vh / 2) / vh);
+    });
+  }
   lapReels.forEach(function (rl) { reelMove(rl, vh, top); });
   lapTours.forEach(function (t) { tourMove(t, vh, top); });
   lapWipes.forEach(function (w) {
@@ -526,11 +563,6 @@ function lapMove() {
     // the final sweeps in while the frame's middle rises from low in the view to a little above the middle
     var r = w.getBoundingClientRect(), k = (vh * 0.85 - (r.top + r.height / 2 - top)) / (vh * 0.45);
     w.style.setProperty("--k", Math.max(0, Math.min(1, k)).toFixed(3));
-  });
-  lapPar.forEach(function (el) {
-    if (still) { el.style.removeProperty("--p"); return; }
-    var r = el.getBoundingClientRect(), c = (r.top + r.height / 2 - top - vh / 2) / vh;
-    el.style.setProperty("--p", Math.max(-1, Math.min(1, c)).toFixed(3));
   });
   lapWins.forEach(function (w) {
     var im = w.querySelector("img"), r = w.getBoundingClientRect(), span = im.offsetHeight - w.clientHeight;
@@ -541,6 +573,13 @@ function lapMove() {
     im.style.transform = "translateY(" + (-k * span).toFixed(1) + "px)";
     w.style.setProperty("--k", k.toFixed(3));
   });
+  if (still) {
+    if (lapDeep) { lapDeep = false; lapPar.forEach(function (el) { el._p = 0; el.style.removeProperty("--p"); }); lapPlates.forEach(function (el) { el._q = undefined; el.style.removeProperty("--q"); }); }
+    return;
+  }
+  lapDeep = true;
+  for (var i = 0; i < ps.length; i += 2) { var v = Math.round(Math.max(-1, Math.min(1, ps[i + 1])) * 400) / 400; if (v !== ps[i]._p) { ps[i]._p = v; ps[i].style.setProperty("--p", v); } }
+  for (i = 0; i < qs.length; i += 2) { v = Math.round(Math.max(-1, Math.min(1, qs[i + 1])) * 400) / 400; if (v !== qs[i]._q) { qs[i]._q = v; qs[i].style.setProperty("--q", v); } }
 }
 function lapNudge() { if (!lapTick) { lapTick = true; requestAnimationFrame(lapMove); } }
 // The reel: its height is one screen plus some scroll for each picture; while it's pinned, scrolling down pans the
@@ -607,7 +646,7 @@ lapScreen.addEventListener("focusin", function (e) {
   // after the browser's own scroll to the focused element, which would otherwise win
   requestAnimationFrame(function () { lapScreen.scrollTop = to; });
 });
-window.addEventListener("resize", lapNudge);
+window.addEventListener("resize", function () { lapDirty = true; lapNudge(); });
 // the dots under a row of move cards follow the card in view (scroll events don't bubble, so listen while capturing)
 lapScreen.addEventListener("scroll", function (e) {
   var row = e.target; if (!row.classList || !row.classList.contains("dbf-moves")) return;
@@ -706,13 +745,15 @@ function countUp(b, wait) {
   if (reduce) return;
   var m = /^(\d+)(.*)$/.exec(b.dataset.n); if (!m) return;
   var to = +m[1], rest = m[2], t0 = 0;
+  // hold the final number's width while it counts, so the words beside it don't hop to the next line and back
+  b.style.minWidth = b.getBoundingClientRect().width + "px";
   b.textContent = "0" + rest;
   function f(now) {
     if (!b.isConnected) return;
     if (!t0) t0 = now;
     var t = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - t, 3);
     b.textContent = Math.round(to * e) + rest;
-    if (t < 1) requestAnimationFrame(f);
+    if (t < 1) requestAnimationFrame(f); else b.style.minWidth = "";
   }
   setTimeout(function () { requestAnimationFrame(f); }, wait);
 }
