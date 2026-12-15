@@ -1,0 +1,19 @@
+---
+// The password step before a case study opens.
+interface Props { linkedin: string; t: { title: string; sub: string; label: string; unlock: string; hint: string; ask: string } }
+const { linkedin, t } = Astro.props;
+---
+<div class="lock-wrap" id="lockWrap" hidden>
+  <div class="play-backdrop" data-lock-close></div>
+  <form class="play lock" id="lockForm" role="dialog" aria-modal="true" aria-labelledby="lockTitle" novalidate>
+    <div class="play-head">
+      <div class="lock-top"><span class="lock-art" id="lockArt"><canvas class="pix" data-icon="lock" aria-hidden="true"></canvas></span>
+        <div><h2 id="lockTitle" tabindex="-1">{t.title}</h2><p id="lockSub">{t.sub}</p></div></div>
+      <button class="play-x" type="button" data-lock-close aria-label="Close">✕</button>
+    </div>
+    <label class="lock-label" for="lockInput">{t.label}</label>
+    <div class="lock-row"><input class="lock-input" id="lockInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="game-go" type="submit">{t.unlock}</button></div>
+    <p class="lock-err" id="lockErr" role="alert"></p>
+    <p class="lock-hint">{t.hint} <a href={linkedin} target="_blank" rel="noopener">{t.ask}</a>.</p>
+  </form>
+</div>

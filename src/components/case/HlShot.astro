@@ -1,0 +1,14 @@
+---
+// One screen in Highlights. It opens larger in the screen viewer; tall ones say they scroll.
+import WinBar from "./WinBar.astro";
+import { words, alt } from "../../lib/case";
+interface Props { x: any[]; k: number; kind?: string; rv?: boolean }
+const { x, k, kind = "", rv } = Astro.props;
+const w = words(x), tall = x[2] / x[1] > 2.6, wide = x[1] > x[2];
+---
+<figure class={"hl-item" + (rv === false ? "" : " rv")} style={`--d:${((k % 4) * 0.07).toFixed(2)}s;--i:${k}`}><button class="hl-shot" type="button" aria-label={"View larger: " + (w[0] || alt(x))}>
+  {wide
+    ? <span class="dbf-win"><WinBar /><img src={x[0]} width={x[1]} height={x[2]} loading="lazy" alt={alt(x)}></span>
+    : <span class={"hl-frame" + (tall ? " tall" : "") + (kind === "wf" ? " wf" : "")}><img src={x[0]} width={x[1]} height={x[2]} loading="lazy" alt={alt(x)}></span>}
+  {tall && <span class="hl-scroll" aria-hidden="true">Scrolls</span>}</button>
+  <figcaption>{w[0] && <b>{w[0]}</b>}<span>{w[1]}</span></figcaption></figure>

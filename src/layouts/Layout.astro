@@ -1,0 +1,22 @@
+---
+// The page shell: the head (title, description, viewport) and the site-wide styles.
+// Each page passes its own title and description.
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content={description}>
+</head>
+<body>
+<slot />
+</body>
+</html>

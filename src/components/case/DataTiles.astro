@@ -1,0 +1,26 @@
+---
+// Numbers up close: crops of data-heavy cards in three columns, each saying what it's for (a swipe row on phones).
+// In Highlights (hl) each one also opens larger in the screen viewer.
+import Pic from "./Pic.astro";
+import { delay } from "../../lib/format";
+interface Props { items: readonly (readonly unknown[])[]; hl?: boolean }
+const { items, hl } = Astro.props;
+const cols = [[0, 1], [2, 3], [4, 5]];
+---
+<div class="dbf-data">
+  {cols.map((col) => (
+    <div class="dbf-data-col">
+      {col.map((k) => {
+        const x = items[k] as any[] | undefined;
+        if (!x) return null;
+        const pic = <Pic x={[x[0], x[1], x[2], x[3] + ": " + x[4]]} />;
+        return (
+          <figure class={"dbf-datum rv" + (hl ? " hl-item" : "")} style={delay(k % 3)}>
+            {hl ? <button class="hl-shot" type="button" aria-label={"View larger: " + x[3]}>{pic}</button> : pic}
+            <figcaption><b>{x[3]}</b><span>{x[4]}</span></figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  ))}
+</div>

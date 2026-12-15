@@ -1,0 +1,18 @@
+---
+// Context: what the product is and what it was up against, with a before and after beside it.
+import Sec from "../Sec.astro";
+import BeforeAfter from "../BeforeAfter.astro";
+import StillPair from "../StillPair.astro";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "context" }>; n: number }
+const { b, n } = Astro.props;
+const cmp = b.compare, wide = (cmp && cmp.wide) || (b.pair && b.pair.wide);
+const hasFig = !!(cmp || b.pair);
+const list = b.before ? { cls: "dbf-before rv", ...b.before } : b.goals ? { cls: "dbf-before is-goals rv", ...b.goals } : null;
+---
+<Sec n={n} label={b.label || "Context"} h={b.h}>
+  <div class={"dbf-ctx" + (hasFig ? " has-ba" : "") + (wide ? " wide" : "")}><div class="dbf-ctx-text"><p class="dbf-p rv">{b.p}</p><ul class="dbf-tags rv">{b.tags.map((t) => <li>{t}</li>)}</ul>
+    {list && <div class={list.cls}><p class="dbf-card-tag">{list.t}</p><ul>{list.items.map((t) => <li>{t}</li>)}</ul></div>}</div>
+    {cmp ? <BeforeAfter b={cmp} tags={["Before", "After"]} label={cmp.label || "Compare the old and new home screens: 0 shows the new one, 100 the old one"} /> : b.pair ? <StillPair b={b.pair} /> : null}
+  </div>
+</Sec>

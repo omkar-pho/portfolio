@@ -1,0 +1,23 @@
+---
+// Research: a persona card, with what the competitors do (rivals) or the old screens we started from (past) beside it.
+import Sec from "../Sec.astro";
+import Pic from "../Pic.astro";
+import WinBar from "../WinBar.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "persona" }>; n: number }
+const { b, n } = Astro.props;
+const pe = b.persona;
+---
+<Sec n={n} label={b.label} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><div class="dbf-research">
+    <article class="dbf-persona rv"><header><span class="dbf-persona-mono" aria-hidden="true">{pe.name.charAt(0)}</span><div><p class="dbf-card-tag">Persona</p><h3>{pe.name}</h3><p class="dbf-persona-meta">{pe.meta}</p></div></header>
+      <p class="dbf-persona-bio">{pe.bio}</p><dl class="dbf-persona-rows">{pe.rows.map((r) => <div><dt>{r[0]}</dt><dd><ul>{r[1].map((t) => <li>{t}</li>)}</ul></dd></div>)}</dl></article>
+    {b.past ? (
+      <div class="dbf-past rv" style={delay(1)}><p class="dbf-card-tag">{b.past.t}</p><div class="dbf-past-grid">{b.past.items.map((x) => <figure class="dbf-win"><WinBar /><Pic x={x} /></figure>)}</div>{b.past.note && <p class="dbf-note">{b.past.note}</p>}</div>
+    ) : b.rivals ? (
+      <div class="dbf-rivals rv" style={delay(1)}><p class="dbf-card-tag">{b.rivals.t}</p>
+        {b.rivals.items.map((r) => <div class="dbf-rival"><h3>{r[0]}</h3><p>{r[1]}</p><ul class="dbf-ticks">{r[2].map((t) => <li>{t}</li>)}</ul></div>)}{b.rivals.note && <p class="dbf-note">{b.rivals.note}</p>}</div>
+    ) : null}
+  </div>
+</Sec>

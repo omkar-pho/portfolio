@@ -1,0 +1,6 @@
+[
+  {"id": "work", "order": 1, "label": "My Work", "icon": "navwork"},
+  {"id": "resume", "order": 2, "label": "My Resume", "icon": "navdoc"},
+  {"id": "about", "order": 3, "label": "About Me", "icon": "navme"},
+  {"id": "contact", "order": 4, "label": "Get in Touch", "icon": "navchat"}
+]

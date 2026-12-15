@@ -1,0 +1,7 @@
+---
+// A numbered section of a case study: its tag (01 Context), its heading, then the section itself.
+import { two } from "../../lib/format";
+interface Props { n: number; label: string; h: string }
+const { n, label, h } = Astro.props;
+---
+<section class="dbf-sec"><p class="dbf-tag rv"><span>{two(n)}</span>{label}</p><h2 class="rv">{h}</h2><slot /></section>

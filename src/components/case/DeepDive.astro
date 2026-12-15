@@ -1,0 +1,51 @@
+---
+// The deep dive: the fact strip, "In short", every block in order, then the outcome.
+// Sections are numbered in order; key decisions are numbered across the whole case study.
+import Tldr from "./Tldr.astro";
+import Sec from "./Sec.astro";
+import Context from "./blocks/Context.astro";
+import Learned from "./blocks/Learned.astro";
+import Process from "./blocks/Process.astro";
+import Moves from "./blocks/Moves.astro";
+import Persona from "./blocks/Persona.astro";
+import Pairs from "./blocks/Pairs.astro";
+import Flow from "./blocks/Flow.astro";
+import Strip from "./blocks/Strip.astro";
+import System from "./blocks/System.astro";
+import Views from "./blocks/Views.astro";
+import Bento from "./blocks/Bento.astro";
+import Data from "./blocks/Data.astro";
+import { movesInOrder, type Case } from "../../lib/case";
+interface Props { id: string; c: Case }
+const { id, c } = Astro.props;
+let moveAt = 0;
+const blocks = c.blocks.map((b, i) => {
+  const start = moveAt;
+  if (b.type === "moves") moveAt += movesInOrder(b).length;
+  return { b, n: i + 1, start };
+});
+const o = c.outcome;
+---
+<dl class="dbf-facts" style={`--n:${c.facts.length}`}>{c.facts.map((f) => <div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>)}</dl>
+<Tldr items={c.tldr} />
+{blocks.map(({ b, n, start }) => {
+  switch (b.type) {
+    case "context": return <Context b={b} n={n} />;
+    case "learned": return <Learned b={b} n={n} id={id} />;
+    case "process": return <Process b={b} n={n} />;
+    case "moves": return <Moves b={b} n={n} start={start} />;
+    case "persona": return <Persona b={b} n={n} />;
+    case "pairs": return <Pairs b={b} n={n} />;
+    case "flow": return <Flow b={b} n={n} />;
+    case "strip": return <Strip b={b} n={n} />;
+    case "system": return <System b={b} n={n} />;
+    case "views": return <Views b={b} n={n} id={id} />;
+    case "bento": return <Bento b={b} n={n} />;
+    case "data": return <Data b={b} n={n} />;
+  }
+})}
+<Sec n={c.blocks.length + 1} label="Outcome" h={o.h}>
+  {o.kpi && <p class="dbf-kpi rv"><b>{o.kpi[0]}</b><span>{o.kpi[1]}</span></p>}
+  <p class="dbf-p rv">{o.p}</p><ul class="dbf-tags dbf-mods rv">{o.modules.map((t) => <li>{t}</li>)}</ul>
+  {o.context && <p class="dbf-p dbf-context rv">{o.context}</p>}{o.note && <p class="dbf-note">{o.note}</p>}
+</Sec>

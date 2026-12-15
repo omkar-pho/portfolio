@@ -1,0 +1,188 @@
+{
+  "resume": {
+    "where": "Mumbai, India",
+    "role": "Senior UX Designer",
+    "at": "Yellow Slice",
+    "start": [
+      2021,
+      3
+    ],
+    "summary": "Dedicated and adaptable professional with a proactive attitude and the ability to learn quickly. Strong work ethic and effective communication skills. Eager to contribute to a dynamic team and support organizational goals.",
+    "cos": [
+      {
+        "name": "Yellow Slice",
+        "mark": "YS",
+        "place": "Mumbai, India",
+        "c": "#4B2A86",
+        "roles": [
+          [
+            "Senior UX Designer",
+            [
+              2023,
+              3
+            ],
+            null,
+            "#4B2A86",
+            [
+              "Collaborated with cross-functional teams to gather user requirements and feedback.",
+              "Conducted usability testing sessions to enhance overall user experience quality.",
+              "Facilitated design workshops to brainstorm innovative solutions with stakeholders.",
+              "Mentored junior designers, providing guidance on best practices and design principles.",
+              "Monitored industry trends related to UX design principles.",
+              "Coordinated with cross-functional teams such as marketing and sales departments to ensure successful product launches.",
+              "Identified opportunities for innovation within the organization's digital strategy.",
+              "Collaborated closely with team members to achieve project objectives and meet deadlines."
+            ]
+          ],
+          [
+            "UX Designer",
+            [
+              2022,
+              6
+            ],
+            [
+              2023,
+              3
+            ],
+            "#8A73B8",
+            [
+              "Designed wireframes and prototypes for various digital products and interfaces.",
+              "Collaborated with stakeholders to ensure alignment between business needs and user experience design.",
+              "Presented designs to stakeholders at various stages of the project lifecycle.",
+              "Created wireframes, mockups and prototypes to effectively communicate design ideas.",
+              "Designed effective navigation structures that improved usability across multiple platforms."
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "EvolutionCo",
+        "mark": "EC",
+        "place": "Mumbai, India",
+        "c": "#5A544B",
+        "roles": [
+          [
+            "UX Designer",
+            [
+              2021,
+              5
+            ],
+            [
+              2022,
+              6
+            ],
+            "#5A544B",
+            [
+              "Defined user experience goals and objectives based on project requirements.",
+              "Optimized existing designs based on user feedback and analytics data.",
+              "Participated in brainstorming sessions with cross-functional teams to explore innovative solutions.",
+              "Designed information architecture frameworks for user-centered digital solutions.",
+              "Evaluated content organization for clarity and accessibility across platforms."
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Up Studio",
+        "mark": "US",
+        "place": "Pune, India",
+        "c": "#8C8273",
+        "roles": [
+          [
+            "UX Intern",
+            [
+              2021,
+              3
+            ],
+            [
+              2021,
+              5
+            ],
+            "#A39A8C",
+            [
+              "Participated in client meetings to gather feedback and refine design approaches.",
+              "Collected data on performance of previous designs to improve new design concepts and current implementations."
+            ]
+          ]
+        ]
+      }
+    ],
+    "skills": [
+      [
+        "Research and strategy",
+        [
+          "User research and journey mapping",
+          "Information architecture and UX strategy",
+          "Problem solving and data-driven design",
+          "A/B testing"
+        ]
+      ],
+      [
+        "Design",
+        [
+          "Wireframing and interaction design",
+          "Solution prototyping and testing"
+        ]
+      ],
+      [
+        "Working with people",
+        [
+          "Cross-functional collaboration",
+          "Effective communication"
+        ]
+      ]
+    ],
+    "edu": [
+      [
+        "Bachelor of Arts, Sociology",
+        "Amity University, Delhi",
+        "2025"
+      ],
+      [
+        "High School Diploma",
+        "RYK Junior College, Nashik",
+        "2014"
+      ],
+      [
+        "High School Diploma",
+        "Nirmala Convent High School, Nashik",
+        "2012"
+      ]
+    ],
+    "certs": [
+      "HFI Service Design Certification",
+      "Gen AI Beginner Certification"
+    ],
+    "langs": [
+      [
+        "Marathi",
+        "First language",
+        6
+      ],
+      [
+        "English",
+        "C1 · Advanced",
+        5
+      ],
+      [
+        "Hindi",
+        "C1 · Advanced",
+        5
+      ],
+      [
+        "French",
+        "A1 · Beginner",
+        1
+      ]
+    ],
+    "traits": [
+      "Avid football fan",
+      "Sports enthusiast",
+      "Traveler",
+      "Selectively social"
+    ],
+    "pdf": "files/Omkar-Phopale-Resume.pdf",
+    "file": "Omkar-Phopale-Resume.pdf",
+    "size": "PDF · 207 KB"
+  }
+}

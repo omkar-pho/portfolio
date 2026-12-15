@@ -1,0 +1,126 @@
+/* Design tokens: every colour, font size and spacing step the site uses. Change a value here and it changes everywhere.
+   Font sizes and spacing are named by their size in px (--fs-14 is 14px, --sp-12 is 12px), so the scale reads at a glance. */
+:root{
+  color-scheme:light;
+
+  /* colour */
+  --white:#FFF;
+  --black:#000;
+  --paper:#F2EDE3;
+  --card:#FBF8F2;
+  --room:#E7DDCB;
+  --ink:#1C1A17;
+  --ink-2:#5A544B;
+  --ink-deep:#17130F;
+  --tip-bg:#161311;
+  --accent:#4B2A86;
+  --accent-2:#A58BEA;
+  --lilac:#C8B6F4;
+  --rule:#D9D1C3;
+  --cream-2:#CFC6B6;
+  --gold:#B8892A;
+  --gold-tint:#F0CD7A;
+  --orange-tint:#F4A877;
+  --violet-tint:#BCA6F2;
+  --green-tint:#9ED6AE;
+  --sun:#D9B45A;
+  --amber:#D9952B;
+  --error:#B42318;
+  --win-bar:#EFE8DA;
+  --win-bar-wf:#F3F1EC;
+  --modal-bg:#E9E5DD;
+  --sky-day-top:#3A8BD9;
+  --sky-day-bottom:#A9D5F3;
+  --sky-night-top:#0A0F24;
+  --sky-night-bottom:#27325F;
+  --sky-dawn-top:#2B3A6E;
+  --sky-dawn-bottom:#FBD99B;
+  --sky-evening-top:#4E6FB3;
+  --sky-evening-bottom:#FAD789;
+  --sky-dusk-top:#2F3A6B;
+  --sky-dusk-bottom:#F2B184;
+  --cream:var(--paper);
+  --ink-rgb:28,26,23;      /* --ink as channels, for rgba(var(--ink-rgb),.5) */
+  --paper-rgb:242,237,227; /* --paper as channels */
+
+  /* type */
+  --font:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pixel:"Pixelify Sans","Bricolage Grotesque",monospace;
+  --num:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --fs-9-5:9.5px;
+  --fs-10-5:10.5px;
+  --fs-11:11px;
+  --fs-11-5:11.5px;
+  --fs-12:12px;
+  --fs-12-5:12.5px;
+  --fs-13:13px;
+  --fs-13-5:13.5px;
+  --fs-14:14px;
+  --fs-14-5:14.5px;
+  --fs-15:15px;
+  --fs-15-5:15.5px;
+  --fs-16:16px;
+  --fs-16-5:16.5px;
+  --fs-17:17px;
+  --fs-18:18px;
+  --fs-19:19px;
+  --fs-20:20px;
+  --fs-21:21px;
+  --fs-22:22px;
+  --fs-26:26px;
+  --fs-28:28px;
+
+  /* spacing (padding, margin and gaps) */
+  --sp-1:1px;
+  --sp-1-5:1.5px;
+  --sp-2:2px;
+  --sp-3:3px;
+  --sp-4:4px;
+  --sp-5:5px;
+  --sp-6:6px;
+  --sp-7:7px;
+  --sp-8:8px;
+  --sp-9:9px;
+  --sp-10:10px;
+  --sp-11:11px;
+  --sp-12:12px;
+  --sp-13:13px;
+  --sp-14:14px;
+  --sp-15:15px;
+  --sp-16:16px;
+  --sp-18:18px;
+  --sp-20:20px;
+  --sp-22:22px;
+  --sp-24:24px;
+  --sp-26:26px;
+  --sp-28:28px;
+  --sp-30:30px;
+  --sp-32:32px;
+  --sp-36:36px;
+  --sp-40:40px;
+  --sp-44:44px;
+  --sp-48:48px;
+  --sp-52:52px;
+  --sp-54:54px;
+  --sp-56:56px;
+  --sp-60:60px;
+  --sp-64:64px;
+  --sp-72:72px;
+  --sp-76:76px;
+  --sp-80:80px;
+  --sp-84:84px;
+  --sp-88:88px;
+  --sp-96:96px;
+  --sp-100:100px;
+  --sp-104:104px;
+  --sp-128:128px;
+
+  /* layout and motion */
+  --panel:rgba(26,22,19,.84);
+  --panel-line:rgba(242,237,227,.1);
+  --ease:cubic-bezier(.65,0,.35,1);
+  --top:78px;
+  --cards-w:clamp(250px,23vw,330px);
+  --nav-h:56px;
+  --free-mid:calc(50% + (var(--cards-w) + 16px) / 2);
+}

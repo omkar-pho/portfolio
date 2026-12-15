@@ -1,0 +1,45 @@
+{
+  "ui": {
+    "scene": {
+      "label": "A 3D pixel figure of Omkar in a black hoodie, sitting at a desk and typing on a laptop in an office. Drag to turn the desk; hold the laptop, the plant or the mug to pick them up; tap the lamp to switch the light; spin him too fast and he gets dizzy; press Enter to open his LinkedIn.",
+      "no3d": "The 3D view couldn't start in this browser, but everything else works."
+    },
+    "lock": {
+      "title": "Locked",
+      "sub": "Enter the password I shared with you to open this case study.",
+      "label": "Password",
+      "unlock": "Unlock",
+      "hint": "Don't have it?",
+      "ask": "Ask me on LinkedIn"
+    },
+    "playground": {
+      "title": "Playground",
+      "intro": "Side projects I made by prompting AI. Both play in the browser.",
+      "leaving": "You're leaving the portfolio",
+      "opensOn": "opens in a new tab, on",
+      "staysOpen": "This portfolio stays open here.",
+      "open": "Open in a new tab",
+      "stay": "Stay here"
+    },
+    "drawer": { "kicker": "My Work", "title": "Jump to a case study", "back": "Back to the room" },
+    "resume": {
+      "title": "Résumé",
+      "years": "years in UX",
+      "career": "Career path",
+      "experience": "Experience",
+      "skills": "Skills",
+      "education": "Education",
+      "certs": "Certifications",
+      "languages": "Languages",
+      "offClock": "Off the clock",
+      "endTitle": "Take it with you",
+      "endText": "The same résumé as a PDF, to save or share."
+    },
+    "highlights": {
+      "keepScrolling": "Keep scrolling",
+      "deepTitle": "Read the deep dive",
+      "deepText": "The research, the decisions and the reasoning behind each screen."
+    },
+    "about": { "title": "A little about me" }
+  }
+}

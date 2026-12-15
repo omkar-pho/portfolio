@@ -1,0 +1,93 @@
+---
+// The portfolio is one page. The room, the case studies, About, the résumé and Get in Touch all live at
+// https://omkar-pho.github.io/portfolio/ and are reached by the part after # (#augmont, #about, #resume...),
+// exactly as before. The case studies, About, the résumé and Get in Touch are built here into <template>s;
+// src/scripts/portfolio.js shows them when their address is opened.
+import { getCollection, getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Scene from "../components/room/Scene.astro";
+import TopBar from "../components/room/TopBar.astro";
+import ProjectCards from "../components/room/ProjectCards.astro";
+import ProfileRail from "../components/room/ProfileRail.astro";
+import StatPlate from "../components/room/StatPlate.astro";
+import Bubble from "../components/overlays/Bubble.astro";
+import LockDialog from "../components/overlays/LockDialog.astro";
+import Playground from "../components/overlays/Playground.astro";
+import Sheet from "../components/overlays/Sheet.astro";
+import LapView from "../components/overlays/LapView.astro";
+import Lightbox from "../components/overlays/Lightbox.astro";
+import WorkDrawer from "../components/overlays/WorkDrawer.astro";
+import CaseStudy from "../components/case/CaseStudy.astro";
+import DeepDive from "../components/case/DeepDive.astro";
+import Highlights from "../components/case/Highlights.astro";
+import Resume from "../components/resume/Resume.astro";
+import Contact from "../components/Contact.astro";
+import About from "../components/about/About.astro";
+import { caseImages, type Case } from "../lib/case";
+
+const byOrder = <T extends { data: { order: number } }>(list: T[]) => list.sort((a, b) => a.data.order - b.data.order).map((e) => ({ id: e.id, ...e.data }));
+const site = (await getEntry("site", "site"))!.data;
+const projects = byOrder(await getCollection("projects"));
+const nav = byOrder(await getCollection("nav"));
+const profiles = byOrder(await getCollection("profiles"));
+const stats = byOrder(await getCollection("stats"));
+const games = byOrder(await getCollection("games"));
+const cases = Object.fromEntries((await getCollection("cases")).map((e) => [e.id, e.data as Case]));
+const quick = Object.fromEntries((await getCollection("highlights")).map((e) => [e.id, e.data]));
+const resume = (await getEntry("resume", "resume"))!.data;
+const about = (await getEntry("about", "about"))!.data;
+const contact = (await getEntry("contact", "contact"))!.data;
+const ui = (await getEntry("ui", "ui"))!.data;
+
+const order = projects.map((p) => p.id).filter((id) => cases[id]); // the case studies follow the cards
+const linkedin = profiles.find((p) => p.id === "linkedin")!.href!;
+const links = profiles.filter((p) => p.href).map((p) => ({ label: p.label, href: p.href }));
+const kicker = Object.fromEntries(nav.map((n) => [n.id, n.label]));
+
+// what the script needs that isn't in the markup
+const data = {
+  email: site.email,
+  formKey: site.formKey,
+  order,
+  projects: Object.fromEntries(projects.map((p) => [p.id, { color: p.color, icon: p.icon, text: p.text, peek: p.peek, wide: p.wide }])),
+  cases: Object.fromEntries(order.map((id) => {
+    const c = cases[id];
+    return [id, { name: c.name, v: c.v, chips: c.chips, hero: c.hero, images: caseImages(c) }];
+  })),
+  about: { chapters: about.chapters.map((c) => ({ k: c.k, c: c.c, x: c.x, dark: c.dark })), values: about.values },
+  resume,
+  games: Object.fromEntries(games.map((g) => [g.id, { name: g.name, url: g.url }])),
+  panels: { resume: kicker.resume, about: kicker.about, contact: kicker.contact },
+};
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+<Layout title={site.name} description={site.description}>
+<Scene label={ui.scene.label} no3d={ui.scene.no3d} />
+<TopBar name={site.name} role={site.role} nav={nav} />
+<ProjectCards projects={projects} />
+<ProfileRail profiles={profiles} />
+<StatPlate stats={stats} />
+<Bubble />
+<LockDialog linkedin={linkedin} t={ui.lock} />
+<Playground games={games} t={ui.playground} />
+<a id="liLink" href={linkedin} target="_blank" rel="noopener" hidden>LinkedIn</a>
+<Sheet pdf={resume.pdf} file={resume.file} />
+<LapView />
+<Lightbox />
+<WorkDrawer t={ui.drawer} />
+
+{order.map((id, i) => {
+  const c = cases[id], p = projects.find((x) => x.id === id)!, n = cases[order[(i + 1) % order.length]];
+  return (
+    <template id={"tpl-case-" + id}><CaseStudy c={c} color={p.color} text={p.text} next={{ id: order[(i + 1) % order.length], name: n.name }}>
+      <DeepDive slot="deep" id={id} c={c} />
+      {quick[id] && <Highlights slot="quick" c={c} q={quick[id]} t={ui.highlights} />}
+    </CaseStudy></template>
+  );
+})}
+<template id="tpl-about"><About about={about} title={ui.about.title} /></template>
+<template id="tpl-resume"><Resume cv={resume} t={ui.resume} /></template>
+<template id="tpl-contact"><Contact contact={contact} email={site.email} formKey={site.formKey} links={links} /></template>
+<script is:inline type="application/json" id="site-data" set:html={json}></script>
+<script>import "../scripts/portfolio.js";</script>
+</Layout>

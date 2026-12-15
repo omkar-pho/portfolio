@@ -1,0 +1,6 @@
+---
+interface Props { id: string; name: string; color: string; icon: string; blurb: string }
+const { id, name, color, icon, blurb } = Astro.props;
+---
+<article class="game" style={`--g:${color}`}><span class="game-art"><canvas class="pix" data-icon={icon} aria-hidden="true"></canvas></span><h3>{name}</h3>
+  <p>{blurb}</p><button class="game-go" type="button" data-game={id}>Play {name}</button></article>

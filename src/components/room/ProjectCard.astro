@@ -1,0 +1,9 @@
+---
+// A project card in the room: hovering it shows the project on his laptop; clicking dives into the case study.
+interface Props { id: string; tag: string; title: string; line: string; color: string; tint: string; icon: string }
+const { id, tag, title, line, color, tint, icon } = Astro.props;
+---
+<a class="card" href={"#" + id} data-project={id} style={`--c:${color};--t:${tint}`}>
+  <span class="card-art"><canvas class="pix" data-icon={icon} aria-hidden="true"></canvas></span>
+  <span class="card-text"><span class="card-tag">{tag}</span><span class="card-title">{title}</span><span class="card-line">{line}</span></span>
+</a>

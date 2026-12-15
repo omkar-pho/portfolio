@@ -1,0 +1,20 @@
+---
+// One plan seen several ways: tabs beside one browser window; the chosen tab says what its view is for.
+import Sec from "../Sec.astro";
+import Pic from "../Pic.astro";
+import WinBar from "../WinBar.astro";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "views" }>; n: number; id: string }
+const { b, n, id } = Astro.props;
+const vid = id + "-views";
+---
+<Sec n={n} label={b.label} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><div class="dbf-views rv">
+    <div class="dbf-views-tabs" role="tablist" aria-label={b.aria}>
+      {b.items.map((v, k) => <button type="button" role="tab" id={`${vid}-t${k}`} aria-controls={`${vid}-p${k}`} aria-selected={k ? "false" : "true"} tabindex={k ? "-1" : undefined}><span class="dbf-vt-h"><b>{k + 1}</b>{v.t}</span><span class="dbf-vt-p">{v.p}</span></button>)}
+    </div>
+    <div class="dbf-views-stage">
+      {b.items.map((v, k) => <div class={"dbf-views-panel" + (k ? "" : " on")} role="tabpanel" id={`${vid}-p${k}`} aria-labelledby={`${vid}-t${k}`}><div class="dbf-win"><WinBar /><Pic x={v.img} /></div></div>)}
+    </div>
+  </div>
+</Sec>

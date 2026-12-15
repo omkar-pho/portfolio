@@ -1,0 +1,36 @@
+---
+// About me: six short chapters in Omkar's own words. On a computer they change as you scroll (the page is a screen
+// tall per chapter); on a phone it's one screen and a tap moves on. The script in src/scripts/portfolio.js runs it.
+import type { CollectionEntry } from "astro:content";
+import AboutArt from "./AboutArt.astro";
+import { two } from "../../lib/format";
+interface Props { about: CollectionEntry<"about">["data"]; title: string }
+const { about, title } = Astro.props;
+const { chapters, values, notes, draft } = about;
+const n = chapters.length;
+const low = values.map((v) => v.toLowerCase());
+const spoken = " " + (low.length > 1 ? low.slice(0, -1).join(", ") + " and " + low[low.length - 1] : low.join("")) + ".";
+---
+<div class="ab"><h1 class="ab-sr" id="sheetTitle" tabindex="-1">{title}</h1><div class="ab-track"><div class="ab-stage">
+  <div class="ab-bar"><span class="lap-kicker">About me</span><ol class="ab-segs">
+    {chapters.map((c, i) => <li><button class="ab-seg" type="button" data-i={i} aria-label={"Chapter " + (i + 1) + ", " + c.k}><i></i></button></li>)}
+  </ol><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>
+  <div class="ab-chs">
+    {chapters.map((c, i) => (
+      <section class="ab-ch" data-x={c.x} style={`--c:${c.c}`} aria-label={"Chapter " + (i + 1) + " of " + n + ", " + c.k}>
+        <div class="ab-text"><p class="ab-k">{two(i + 1)} · {c.k}</p>
+          {c.x === "values"
+            ? <h2 class="ab-h">{c.h} <span class="ab-slot" aria-hidden="true">{low.map((v, j) => <span class={j ? undefined : "on"}>{v}.</span>)}</span><span class="ab-sr">{spoken}</span></h2>
+            : <h2 class="ab-h">{c.h}</h2>}
+          {c.p.map((t) => <p class="ab-p">{t}</p>)}
+          {c.small && <p class="ab-p small">{c.small}</p>}
+          {c.draft && draft && <p class="ab-draft"><b>To fill in:</b> {c.draft}</p>}
+          {c.tags && <ul class="ab-tags">{c.tags.map((t) => <li>{t}</li>)}</ul>}
+          {c.link && <a class="ab-link" href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.text}<span class="ab-sr">{c.link.sr}</span></a>}
+          {c.ctas && <div class="ab-ctas">{c.ctas.map((a) => <a class={"ab-cta" + (a.pri ? " pri" : "")} href={a.href}>{a.text}</a>)}</div>}
+        </div><div class="ab-x"><AboutArt x={c.x} values={values} notes={notes} /></div></section>
+    ))}
+  </div>
+  <div class="ab-foot"><p class="ab-count" aria-live="polite"><b>01</b><i>/ {two(n)}</i><span>{chapters[0].k}</span></p>
+    <span class="ab-hint"></span><div class="ab-nav"><button class="ab-btn" type="button" data-ab="-1">Back</button><button class="ab-btn" type="button" data-ab="1">Next</button></div></div>
+</div></div></div>

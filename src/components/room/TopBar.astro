@@ -1,0 +1,11 @@
+---
+// Top bar: the player chip (pixel face, name, role) and the main menu.
+interface Props { name: string; role: string; nav: { id: string; label: string; icon: string }[] }
+const { name, role, nav } = Astro.props;
+---
+<header class="topbar">
+  <a class="brand" href="#lobby" aria-label={name + ", home"}><canvas class="pix" id="logoFace" width="40" height="40" aria-hidden="true"></canvas><span class="brand-text"><span class="brand-name">{name}</span><span class="brand-role">{role}</span></span></a>
+  <nav class="mainnav" aria-label="Main">
+    {nav.map((n) => <a href={"#" + n.id}><canvas class="pix nav-ico" data-icon={n.icon} aria-hidden="true"></canvas>{n.label}</a>)}
+  </nav>
+</header>

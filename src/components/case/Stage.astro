@@ -1,0 +1,12 @@
+---
+// A few phone screens, staggered, each with a caption. Each shot is [file, width, height, caption, alt].
+import Pic from "./Pic.astro";
+interface Props { shots: readonly (readonly unknown[])[] }
+const { shots } = Astro.props;
+const SP = [-26, 22, -12];
+---
+<div class="dbf-stage">
+  {shots.map((x, k) => (
+    <figure class="dbf-screen rv" style={`--sp:${SP[k % 3]};--d:${((k + 1) * 0.07).toFixed(2)}s`}><Pic x={[x[0], x[1], x[2], x[4]]} /><figcaption>{x[3] as string}</figcaption></figure>
+  ))}
+</div>

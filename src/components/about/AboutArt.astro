@@ -1,0 +1,18 @@
+---
+// The picture beside each About chapter, by kind: Mumbai's sky and time, the path so far, notes falling into order,
+// the values, the 7, and steps going up.
+import { two } from "../../lib/format";
+interface Props { x: string; values: string[]; notes: string[] }
+const { x, values, notes } = Astro.props;
+const PATH = "M24 262C92 262 96 196 150 204C214 214 232 268 268 236C300 208 250 160 206 150C150 138 160 88 214 84C268 80 300 120 336 92C362 72 360 40 396 34";
+---
+{x === "clock" && <figure class="ab-clock"><div class="ab-win"><canvas width="64" height="32" aria-hidden="true"></canvas></div><figcaption>It's <b class="ab-time">now</b> in Mumbai, where I'm based.</figcaption></figure>}
+{x === "path" && (
+  <svg class="ab-path" viewBox="0 0 420 300" aria-hidden="true"><path class="ab-path-bg" d={PATH}/><path class="ab-path-ln" d={PATH}/>
+    {[1, 2, 3].map((n) => <g class="ab-dot"><rect x="-11" y="-11" width="22" height="22" rx="2"/><text>{n}</text></g>)}
+    <text class="ab-end" x="396" y="16" text-anchor="end">Today</text></svg>
+)}
+{x === "notes" && <div class="ab-notes" aria-hidden="true">{notes.map((w) => <span class="ab-note">{w}</span>)}</div>}
+{x === "values" && <ol class="ab-vlist">{values.map((v, i) => <li><button type="button" data-v={i}><b>{two(i + 1)}</b>{v}</button></li>)}</ol>}
+{x === "seven" && <div class="ab-seven"><button class="ab-7" type="button" aria-label="Celebrate like Ronaldo">7</button><span class="ab-siu" aria-hidden="true">Siuuu</span><span class="ab-tap" aria-hidden="true">Tap the 7</span></div>}
+{x === "next" && <div class="ab-steps" aria-hidden="true">{[20, 36, 52, 68, 84].map((h) => <i style={`--h:${h}%`}></i>)}<span>Next</span></div>}

@@ -1,0 +1,28 @@
+---
+// Key decisions: each move with the screens that carry it. Moves are numbered across the whole case study (start),
+// grouped under their goals where the block has goals. On phones a list of moves is a row of cards you swipe through.
+import Sec from "../Sec.astro";
+import Move from "./Move.astro";
+import type { Block } from "../../../lib/case";
+type B = Extract<Block, { type: "moves" }>;
+interface Props { b: B; n: number; start: number }
+const { b, n, start } = Astro.props;
+let at = start;
+const groups = b.goals
+  ? b.goals.map((g, gi) => ({ g, gi, items: b.items.filter((m) => m.g === gi).map((m) => ({ m, i: at++ })) }))
+  : [{ g: null, gi: -1, items: b.items.map((m) => ({ m, i: at++ })) }];
+---
+<Sec n={n} label={b.label || "Key decisions"} h={b.h}>
+  {b.p && <p class="dbf-p rv">{b.p}</p>}
+  {groups.map(({ g, gi, items }) => {
+    const list = (
+      <Fragment>
+        <ol class="dbf-moves">{items.map(({ m, i }) => <Move m={m} i={i} />)}</ol>
+        <p class="dbf-dots" aria-hidden="true">{items.map((_, k) => (k ? <i></i> : <i class="on"></i>))}</p>
+      </Fragment>
+    );
+    return g
+      ? <div class="dbf-goal"><div class="dbf-goal-h rv"><span class="dbf-goal-k">Goal <b>{gi + 1}</b></span><div><h3>{g[0]}</h3><p>{g[1]}</p></div></div>{list}</div>
+      : list;
+  })}
+</Sec>

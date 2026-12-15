@@ -1,0 +1,6 @@
+---
+// One picture from the content files: [file, width, height, alt]. Pictures load lazily unless lazy is false.
+interface Props { x: readonly unknown[]; cls?: string; lazy?: boolean }
+const { x, cls, lazy } = Astro.props;
+---
+<img class={cls || undefined} src={x[0] as string} width={x[1] as number} height={x[2] as number} loading={lazy === false ? undefined : "lazy"} alt={x[3] as string}>

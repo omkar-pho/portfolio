@@ -1,0 +1,14 @@
+---
+// A row of wireframes, staggered.
+import Sec from "../Sec.astro";
+import Pic from "../Pic.astro";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "strip" }>; n: number }
+const { b, n } = Astro.props;
+const SP = [-14, 18, -22, 12, -8];
+---
+<Sec n={n} label={b.label} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><div class="dbf-strip">
+    {b.imgs.map((x, k) => <figure class="dbf-screen rv" style={`--sp:${SP[k % 5]};--d:${(k * 0.07).toFixed(2)}s`}><Pic x={[x[0], x[1], x[2], x[4]]} /><figcaption>{x[3]}</figcaption></figure>)}
+  </div>
+</Sec>

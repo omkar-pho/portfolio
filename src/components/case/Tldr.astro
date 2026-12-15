@@ -1,0 +1,7 @@
+---
+// "In short": problem, approach and result, three cards. Both the deep dive and Highlights open with it.
+import { delay } from "../../lib/format";
+interface Props { items: readonly (readonly [string, string])[] }
+const { items } = Astro.props;
+---
+<div class="dbf-tldr" aria-label="In short">{items.map((t, i) => <div class="dbf-card rv" style={delay(i)}><p class="dbf-card-tag">{t[0]}</p><p>{t[1]}</p></div>)}</div>

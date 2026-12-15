@@ -1,0 +1,18 @@
+---
+// The visual system: type, colour swatches and a sheet of components. A colour with a comma in it is a gradient.
+import Sec from "../Sec.astro";
+import Pic from "../Pic.astro";
+import { delay } from "../../../lib/format";
+import type { Block } from "../../../lib/case";
+interface Props { b: Extract<Block, { type: "system" }>; n: number }
+const { b, n } = Astro.props;
+const swatch = (h: string) => { const grad = h.indexOf(",") > 0; return { bg: "background:" + (grad ? "linear-gradient(90deg," + h + ")" : h), label: grad ? "Gradient" : h }; };
+---
+<Sec n={n} label={b.label} h={b.h}>
+  <p class="dbf-p rv">{b.p}</p><div class="dbf-sys"><div class="dbf-sys-side">
+    <div class="dbf-type rv"><p class="dbf-card-tag">Typography</p>{b.fonts.map((t) => <div class="dbf-type-row"><span class="dbf-type-aa" aria-hidden="true">Aa</span><div><b>{t[0]}</b><span>{t[1]}</span></div></div>)}</div>
+    <div class="dbf-pal rv" style={delay(1)}><p class="dbf-card-tag">Colour</p>
+      {b.colors.map((g) => <div class="dbf-pal-row"><span class="dbf-pal-k">{g[0]}</span><ul>{g[1].map((h) => { const s = swatch(h); return <li><i style={s.bg}></i><code>{s.label}</code></li>; })}</ul></div>)}</div>
+  </div>
+    <figure class="dbf-fig dbf-sys-fig rv" style={delay(2)}><Pic x={b.img} /><figcaption>{b.cap}</figcaption></figure></div>
+</Sec>

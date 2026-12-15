@@ -1,0 +1,6 @@
+---
+// A résumé section: its heading, with an optional small note beside it.
+interface Props { h: string; note?: string; cls?: string }
+const { h, note, cls } = Astro.props;
+---
+<section class={"cv-sec" + (cls ? " " + cls : "")}><h2 class="cv-h">{h}{note && <small>{note}</small>}</h2><slot /></section>

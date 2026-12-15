@@ -1,0 +1,14 @@
+---
+// A before and after slider: drag to wipe between the two. Wide ones hold desktop screens at the "after" picture's proportions.
+import Pic from "./Pic.astro";
+interface Props { b: { wide?: boolean; old: readonly unknown[]; now: readonly unknown[]; cap: string }; tags: [string, string]; label: string }
+const { b, tags, label } = Astro.props;
+---
+<figure class={"dbf-ba-wrap" + (b.wide ? " wide" : "") + " rv"}><div class="dbf-ba-tags" aria-hidden="true"><span class="dbf-ba-tag b">{tags[0]}</span><span class="dbf-ba-tag a">{tags[1]}</span></div>
+  <div class={"dbf-ba" + (b.wide ? " wide" : "")} style={"--x:50%" + (b.wide ? ";aspect-ratio:" + b.now[1] + "/" + b.now[2] : "")}>
+    <Pic x={b.now} cls="dbf-ba-now" /><Pic x={b.old} cls="dbf-ba-old" />
+    <span class="dbf-ba-line" aria-hidden="true"></span><span class="dbf-ba-knob" aria-hidden="true">‹ ›</span>
+    <input type="range" min="0" max="100" value="50" aria-label={label}>
+  </div>
+  <figcaption>{b.cap}</figcaption>
+</figure>

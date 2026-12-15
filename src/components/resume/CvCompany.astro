@@ -1,0 +1,18 @@
+---
+// One company on the résumé: its mark, how long, and each role there with its points (long lists fold after four).
+import { ym, type Role } from "../../lib/resume";
+interface Props { co: { name: string; mark: string; place: string; c: string; roles: Role[] }; dur: string }
+const { co, dur } = Astro.props;
+---
+<article class="cv-co"><header class="cv-co-h"><span class="cv-mark" style={`--c:${co.c}`} aria-hidden="true">{co.mark}</span>
+  <div><h3>{co.name}</h3><p>{co.place} · <b>{dur}</b></p></div></header>
+  <ol class={"cv-roles" + (co.roles.length > 1 ? " many" : "")}>
+    {co.roles.map((r) => {
+      const extra = r[4].length > 5 ? r[4].length - 4 : 0;
+      return (
+        <li class="cv-role" style={`--c:${r[3]}`}><div class="cv-role-h"><h4>{r[0]}</h4><span class="cv-when">{ym(r[1])} – {ym(r[2])}</span></div>
+          <ul class="cv-pts">{r[4].map((t, i) => <li hidden={!!(extra && i >= 4)}>{t}</li>)}</ul>
+          {extra > 0 && <button class="cv-more" type="button" data-more={extra} aria-expanded="false">Show {extra} more</button>}</li>
+      );
+    })}
+  </ol></article>
