@@ -33,5 +33,5 @@ Then open http://localhost:4321/portfolio/. `npm run build` writes the site to `
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
+`.github/workflows/deploy.yml` builds the site as a check on every pull request into `main`, and builds and publishes it on every push to `main`.
 In the repository's Settings → Pages, the source must be **GitHub Actions**.

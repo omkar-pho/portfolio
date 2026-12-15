@@ -1,20 +1,17 @@
-# Builds the Astro site and publishes it to GitHub Pages on every push to main.
-# Needs Settings → Pages → Build and deployment → Source set to "GitHub Actions" (not "Deploy from a branch").
+# Builds the Astro site on every pull request into main (a check only, nothing is published),
+# and builds and publishes it to GitHub Pages on every push to main.
+# Publishing needs Settings → Pages → Build and deployment → Source set to "GitHub Actions" (not "Deploy from a branch").
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -28,12 +25,20 @@ jobs:
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
