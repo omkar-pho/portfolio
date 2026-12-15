@@ -4,4 +4,4 @@ import { two } from "../../lib/format";
 interface Props { n: number; tag: string; cls?: string }
 const { n, tag, cls } = Astro.props;
 ---
-<section class={"hl-sec" + (cls ? " " + cls : "")}><h2 class="dbf-tag hl-h rv"><span>{two(n)}</span>{tag}</h2><slot /></section>
+<section class={"hl-sec" + (cls ? " " + cls : "")} data-n={two(n)}><h2 class="dbf-tag hl-h rv"><span>{two(n)}</span>{tag}</h2><slot /></section>

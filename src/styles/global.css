@@ -617,7 +617,9 @@ a.card:focus-visible .card-tag::before{width:1.25em;opacity:1}
 .hl-wipe .dbf-ba-tag.a{left:12px;opacity:clamp(0,calc(var(--k,0) * 6 - .4),1)}
 .hl-wipe .dbf-ba-tag.b{right:12px;opacity:clamp(0,calc((1 - var(--k,0)) * 6 - .4),1)}
 .hl-fan{--fw:min(230px,30vw);display:flex;justify-content:center;padding:var(--sp-18) 0 var(--sp-8)}
-.hl-fan .hl-item{position:relative;flex:0 0 auto;width:var(--fw);margin-inline:calc(var(--fw) * -.03);transform:translateX(calc(((var(--n) - 1) / 2 - var(--i)) * 90%));transition:transform .9s var(--ease)}
+/* the cards overlap a little; where the row is too narrow for all of them (five on a phone) they overlap more, so the
+   hand still fits with room for the tilted end cards, and the page never scrolls sideways */
+.hl-fan .hl-item{position:relative;flex:0 0 auto;width:var(--fw);margin-inline:min(calc(var(--fw) * -.03),calc((100% - 72px - var(--n) * var(--fw)) / (2 * var(--n))));transform:translateX(calc(((var(--n) - 1) / 2 - var(--i)) * 90%));transition:transform .9s var(--ease)}
 .hl-fan.in .hl-item{transform:rotate(calc((var(--i) - (var(--n) - 1) / 2) * 6deg))}
 .hl-fan.in .hl-item:first-child,.hl-fan.in .hl-item:last-child{translate:0 22px}
 .hl-fan .hl-item:hover,.hl-fan .hl-item:focus-within{z-index:3;transform:translateY(-10px)}
@@ -1426,3 +1428,86 @@ body.zoomed #scene{cursor:default}
 }
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}
+
+/* Bigger screens: a case study with bigScreens on (.dbf.big-screens) gives its screens the room, in the deep dive.
+   Screens go up to 400px wide (the exports are 600px, so 1.5x on a retina screen). Long screens show whole while their
+   words stay pinned beside them; rows of screens move under their words and run across the page; on phones the key
+   screens swipe at full size instead of sitting small inside cards. */
+.big-screens [data-view=deep] .dbf-scroller{width:clamp(300px,28vw,400px)}
+.big-screens [data-view=deep] .dbf-scroller-win{aspect-ratio:auto}
+.big-screens [data-view=deep] .dbf-thumb{display:none}
+.big-screens [data-view=deep] .dbf-move.has-stage,.big-screens [data-view=deep] .dbf-move.has-stage.flip{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-32);align-items:start}
+.big-screens [data-view=deep] .dbf-move.has-stage .dbf-move-text{order:0;max-width:40em}
+.big-screens [data-view=deep] .dbf-stage{grid-template-columns:repeat(3,minmax(0,400px))}
+.big-screens [data-view=deep] .dbf-flow-shots .dbf-stage{max-width:none;margin:0}
+.big-screens [data-view=deep] .dbf-data{max-width:1320px}
+/* the before and after in Context gets a little more room */
+.big-screens [data-view=deep] .dbf-ba:not(.wide){width:min(360px,80vw)}
+.big-screens [data-view=deep] .dbf-pair:not(.wide) .dbf-pair-row{width:min(480px,90vw)}
+.big-screens [data-view=deep] .dbf-ctx .dbf-ba-wrap.wide,.big-screens [data-view=deep] .dbf-ctx.wide .dbf-pair{max-width:1320px}
+/* a wireframe beside its final (desktop screens): the pair moves under its words and takes the page's width */
+.big-screens [data-view=deep] .dbf-move.has-pip,.big-screens [data-view=deep] .dbf-move.has-pip.flip{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-28);align-items:start}
+.big-screens [data-view=deep] .dbf-move.has-pip .dbf-move-text{order:0;max-width:40em}
+.big-screens [data-view=deep] .dbf-pip{max-width:1320px}
+@media (min-width:901px){
+  .big-screens [data-view=deep] .dbf-move.has-scroll,.big-screens [data-view=deep] .dbf-move.has-scroll.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .big-screens [data-view=deep] .dbf-move.has-scroll .dbf-move-text{position:sticky;top:var(--sp-32);max-width:30em;padding-top:var(--sp-24)}
+}
+@media (max-width:640px){
+  .big-screens [data-view=deep] .dbf-moves{flex-direction:column;align-items:stretch;gap:var(--sp-48);margin:var(--sp-24) 0 0;padding:0;overflow:visible;scroll-snap-type:none}
+  .big-screens [data-view=deep] .dbf-move{flex:none;padding:0;background:none;border:0;border-radius:0}
+  .big-screens [data-view=deep] .dbf-dots{display:none}
+  .big-screens [data-view=deep] .dbf-move .dbf-stage{display:flex;gap:var(--sp-14);margin:0 -20px;padding:var(--sp-4) var(--sp-20) var(--sp-16);overflow-x:auto;scroll-snap-type:x mandatory}
+  .big-screens [data-view=deep] .dbf-move .dbf-stage .dbf-screen{flex:0 0 85%;gap:var(--sp-10);scroll-snap-align:center}
+  .big-screens [data-view=deep] .dbf-move .dbf-screen img{border-width:2px;border-radius:16px;box-shadow:4px 4px 0 rgba(var(--ink-rgb),.16)}
+  .big-screens [data-view=deep] .dbf-move .dbf-screen figcaption{font-size:var(--fs-11-5);letter-spacing:.06em}
+  .big-screens [data-view=deep] .dbf-move .dbf-scroller{width:85%}
+  /* on a phone the wireframe and the final stack, each the full width, instead of overlapping at half size */
+  .big-screens [data-view=deep] .dbf-pip{grid-template-columns:minmax(0,1fr);gap:var(--sp-16)}
+  .big-screens [data-view=deep] .dbf-pip-wf,.big-screens [data-view=deep] .dbf-move.has-pip.flip .dbf-pip-wf,
+  .big-screens [data-view=deep] .dbf-pip-now,.big-screens [data-view=deep] .dbf-move.has-pip.flip .dbf-pip-now{grid-area:auto;margin-top:0;align-items:flex-start}
+}
+
+/* Depth, in both views: lapMove (portfolio.js) sets --p and --q as you scroll; still on phones and with reduced motion.
+   Up front, the screens drift at their own speed: --sp pixels at the edges of the view, positive runs ahead of the page,
+   negative lags. Neighbours go opposite ways, so a pair or a row pulls apart and closes up as it passes. */
+.dbf-ba,.dbf-pair-item,.dbf-pip-wf,.dbf-pip-now,.dbf-data-col,.dbf-tldr .dbf-card,.dbf-kpi b,.hl-fan .hl-item{translate:0 calc(var(--p,0) * var(--sp,0) * 1px)}
+.dbf-ba{--sp:22}
+.dbf-pair-item:first-child{--sp:-16}
+.dbf-pair-item:last-child{--sp:26}
+.dbf-pip-wf{--sp:-24}
+.dbf-pip-now{--sp:30}
+.dbf-data-col:nth-child(2){--sp:24}
+.dbf-data-col:nth-child(3){--sp:-10}
+.dbf-tldr .dbf-card:nth-child(2){--sp:14}
+.dbf-kpi b{--sp:-26}
+.hl-fan .hl-item{--sp:24}
+.hl-fan .hl-item:first-child,.hl-fan .hl-item:last-child{--sp:-14}
+.hl-fan.in .hl-item:first-child,.hl-fan.in .hl-item:last-child{translate:0 calc(22px + var(--p,0) * var(--sp,0) * 1px)}
+/* At the back, each section's big number lags behind the page. It only ever sinks (never rises into the section
+   above), and it sits under everything in its own section. */
+.dbf-sec,.hl-sec{position:relative;isolation:isolate}
+.dbf-sec::before,.hl-sec::before{content:attr(data-n);position:absolute;z-index:-1;top:clamp(var(--sp-8),2vw,var(--sp-28));right:0;pointer-events:none;
+  font-family:var(--pixel);font-size:clamp(84px,15vw,250px);font-weight:600;line-height:.8;letter-spacing:-.02em;color:color-mix(in srgb,var(--pc) 16%,transparent);
+  translate:0 calc((1 - var(--q,1)) * 60px)}
+/* In between, each group of screens rests on a dotted plate in the project's colour, lagging a little. The plate is
+   inset at least as far as it drifts, so it stays inside its group and never covers the words around it; sideways
+   it reaches out 16px at most on the right (the page's right margin is 20px) and further on the left, where the
+   margin is 5% of the width; the long screen sits mid-column, with room both sides. */
+.dbf-stage,.dbf-scroller,.dbf-ba-wrap,.dbf-pair-row,.dbf-pip,.hl-fan,.hl-sys .hl-item{position:relative;isolation:isolate}
+.dbf-stage::before,.dbf-scroller::before,.dbf-ba-wrap::before,.dbf-pair-row::before,.dbf-pip::before,.hl-fan::before,.hl-sys .hl-item::before{
+  content:"";position:absolute;z-index:-1;inset:var(--pl);border-radius:20px;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--pc) 46%,transparent) 1.6px,transparent 1.9px) 0 0/16px 16px,color-mix(in srgb,var(--pc) 14%,transparent);
+  translate:0 calc(var(--q,0) * -40px)}
+.dbf-stage{--pl:max(10%,56px) calc(-1 * clamp(8px,1.2vw,16px)) 40px calc(-1 * clamp(16px,3vw,44px))}
+.dbf-scroller{--pl:80px -40px 40px -40px}
+.dbf-ba-wrap{--pl:72px calc(-1 * clamp(10px,1.4vw,16px)) 48px calc(-1 * clamp(16px,3vw,44px))}
+.dbf-pair-row{--pl:48px calc(-1 * clamp(8px,1.2vw,16px)) 40px calc(-1 * clamp(16px,3vw,44px))}
+.dbf-pip{--pl:56px calc(-1 * clamp(8px,1.2vw,16px)) 48px calc(-1 * clamp(16px,3vw,44px))}
+.hl-fan{--pl:18% max(0px,calc(50% - var(--n) * var(--fw) * .47 - 80px)) 12%}
+.hl-sys .hl-item{--pl:48px calc(-1 * clamp(8px,1.2vw,16px)) 56px calc(-1 * clamp(16px,3vw,44px))}
+/* the plate hugs what it holds: a phone before-and-after, and a row of screens, are only as wide as their screens */
+.dbf-ba-wrap:not(.wide){width:fit-content;max-width:100%;margin-inline:auto}
+@media (min-width:641px){ .big-screens [data-view=deep] .dbf-stage{width:fit-content;max-width:100%} }
+/* on phones the rows of screens and the fan swipe or squeeze sideways, so they go without */
+@media (max-width:640px){ .dbf-stage::before,.hl-fan::before{display:none} }

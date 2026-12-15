@@ -4,4 +4,4 @@ import { two } from "../../lib/format";
 interface Props { n: number; label: string; h: string }
 const { n, label, h } = Astro.props;
 ---
-<section class="dbf-sec"><p class="dbf-tag rv"><span>{two(n)}</span>{label}</p><h2 class="rv">{h}</h2><slot /></section>
+<section class="dbf-sec" data-n={two(n)}><p class="dbf-tag rv"><span>{two(n)}</span>{label}</p><h2 class="rv">{h}</h2><slot /></section>

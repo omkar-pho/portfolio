@@ -2,6 +2,7 @@
   "augmont": {
     "v": 2,
     "name": "Augmont",
+    "bigScreens": true,
     "domain": "Fintech · Mobile app and responsive web",
     "lede": "Turning Augmont's app into one place for digital gold: quicker to join, easier to find your way around, and with more reasons to keep saving.",
     "hero": {
@@ -284,7 +285,8 @@
               3159,
               "The full home screen: gold price, portfolio, a lowest-price nudge, SIP step-up, savings levels, gift and refer cards, gold coins to buy, and silver.",
               "Home, scrolls as you read"
-            ]
+            ],
+            "full": "Home, the whole screen"
           },
           {
             "k": "Screen",
@@ -296,7 +298,8 @@
               3451,
               "The digital investment screen: gold portfolio, a price chart with ranges, My Vault, three SIPs and two gold coin targets.",
               "Digital investment, scrolls as you read"
-            ]
+            ],
+            "full": "Digital investment, the whole screen"
           },
           {
             "k": "Feature",
@@ -477,6 +480,7 @@
   "realization-tech": {
     "v": 2,
     "name": "Realization Tech",
+    "bigScreens": true,
     "domain": "B2B SaaS · Desktop web app",
     "lede": "Redesigning an enterprise project management portal so clients can find their way around it, see what needs them and act on it.",
     "hero": {
@@ -759,6 +763,7 @@
   "fedex-kyc": {
     "v": 2,
     "name": "FedEx KYC",
+    "bigScreens": true,
     "domain": "Logistics · Responsive web",
     "lede": "Redesigning FedEx's KYC microsite in India so individuals and businesses can get through KYC, and get their shipments cleared, without getting lost.",
     "hero": {
@@ -1199,6 +1204,7 @@
   "bihar-krishi": {
     "v": 2,
     "name": "Bihar Krishi",
+    "bigScreens": true,
     "domain": "GovTech · Mobile app",
     "lede": "Redesigning Bihar's farmer app to make decisions simpler and help farmers farm better, for people who are new to smartphones.",
     "hero": {
@@ -1414,7 +1420,8 @@
               3754,
               "The full home screen: search with a mic, district weather, a scheme banner, categories, tiles for eligible and applied schemes, passbook and grievances, fertiliser stock nearby, mandi prices, knowledge videos, news and Bihar Krishi Radio.",
               "Home, scrolls as you read"
-            ]
+            ],
+            "full": "Home, the whole screen"
           },
           {
             "g": 0,

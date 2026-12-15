@@ -5,8 +5,8 @@ import Sec from "../Sec.astro";
 import Move from "./Move.astro";
 import type { Block } from "../../../lib/case";
 type B = Extract<Block, { type: "moves" }>;
-interface Props { b: B; n: number; start: number }
-const { b, n, start } = Astro.props;
+interface Props { b: B; n: number; start: number; big?: boolean }
+const { b, n, start, big } = Astro.props;
 let at = start;
 const groups = b.goals
   ? b.goals.map((g, gi) => ({ g, gi, items: b.items.filter((m) => m.g === gi).map((m) => ({ m, i: at++ })) }))
@@ -17,7 +17,7 @@ const groups = b.goals
   {groups.map(({ g, gi, items }) => {
     const list = (
       <Fragment>
-        <ol class="dbf-moves">{items.map(({ m, i }) => <Move m={m} i={i} />)}</ol>
+        <ol class="dbf-moves">{items.map(({ m, i }) => <Move m={m} i={i} big={big} />)}</ol>
         <p class="dbf-dots" aria-hidden="true">{items.map((_, k) => (k ? <i></i> : <i class="on"></i>))}</p>
       </Fragment>
     );

@@ -3,7 +3,7 @@
 import Pic from "./Pic.astro";
 interface Props { shots: readonly (readonly unknown[])[] }
 const { shots } = Astro.props;
-const SP = [-26, 22, -12];
+const SP = [-32, 26, -14];
 ---
 <div class="dbf-stage">
   {shots.map((x, k) => (

@@ -33,7 +33,7 @@ const o = c.outcome;
     case "context": return <Context b={b} n={n} />;
     case "learned": return <Learned b={b} n={n} id={id} />;
     case "process": return <Process b={b} n={n} />;
-    case "moves": return <Moves b={b} n={n} start={start} />;
+    case "moves": return <Moves b={b} n={n} start={start} big={!!c.bigScreens} />;
     case "persona": return <Persona b={b} n={n} />;
     case "pairs": return <Pairs b={b} n={n} />;
     case "flow": return <Flow b={b} n={n} />;
