@@ -23,65 +23,33 @@
         "k": "Me",
         "c": "#4B2A86",
         "x": "clock",
-        "h": "A Product Lead with a background in UX,",
+        "h": "A Product Lead with a background in UX.",
         "p": [
-          "and a curiosity for solving problems beyond the obvious."
+          "Based in Mumbai, and curious about the problem behind the obvious one."
         ]
-      },
-      {
-        "k": "Journey",
-        "c": "#DA6F3A",
-        "x": "path",
-        "h": "My journey hasn't always been linear.",
-        "p": [
-          "But every experience has taught me something valuable about design, people, and building better products."
-        ],
-        "draft": "Two or three moments from your path into UX, and where it went from there. They'll sit on this line."
       },
       {
         "k": "How I work",
         "c": "#3B8452",
         "x": "notes",
-        "h": "I enjoy bringing structure to complex problems,",
+        "h": "I bring structure to complex problems.",
         "p": [
-          "working closely with people, and finding practical ways to turn ideas into meaningful experiences."
+          "I work closely with people, find practical ways forward, and use AI to simplify the busywork, never the thinking."
         ],
-        "small": "I also enjoy experimenting with AI to simplify everyday tasks and uncover better insights, while keeping human thinking and empathy at the heart of every design decision."
-      },
-      {
-        "k": "What I value",
-        "c": "#B8892A",
-        "x": "values",
-        "h": "Over time, I've come to value",
-        "p": [
-          "There's always something new to learn, a better approach to discover, or a methodology worth challenging."
-        ]
-      },
-      {
-        "k": "Off the clock",
-        "c": "#D9B45A",
-        "x": "seven",
-        "dark": true,
-        "h": "Outside work, you'll probably find me following Real Madrid, cheering for Ronaldo, or exploring something new.",
-        "p": [],
         "tags": [
-          "Real Madrid",
-          "Ronaldo",
-          "Something new"
-        ],
-        "link": {
-          "href": "https://youtu.be/mmeLCAP74KA",
-          "text": "Watch the celebration",
-          "sr": " (opens YouTube in a new tab)"
-        }
+          "Collaboration",
+          "Knowledge sharing",
+          "Leadership",
+          "Curiosity"
+        ]
       },
       {
         "k": "What's next",
         "c": "#5E3FB0",
         "x": "next",
-        "h": "Becoming the kind of leader who helps people do their best work.",
+        "h": "Next: the kind of leader who helps people do their best work.",
         "p": [
-          "I believe growth isn't always about having the perfect plan. It's about staying curious, trusting the process, and moving towards one goal at a time."
+          "Off the clock, I'm following Real Madrid and cheering for Ronaldo."
         ],
         "ctas": [
           {
