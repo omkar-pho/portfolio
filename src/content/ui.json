@@ -12,6 +12,17 @@
       "hint": "Don't have it?",
       "ask": "Ask me on LinkedIn"
     },
+    "summary": {
+      "kicker": "Case summary",
+      "detail": "The detailed study",
+      "locked": "Password protected",
+      "read": "Read the detailed study",
+      "minRead": "min read",
+      "top": "Detailed study",
+      "ideas": "Key ideas",
+      "wireNote": "Simplified wireframes. The designed screens are in the detailed study.",
+      "wireAlt": "Simplified wireframe of the {label} screen"
+    },
     "playground": {
       "title": "Playground",
       "intro": "Side projects I made by prompting AI. Both play in the browser.",

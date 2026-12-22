@@ -83,6 +83,17 @@ const cases = defineCollection({
     bigScreens: z.boolean().optional(),
     blocks: z.array(block),
     outcome: z.object({ h: z.string(), kpi: pair.optional(), p: z.string(), modules: z.array(z.string()), context: z.string().optional(), note: z.string().optional() }),
+    // A short summary anyone can open, before the password, written to be safe to show: three "in short" lines and the
+    // key ideas, each shown with a generalised wireframe instead of a screen. `wires` are those wireframes, each a list of
+    // rows (see src/components/case/WireMock.astro); `hero` and each idea name one. `inside` lists what the detailed study
+    // covers, in general terms. A case without a summary asks for the password straight away.
+    summary: z.object({
+      hero: z.array(z.string()),
+      short: z.array(pair),
+      ideas: z.object({ h: z.string(), items: z.array(z.object({ k: z.string(), t: z.string(), wire: z.string() })) }),
+      wires: z.record(z.string(), z.object({ label: z.string(), rows: z.array(z.string()) })),
+      inside: z.array(z.string()),
+    }).optional(),
   }),
 });
 
@@ -192,6 +203,10 @@ const ui = defineCollection({
   schema: z.object({
     scene: z.object({ label: z.string(), no3d: z.string() }), // label: what screen readers hear for the 3D room
     lock: z.object({ title: z.string(), sub: z.string(), label: z.string(), unlock: z.string(), hint: z.string(), ask: z.string() }),
+    summary: z.object({
+      kicker: z.string(), detail: z.string(), locked: z.string(), read: z.string(), minRead: z.string(), top: z.string(),
+      ideas: z.string(), wireNote: z.string(), wireAlt: z.string(),
+    }),
     playground: z.object({ title: z.string(), intro: z.string(), leaving: z.string(), opensOn: z.string(), staysOpen: z.string(), open: z.string(), stay: z.string() }),
     drawer: z.object({ kicker: z.string(), title: z.string(), back: z.string() }),
     resume: z.object({

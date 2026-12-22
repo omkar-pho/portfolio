@@ -1531,6 +1531,102 @@
         "Chatbot"
       ],
       "context": "Bihar Krishi serves 850,000+ registered farmers and 50+ government schemes, and won Gold at the ET Government DigiTech Awards 2025."
+    },
+    "summary": {
+      "hero": [
+        "weather",
+        "home",
+        "price"
+      ],
+      "short": [
+        [
+          "The challenge",
+          "Farmers came for schemes, advice and prices, but a crowded menu hid them and forms stalled people new to smartphones."
+        ],
+        [
+          "My role",
+          "I led the design from research insights to UI, across 15 modules."
+        ],
+        [
+          "Outcome",
+          "An app built around two goals, simpler decisions and better farming, delivered ready to build."
+        ]
+      ],
+      "ideas": {
+        "h": "Two goals: simpler decisions, better farming",
+        "items": [
+          {
+            "k": "Simpler decisions",
+            "t": "Search and voice come first",
+            "wire": "home"
+          },
+          {
+            "k": "Simpler decisions",
+            "t": "Know if you qualify before you start",
+            "wire": "scheme"
+          },
+          {
+            "k": "Better farming",
+            "t": "Advice for your crop, with the weather",
+            "wire": "weather"
+          },
+          {
+            "k": "Better farming",
+            "t": "Prices for your crops, at mandis near you",
+            "wire": "price"
+          }
+        ]
+      },
+      "wires": {
+        "home": {
+          "label": "Home",
+          "rows": [
+            "appbar",
+            "search",
+            "strip",
+            "banner",
+            "title",
+            "icons:5",
+            "tiles:4"
+          ]
+        },
+        "weather": {
+          "label": "Weather",
+          "rows": [
+            "back:30",
+            "search",
+            "weather",
+            "alert",
+            "title:48",
+            "rows:3"
+          ]
+        },
+        "price": {
+          "label": "Mandi prices",
+          "rows": [
+            "back:70",
+            "price",
+            "chart",
+            "segments:4",
+            "list:1"
+          ]
+        },
+        "scheme": {
+          "label": "Scheme details",
+          "rows": [
+            "back:50",
+            "doc",
+            "bullets:4",
+            "cta"
+          ]
+        }
+      },
+      "inside": [
+        "The research: who we spoke to, and four insights",
+        "The old and new home, side by side",
+        "How the work ran, with the full feature list",
+        "Four design decisions, each with its screens"
+      ]
     }
   }
 }
