@@ -1,0 +1,56 @@
+---
+// The summary of a case study, open to everyone before the password, and meant to read in about a minute: the hero with
+// generalised wireframes, the facts, three "in short" lines, the key ideas as a row of wireframes, then what the
+// detailed study covers with the way in. Everything comes from `summary` in src/content/cases.json, written to be safe
+// to show; the screens stay in the detailed study. The page puts it in a <template> and src/scripts/portfolio.js shows
+// it while the case studies are locked.
+import Tldr from "./Tldr.astro";
+import WireMock from "./WireMock.astro";
+import { mins, type Case } from "../../lib/case";
+import { delay } from "../../lib/format";
+type T = { kicker: string; detail: string; locked: string; read: string; minRead: string; top: string; ideas: string; wireNote: string; wireAlt: string };
+interface Props { c: Case; color: string; text: string; next: { id: string; name: string }; linkedin: string; t: T; hint: string; ask: string }
+const { c, color, text, next, linkedin, t, hint, ask } = Astro.props;
+const s = c.summary!;
+const deep = await Astro.slots.render("deep"); // only to say how long the detailed study takes to read
+const read = mins(deep);
+const pc = `--pc:${color};--pt:${text}`;
+const wire = (k: string) => {
+  const w = s.wires[k];
+  if (!w) throw new Error(`${c.name}: summary names a wireframe "${k}" that isn't in summary.wires`);
+  return { rows: w.rows, alt: t.wireAlt.replace("{label}", w.label) };
+};
+---
+<div class="dbf-progress" aria-hidden="true"><i></i></div><header class="lap-hero dbf-hero cs-hero" style={pc}>
+  <div class="lap-hero-top"><span class="lap-kicker">{t.kicker}</span><button class="lap-close" type="button" data-close>Back to lobby <kbd>Esc</kbd></button></div>
+  <div class="dbf-hero-main"><div class="dbf-hero-text"><p class="lap-domain">{c.domain}</p>
+    <h1 class="case-title" id="sheetTitle" tabindex="-1">{c.name}</h1><p class="case-lede">{c.lede}</p>
+    <ul class="dbf-chips" style={`--n:${c.chips.length}`}>{c.chips.map((x) => <li><b data-n={x[0]}>{x[0]}</b><span>{x[1]}</span></li>)}</ul></div>
+    <div class="dbf-hshots cs-hwires">{s.hero.map((k, i) => <figure class={"dbf-hcard k" + i} style={`--sp:${[22, -16, 30][i % 3]}`}><WireMock {...wire(k)} /></figure>)}</div>
+  </div>
+</header>
+<div class="lap-content dbf cs" style={pc}>
+  <div class="case-top"><a class="back" href="#work">← All work</a>
+    <button class="cs-top-go" type="button" data-detail><span class="cs-top-k">{t.top}</span><span class="cs-top-sub"><span class="cs-top-lk">{t.locked} · </span><i>{read}</i> {t.minRead}</span></button></div>
+  <dl class="dbf-facts" style={`--n:${c.facts.length}`}>{c.facts.map((f) => <div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>)}</dl>
+  <Tldr items={s.short} />
+
+  <section class="cs-ideas" aria-labelledby="csIdeas">
+    <p class="dbf-tag rv">{t.ideas}</p><h2 class="cs-ideas-h rv" id="csIdeas">{s.ideas.h}</h2>
+    <ul class="cs-feats">{s.ideas.items.map((m, i) => (
+      <li class="cs-feat rv" style={delay(i)}><div class="cs-feat-art"><div class="cs-feat-phone"><WireMock {...wire(m.wire)} /></div></div>
+        <p class="cs-feat-k">{m.k}</p><h3>{m.t}</h3></li>
+    ))}</ul>
+    <p class="dbf-note cs-wire-note">{t.wireNote}</p>
+  </section>
+
+  <section class="cs-detail rv" aria-labelledby="csLockTitle">
+    <div class="cs-detail-main"><div class="cs-lock-top"><span class="cs-lock-art"><canvas class="pix" data-icon="lock" aria-hidden="true"></canvas></span>
+      <div><h2 class="cs-lock-title" id="csLockTitle">{t.detail}</h2><p class="cs-lock-sub">{t.locked} · {read} {t.minRead}</p></div></div>
+      <ul class="cs-inside">{s.inside.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="cs-detail-go"><button class="cs-go" type="button" data-detail>{t.read}</button>
+      <p class="cs-ask">{hint} <a href={linkedin} target="_blank" rel="noopener">{ask}</a>.</p></div>
+  </section>
+
+  <div class="case-foot cs-foot"><a class="next-case dbf-next" href={"#" + next.id}><span>Next</span><span>{next.name}</span></a></div>
+</div>

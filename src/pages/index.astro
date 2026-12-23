@@ -2,7 +2,8 @@
 // The portfolio is one page. The room, the case studies, About, the résumé and Get in Touch all live at
 // https://omkar-pho.github.io/portfolio/ and are reached by the part after # (#augmont, #about, #resume...),
 // exactly as before. The case studies, About, the résumé and Get in Touch are built here into <template>s;
-// src/scripts/portfolio.js shows them when their address is opened.
+// src/scripts/portfolio.js shows them when their address is opened. A case with a summary also gets a
+// "tpl-case-sum-" template: what opens before the password.
 import { getCollection, getEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Scene from "../components/room/Scene.astro";
@@ -18,6 +19,7 @@ import LapView from "../components/overlays/LapView.astro";
 import Lightbox from "../components/overlays/Lightbox.astro";
 import WorkDrawer from "../components/overlays/WorkDrawer.astro";
 import CaseStudy from "../components/case/CaseStudy.astro";
+import CaseSummary from "../components/case/CaseSummary.astro";
 import DeepDive from "../components/case/DeepDive.astro";
 import Highlights from "../components/case/Highlights.astro";
 import Resume from "../components/resume/Resume.astro";
@@ -79,10 +81,15 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
 {order.map((id, i) => {
   const c = cases[id], p = projects.find((x) => x.id === id)!, n = cases[order[(i + 1) % order.length]];
   return (
-    <template id={"tpl-case-" + id}><CaseStudy c={c} color={p.color} text={p.text} next={{ id: order[(i + 1) % order.length], name: n.name }}>
+    <Fragment><template id={"tpl-case-" + id}><CaseStudy c={c} color={p.color} text={p.text} next={{ id: order[(i + 1) % order.length], name: n.name }}>
       <DeepDive slot="deep" id={id} c={c} />
       {quick[id] && <Highlights slot="quick" c={c} q={quick[id]} t={ui.highlights} />}
     </CaseStudy></template>
+    {c.summary && (
+      <template id={"tpl-case-sum-" + id}><CaseSummary c={c} color={p.color} text={p.text} next={{ id: order[(i + 1) % order.length], name: n.name }} linkedin={linkedin} t={ui.summary} hint={ui.lock.hint} ask={ui.lock.ask}>
+        <DeepDive slot="deep" id={id} c={c} />
+      </CaseSummary></template>
+    )}</Fragment>
   );
 })}
 <template id="tpl-about"><About about={about} title={ui.about.title} /></template>

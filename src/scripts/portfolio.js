@@ -456,9 +456,14 @@ function warmFrom(e) {
   var save = navigator.connection && navigator.connection.saveData;
   if (!save) setTimeout(function () { Object.keys(CASES).forEach(function (id) { warmCase(id, 3); }); }, 2500);
 })();
+// A case with a summary (src/components/case/CaseSummary.astro) opens on it while the case studies are locked; its
+// detailed study asks for the password. Cases without one ask for the password before they open at all.
+function hasSummary(id) { return !!document.getElementById("tpl-case-sum-" + id); }
 function fillLaptop(id) {
   if (typeof lbClose === "function") lbClose();
-  lapScreen.innerHTML = tpl("case-" + id); presetView();
+  var sum = !lockOpen() && hasSummary(id);
+  lapScreen.innerHTML = tpl((sum ? "case-sum-" : "case-") + id); presetView();
+  lap.classList.toggle("is-summary", sum);
   eagerImgs(lapScreen);
   lap.classList.remove("is-about"); abEl = null;
   lap.style.setProperty("--pc", PROJECTS[id].color);
@@ -863,7 +868,7 @@ function drawerCards() {
       '<span class="dcard-text"><span class="dcard-tag">' + txt(".card-tag") + '</span><span class="dcard-title">' + txt(".card-title") + "</span>" +
       '<span class="dcard-line">' + txt(".card-line") + "</span></span>" +
       (open && P.peek ? '<span class="dcard-peek' + (P.wide ? " wide" : "") + '"><img src="' + P.peek + '" alt="" loading="lazy" decoding="async"></span>' : "") +
-      (here ? '<span class="dcard-state">You\u2019re here</span>' : !open ? '<span class="dcard-state">Locked</span>' : "") + "</a>";
+      (here ? '<span class="dcard-state">You\u2019re here</span>' : !open ? '<span class="dcard-state">' + (hasSummary(id) ? "Summary" : "Locked") + "</span>" : "") + "</a>";
   }).join("");
   iconCanvases(drawerList);
 }
@@ -981,7 +986,9 @@ function lockOpen() {
 }
 function askPassword(id) {
   lockTarget = id; lockBack = document.activeElement;
-  document.getElementById("lockSub").textContent = "The " + CASES[id].name + " case study is locked. Enter the password I shared with you to open it.";
+  document.getElementById("lockSub").textContent = hasSummary(id)
+    ? "The detailed " + CASES[id].name + " study is password protected. Enter the password I shared with you to read it."
+    : "The " + CASES[id].name + " case study is locked. Enter the password I shared with you to open it.";
   document.getElementById("lockArt").style.setProperty("--lc", PROJECTS[id] ? PROJECTS[id].color : "#4B2A86");
   lockInput.value = ""; lockErr.textContent = "";
   lockWrap.hidden = false; if (lobby) lobby.pause();
@@ -989,7 +996,7 @@ function askPassword(id) {
 }
 function closeLock() {
   if (lockWrap.hidden) return;
-  lockWrap.hidden = true; if (lobby) lobby.play();
+  lockWrap.hidden = true; if (lobby && lap.hidden) lobby.play();
   if (lockBack && lockBack.focus) lockBack.focus();
 }
 function fingerprint(text) {
@@ -1003,15 +1010,15 @@ lockForm.addEventListener("submit", function (e) {
   if (!v) { lockErr.textContent = "Type the password first."; return; }
   if (!LOCK_STRICT) { // open for now: whatever was typed lets them in
     passedLock = true; try { sessionStorage.setItem("op-pass", "open"); } catch (err) {}
-    var go = lockTarget; lockWrap.hidden = true; if (lobby) lobby.play();
-    location.hash = go; return;
+    var go = lockTarget; lockWrap.hidden = true; if (lobby && lap.hidden) lobby.play();
+    unlocked(go); return;
   }
   var check; try { check = fingerprint(v); } catch (err) { lockErr.textContent = "This browser can't check the password here."; return; }
   check.then(function (h) {
     if (h === LOCK_HASH) {
       passedLock = true; try { sessionStorage.setItem("op-pass", LOCK_HASH); } catch (err) {}
-      var id = lockTarget; lockWrap.hidden = true; if (lobby) lobby.play();
-      location.hash = id;
+      var id = lockTarget; lockWrap.hidden = true; if (lobby && lap.hidden) lobby.play();
+      unlocked(id);
     } else {
       lockErr.textContent = "That's not it. Try again.";
       lockForm.classList.remove("shake"); void lockForm.offsetWidth; lockForm.classList.add("shake");
@@ -1020,11 +1027,24 @@ lockForm.addEventListener("submit", function (e) {
   }, function () { lockErr.textContent = "This browser can't check the password here."; });
 });
 lockWrap.addEventListener("click", function (e) { if (e.target.closest("[data-lock-close]")) closeLock(); });
+function unlocked(id) {
+  if (current === id && !lap.hidden) { showDetail(id); return; } // its summary is open: swap in the detailed study
+  location.hash = id;
+}
+function showDetail(id) {
+  fillLaptop(id);
+  var t = document.getElementById("sheetTitle"); if (t) t.focus({ preventScroll: true });
+}
+// "Read the detailed study", on a case's summary
+lapScreen.addEventListener("click", function (e) {
+  if (!e.target.closest("[data-detail]") || !CASES[current]) return;
+  if (lockOpen()) showDetail(current); else askPassword(current);
+});
 
 function route() {
   var name = decodeURIComponent(location.hash.slice(1));
   if (drawerOn && name !== "work") closeDrawer(true);
-  if (CASES[name] && !lockOpen()) {
+  if (CASES[name] && !lockOpen() && !hasSummary(name)) {
     try { history.replaceState(null, "", "#" + (current || openPanel || "lobby")); } catch (e) {}
     askPassword(name);
     return;

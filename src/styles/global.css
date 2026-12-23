@@ -1427,6 +1427,84 @@ body.zoomed #scene{cursor:default}
   .ab-7.go,.ab-seven.siu .ab-siu{animation:none}
 }
 
+/* A case study's summary (CaseSummary.astro): open before the password. It keeps the case study's look (the hero, the
+   facts, numbered sections) but shows generalised wireframes (WireMock.astro) instead of screens, and ends on what the
+   detailed study covers, with the way in. */
+.wm{display:block;width:100%;height:100%}
+.wm .wm-scr{fill:var(--white)}
+.wm .wm-s{fill:rgba(var(--ink-rgb),.6)}
+.wm .wm-m{fill:rgba(var(--ink-rgb),.28)}
+.wm .wm-l{fill:rgba(var(--ink-rgb),.12)}
+.wm .wm-a{fill:var(--pc)}
+.wm .wm-as{fill:color-mix(in srgb,var(--pc) 13%,var(--white))}
+.wm .wm-ab{fill:color-mix(in srgb,var(--pc) 22%,var(--white));stroke:color-mix(in srgb,var(--pc) 45%,var(--white));stroke-width:.6}
+.wm .wm-o{fill:none;stroke:rgba(var(--ink-rgb),.3);stroke-width:.6}
+.wm .wm-card{fill:var(--white);stroke:rgba(var(--ink-rgb),.15);stroke-width:.6}
+.wm .wm-d{fill:color-mix(in srgb,var(--pc) 22%,var(--ink))}
+.wm .wm-on{fill:rgba(255,255,255,.88)}
+.wm .wm-dl{fill:rgba(255,255,255,.34)}
+.wm .wm-warn{fill:rgba(196,84,64,.12)}
+.wm .wm-warnd{fill:rgba(170,64,48,.6)}
+.wm .wm-ln{fill:none;stroke:var(--pc);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+.cs-hwires .dbf-hcard{background:var(--white)}
+/* "Detailed study" beside All work, where a full case study has its Deep dive / Highlights switch */
+.cs-top-go{display:inline-flex;align-items:center;gap:var(--sp-10);min-height:44px;padding:var(--sp-6) var(--sp-16) var(--sp-6) var(--sp-14);border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-14);cursor:pointer}
+.cs-top-go::before,.cs-go::before{content:"";flex:none;width:12px;height:12px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 5V3.5a3 3 0 0 1 6 0V5h1v7H2V5zm1.5 0h3V3.5a1.5 1.5 0 0 0-3 0z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 5V3.5a3 3 0 0 1 6 0V5h1v7H2V5zm1.5 0h3V3.5a1.5 1.5 0 0 0-3 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cs-top-go .cs-top-k{font-weight:600}
+.cs-top-go .cs-top-sub{color:var(--ink-2)}
+.cs-top-go i{font-style:normal}
+.cs-top-go:hover{background:var(--ink);color:var(--paper)}
+.cs-top-go:hover .cs-top-sub{color:inherit;opacity:.75}
+.cs-top-go:focus-visible,.cs-go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* the key ideas: one row of wireframes, each rising out of a tinted panel, with its goal and a one-line title */
+.cs-ideas{padding-top:clamp(var(--sp-48),6vw,var(--sp-80))}
+.cs-ideas-h{margin:0;max-width:22em;font-size:clamp(24px,2.3vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.01em;font-variation-settings:"wdth" 80,"opsz" 48;text-wrap:balance}
+.cs-feats{list-style:none;margin:clamp(var(--sp-20),2.4vw,var(--sp-28)) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-20) var(--sp-16)}
+.cs-feat{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.cs-feat-art{position:relative;height:clamp(180px,15vw,220px);margin-bottom:var(--sp-10);overflow:hidden;border-radius:4px;
+  background:color-mix(in srgb,var(--pc) 9%,var(--card));border:1.5px solid rgba(var(--ink-rgb),.12)}
+.cs-feat-phone{position:absolute;left:50%;top:12%;width:clamp(112px,9vw,140px);aspect-ratio:600/1240;translate:-50% 0;
+  border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--white);box-shadow:4px 4px 0 rgba(var(--ink-rgb),.12);
+  transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.cs-feat:hover .cs-feat-phone{translate:-50% -8px}
+.cs-feat-k{margin:0;font-family:var(--pixel);font-size:var(--fs-11);letter-spacing:.08em;text-transform:uppercase;color:var(--pc-ink)}
+.cs-feat h3{margin:0;font-size:var(--fs-16);font-weight:600;line-height:1.3}
+.cs-wire-note{margin-top:var(--sp-16)}
+/* what the detailed study covers, and the way in */
+.cs-detail{margin-top:clamp(var(--sp-40),5vw,var(--sp-64));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-24) clamp(var(--sp-32),5vw,var(--sp-64));align-items:end;
+  padding:clamp(var(--sp-20),2.6vw,var(--sp-32));background:var(--card);border:1.5px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 rgba(var(--ink-rgb),.1)}
+.cs-detail-main{display:flex;flex-direction:column;gap:var(--sp-16);min-width:0}
+.cs-detail-go{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-12)}
+.cs-lock-top{display:flex;align-items:center;gap:var(--sp-14)}
+.cs-lock-art{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:3px;background:var(--pc)}
+.cs-lock-art canvas{width:28px;height:28px}
+.cs-lock-title{margin:0;font-family:var(--pixel);font-size:var(--fs-13);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.cs-lock-sub{margin:var(--sp-4) 0 0;font-size:var(--fs-14);color:var(--ink-2)}
+.cs-inside{list-style:none;margin:0;padding:var(--sp-14) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-8) var(--sp-24);border-top:1px solid var(--rule)}
+.cs-inside li{display:flex;gap:var(--sp-10);font-size:var(--fs-15);line-height:1.4}
+.cs-inside li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;border-radius:1px;background:var(--pc)}
+.cs-go{display:inline-flex;align-items:center;gap:var(--sp-10);min-height:46px;padding:0 var(--sp-20);border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:600;cursor:pointer}
+.cs-go:hover{background:var(--accent)}
+.cs-ask{margin:0;font-size:var(--fs-13);color:var(--ink-2)}
+.lap-screen .cs-ask a{color:var(--ink)}
+.cs-foot{margin-top:clamp(var(--sp-40),5vw,var(--sp-64));justify-content:flex-end}
+.cs-hero .lap-close{white-space:nowrap}
+@media (max-width:760px){
+  .cs-top-go{white-space:nowrap}
+  .cs-top-lk{display:none}
+  .cs-feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-18) var(--sp-12)}
+  .cs-feat-art{height:160px;margin-bottom:var(--sp-6)}
+  .cs-feat-phone{width:96px;border-radius:11px}
+  .cs-feat h3{font-size:var(--fs-15)}
+  .cs-detail{grid-template-columns:minmax(0,1fr)}
+  .cs-inside{grid-template-columns:minmax(0,1fr)}
+  .cs-foot{justify-content:flex-start}
+}
+@media (min-width:761px) and (max-width:1023px){.cs-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.cs-feat-phone{transition:none}}
+
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}
 
 /* Bigger screens: a case study with bigScreens on (.dbf.big-screens) gives its screens the room, in the deep dive.
